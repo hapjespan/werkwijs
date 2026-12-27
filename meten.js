@@ -80,8 +80,8 @@
   // Keuze voor statistieken: standaard uit. Zonder "ja" wordt Google Tag Manager niet geladen (zie het script in de head).
   // Beide knoppen zien er gelijk uit en staan op dezelfde laag: weigeren is even makkelijk als toestaan.
   var TEKST = EN
-    ? { t: 'May Werkwijs count visits with Google Analytics? It shows which prompts and buttons are used. Google sets cookies for this. If you choose No, nothing is sent to Google. No ads.', ja: 'Yes, fine', nee: 'No', meer: 'Privacy and cookies', link: 'Cookie choice', lbl: 'Cookie choice for statistics' }
-    : { t: 'Mag Werkwijs bezoeken tellen met Google Analytics? Zo is te zien welke prompts en knoppen gebruikt worden. Google plaatst daarvoor cookies. Kies je Nee, dan gaat er niets naar Google. Geen advertenties.', ja: 'Ja, prima', nee: 'Nee', meer: 'Privacy en cookies', link: 'Cookievoorkeur', lbl: 'Cookiekeuze voor statistieken' };
+    ? { kop: 'Help Werkwijs make better prompts and tips.', t: 'Analytics cookies from Google Analytics show which prompts and buttons are used most. If you choose No, nothing is sent to Google. No ads.', ja: 'Yes, fine', nee: 'No', meer: 'Privacy and cookies', link: 'Cookie choice', lbl: 'Cookie choice for statistics' }
+    : { kop: 'Help Werkwijs aan betere prompts en tips.', t: 'Met analytische cookies van Google Analytics is te zien welke prompts en knoppen het meest gebruikt worden. Kies je Nee, dan gaat er niets naar Google. Geen advertenties.', ja: 'Ja, prima', nee: 'Nee', meer: 'Privacy en cookies', link: 'Cookievoorkeur', lbl: 'Cookiekeuze voor statistieken' };
   var wortel = (document.currentScript && document.currentScript.getAttribute('data-wortel')) || '';
   var privacy = wortel + (EN ? 'en/privacy.html' : 'privacy.html');
   var balk = null;
@@ -112,7 +112,7 @@
     if (document.getElementById('ww-meten-stijl')) return;
     var st = document.createElement('style'); st.id = 'ww-meten-stijl';
     st.textContent = '.ww-meten{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:0 auto;background:#17171C;color:#fff;border-radius:16px;padding:18px 20px;font:400 15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 12px 32px rgba(23,23,28,.28)}' +
-      '.ww-meten p{margin:0}.ww-meten a{color:#fff;text-underline-offset:3px}' +
+      '.ww-meten p{margin:0}.ww-meten strong{font-weight:600}.ww-meten a{color:#fff;text-underline-offset:3px}' +
       '.ww-meten .ww-rij{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:14px}' +
       '.ww-meten button{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;min-width:96px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:#fff;color:#17171C;cursor:pointer}' +
       '.ww-meten button:focus-visible,.ww-meten a:focus-visible{outline:3px solid #FE551C;outline-offset:3px}' +
@@ -124,7 +124,7 @@
     stijl();
     balk = document.createElement('div');
     balk.className = 'ww-meten'; balk.setAttribute('role', 'region'); balk.setAttribute('aria-label', TEKST.lbl);
-    var p = document.createElement('p'); p.textContent = TEKST.t; balk.appendChild(p);
+    var p = document.createElement('p'), k = document.createElement('strong'); k.textContent = TEKST.kop; p.appendChild(k); p.appendChild(document.createTextNode(' ' + TEKST.t)); balk.appendChild(p);
     var rij = document.createElement('div'); rij.className = 'ww-rij';
     [['nee', TEKST.nee], ['ja', TEKST.ja]].forEach(function (k) {
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-ww-keuze', k[0]); b.textContent = k[1]; rij.appendChild(b);
