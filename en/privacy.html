@@ -2,12 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Werkwijs meten: dataLayer, toestemming (standaard uit) en ref-links. Moet boven Google Tag Manager staan. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+(function () {
+  var keuze = null;
+  try { keuze = localStorage.getItem('ww_meten'); } catch (e) {}
+  if (keuze === 'ja') gtag('consent', 'update', { analytics_storage: 'granted' });
+  // Korte ref-links (?ref=ig-bio, ?ref=ig-story-mail) worden utm-parameters, zodat Analytics de bron herkent.
+  var BRON = { ig: ['instagram', 'social'], fb: ['facebook', 'social'], li: ['linkedin', 'social'], mail: ['mail', 'email'], qr: ['qr', 'offline'] };
+  var ref = '', q;
+  try {
+    q = new URLSearchParams(location.search);
+    ref = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+    if (ref && !q.get('utm_source')) {
+      var d = ref.split('-'), b = BRON[d[0]];
+      q.set('utm_source', b ? b[0] : d[0]);
+      q.set('utm_medium', b ? b[1] : 'referral');
+      q.set('utm_campaign', d[1] || 'ref');
+      if (d.length > 2) q.set('utm_content', d.slice(2).join('-'));
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    }
+    if (!ref && q.get('utm_source')) ref = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  } catch (e) {}
+  try {
+    if (ref && keuze === 'ja') sessionStorage.setItem('ww_ref', ref);
+    if (!ref) ref = sessionStorage.getItem('ww_ref') || '';
+  } catch (e) {}
+  window.wwRef = ref || '';
+  dataLayer.push({ event: 'ww_start', ref: window.wwRef || undefined, toestemming: keuze || 'niet gekozen' });
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KPH8VPZ9');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Werkwijs</title>
 <meta name="description" content="Privacy policy of Werkwijs: what data the website and the app Werkwijs publicatie use and how to have it deleted.">
 <meta name="theme-color" content="#F6EDE4">
-<link rel="canonical" href="https://werkwijs.fly.dev/en/privacy.html">
-<link rel="alternate" hreflang="nl" href="https://werkwijs.fly.dev/privacy.html">
+<link rel="canonical" href="https://werkwijs.app/en/privacy.html">
+<link rel="alternate" hreflang="nl" href="https://werkwijs.app/privacy.html">
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +85,9 @@ li{margin-top:6px}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KPH8VPZ9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="../index.html"><img src="../logo.png" width="32" height="32" alt="">Werkwijs</a>
@@ -58,11 +101,14 @@ li{margin-top:6px}
 
 <h2 id="who">1. Who is responsible</h2>
 <p>Werkwijs is the controller for the processing of personal data described on this page. For any privacy question, email <a href="mailto:info@boxme.nl">info@boxme.nl</a>.</p>
-<p>This policy covers the website werkwijs.fly.dev, the Instagram account @werkwijs and the app "Werkwijs publicatie" on the Meta platform.</p>
+<p>This policy covers the website werkwijs.app, the Instagram account @werkwijs and the app "Werkwijs publicatie" on the Meta platform.</p>
 
 <h2 id="website">2. The website</h2>
 <ul>
-<li>The website sets no cookies and uses no analytics, advertising or tracking pixels.</li>
+<li>The website uses no advertising and no social media tracking pixels.</li>
+<li>Statistics: Google Tag Manager and Google Analytics 4 (Google Ireland Limited) count how often pages are visited, which link brought you here (for example the link in the bio of @werkwijs) and which buttons are used, such as copying a prompt or the email button. The text of your email and what you do with a prompt are not measured.</li>
+<li>Cookies: only if you choose "Yes, fine" in the notice does Google Analytics set cookies (<code>_ga</code> and <code>_ga_…</code>, up to 2 years) to recognise visits. If you choose "No" or make no choice, no analytics cookies are set and only anonymous, cookieless measurement signals reach Google. Your choice is remembered in your own browser. You can change it at any time through "Cookie choice" at the bottom of every page.</li>
+<li>Legal basis for statistics with cookies: your consent. You withdraw it through "Cookie choice". Data in Google Analytics is kept for up to 14 months and is not used for advertising.</li>
 <li>There are no forms and no accounts. You can read the site without entering anything.</li>
 <li>The site is hosted by Fly.io. For every visit the host records technical data such as your IP address, the time and the page requested. This is needed to keep the site secure and available.</li>
 <li>The fonts are served by Google Fonts. Your browser fetches them from Google and passes on your IP address when it does.</li>
@@ -96,7 +142,7 @@ li{margin-top:6px}
 <p>If you comment on @werkwijs or send a message, your username and your message are visible within Instagram. Meta's privacy policy applies to that. Werkwijs does not copy this data into its own files.</p>
 
 <h2 id="sharing">6. Who data is shared with</h2>
-<p>Only with parties needed to provide the service: Fly.io (hosting), Google (fonts), Meta (Instagram), the email provider and the payment service for an order. Some of these parties process data outside the European Union. They use the safeguards required by privacy law.</p>
+<p>Only with parties needed to provide the service: Fly.io (hosting), Google (fonts and statistics), Cloudflare (security and delivery of the website), Meta (Instagram), the email provider and the payment service for an order. Some of these parties process data outside the European Union. They use the safeguards required by privacy law.</p>
 
 <h2 id="deletion">7. Data deletion</h2>
 <div class="kader">
@@ -120,5 +166,6 @@ li{margin-top:6px}
 </main>
 <footer class="foot"><span>Werkwijs · AI blueprints for your daily work</span><nav aria-label="Footer"><a href="../index.html">To the website</a><a href="../en/privacy.html">Privacy</a><a href="../en/terms.html">Terms</a><a href="https://www.instagram.com/werkwijs" rel="noopener">Instagram: @werkwijs</a></nav></footer>
 </div>
+<script src="../meten.js" data-wortel="../" defer></script>
 </body>
 </html>

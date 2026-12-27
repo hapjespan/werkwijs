@@ -2,6 +2,46 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<!-- Werkwijs meten: dataLayer, toestemming (standaard uit) en ref-links. Moet boven Google Tag Manager staan. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+(function () {
+  var keuze = null;
+  try { keuze = localStorage.getItem('ww_meten'); } catch (e) {}
+  if (keuze === 'ja') gtag('consent', 'update', { analytics_storage: 'granted' });
+  // Korte ref-links (?ref=ig-bio, ?ref=ig-story-mail) worden utm-parameters, zodat Analytics de bron herkent.
+  var BRON = { ig: ['instagram', 'social'], fb: ['facebook', 'social'], li: ['linkedin', 'social'], mail: ['mail', 'email'], qr: ['qr', 'offline'] };
+  var ref = '', q;
+  try {
+    q = new URLSearchParams(location.search);
+    ref = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+    if (ref && !q.get('utm_source')) {
+      var d = ref.split('-'), b = BRON[d[0]];
+      q.set('utm_source', b ? b[0] : d[0]);
+      q.set('utm_medium', b ? b[1] : 'referral');
+      q.set('utm_campaign', d[1] || 'ref');
+      if (d.length > 2) q.set('utm_content', d.slice(2).join('-'));
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    }
+    if (!ref && q.get('utm_source')) ref = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  } catch (e) {}
+  try {
+    if (ref && keuze === 'ja') sessionStorage.setItem('ww_ref', ref);
+    if (!ref) ref = sessionStorage.getItem('ww_ref') || '';
+  } catch (e) {}
+  window.wwRef = ref || '';
+  dataLayer.push({ event: 'ww_start', ref: window.wwRef || undefined, toestemming: keuze || 'niet gekozen' });
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KPH8VPZ9');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Werkwijs: AI-blauwdrukken voor je dagelijks werk</title>
 <meta name="claude:search" content="Website van Werkwijs, het kanaal met elke week drie AI-prompts voor je dagelijks werk. Bezoekers kopiëren de gratis prompts per weekthema, zoals mail, overleg en planning, en lezen hoe een blauwdruk daar een vaste werkwijze van maakt. Lichte redactionele pagina in crème met zwarte letters en een oranje accent, met prijzen en contact per mail.">
@@ -204,6 +244,9 @@ p,li,dd{text-wrap:pretty}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wat is het verschil tussen een prompt en een blauwdruk?", "acceptedAnswer": {"@type": "Answer", "text": "Een prompt is een vraag die je elke keer opnieuw typt. Een blauwdruk is een map met jouw context, vaste prompts, sjablonen en een voorbeeld. Je richt hem een keer in en gebruikt hem daarna elke dag."}}, {"@type": "Question", "name": "Voor welke AI-assistent is dit gemaakt?", "acceptedAnswer": {"@type": "Answer", "text": "De prompts werken in elke AI-assistent. De blauwdrukken zijn gemaakt voor en getest met Claude. De bestanden zijn gewone tekst, dus de opzet is over te nemen in een andere assistent die met bestanden kan werken."}}, {"@type": "Question", "name": "Heb ik technische kennis nodig?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Je moet mappen en tekstbestanden kunnen aanmaken. Meer niet."}}, {"@type": "Question", "name": "Wat mag ik wel en niet in AI zetten?", "acceptedAnswer": {"@type": "Answer", "text": "Plak nooit wachtwoorden, persoonsgegevens van klanten of vertrouwelijke stukken van anderen. Lees cijfers, namen en bronnen altijd na. En vraag wat bij jouw organisatie is toegestaan. De blauwdrukken zelf staan op je eigen computer."}}, {"@type": "Question", "name": "Hoe krijg ik de bestanden?", "acceptedAnswer": {"@type": "Answer", "text": "Je mailt welke blauwdruk je wilt. Je krijgt een betaalverzoek en daarna de bestanden per mail."}}, {"@type": "Question", "name": "Wat als het niet bij me past?", "acceptedAnswer": {"@type": "Answer", "text": "Mail binnen 14 dagen en je krijgt je geld terug."}}]}</script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KPH8VPZ9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <div class="top"><div class="wrap">
 <header class="nav">
@@ -415,5 +458,6 @@ p,li,dd{text-wrap:pretty}
 })();
 
 </script>
+<script src="meten.js" data-wortel="" defer></script>
 </body>
 </html>

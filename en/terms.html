@@ -2,12 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Werkwijs meten: dataLayer, toestemming (standaard uit) en ref-links. Moet boven Google Tag Manager staan. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+(function () {
+  var keuze = null;
+  try { keuze = localStorage.getItem('ww_meten'); } catch (e) {}
+  if (keuze === 'ja') gtag('consent', 'update', { analytics_storage: 'granted' });
+  // Korte ref-links (?ref=ig-bio, ?ref=ig-story-mail) worden utm-parameters, zodat Analytics de bron herkent.
+  var BRON = { ig: ['instagram', 'social'], fb: ['facebook', 'social'], li: ['linkedin', 'social'], mail: ['mail', 'email'], qr: ['qr', 'offline'] };
+  var ref = '', q;
+  try {
+    q = new URLSearchParams(location.search);
+    ref = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+    if (ref && !q.get('utm_source')) {
+      var d = ref.split('-'), b = BRON[d[0]];
+      q.set('utm_source', b ? b[0] : d[0]);
+      q.set('utm_medium', b ? b[1] : 'referral');
+      q.set('utm_campaign', d[1] || 'ref');
+      if (d.length > 2) q.set('utm_content', d.slice(2).join('-'));
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    }
+    if (!ref && q.get('utm_source')) ref = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  } catch (e) {}
+  try {
+    if (ref && keuze === 'ja') sessionStorage.setItem('ww_ref', ref);
+    if (!ref) ref = sessionStorage.getItem('ww_ref') || '';
+  } catch (e) {}
+  window.wwRef = ref || '';
+  dataLayer.push({ event: 'ww_start', ref: window.wwRef || undefined, toestemming: keuze || 'niet gekozen' });
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KPH8VPZ9');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Service · Werkwijs</title>
 <meta name="description" content="Terms of service of Werkwijs for the website, the prompts, the blueprints and the app Werkwijs publicatie.">
 <meta name="theme-color" content="#F6EDE4">
-<link rel="canonical" href="https://werkwijs.fly.dev/en/terms.html">
-<link rel="alternate" hreflang="nl" href="https://werkwijs.fly.dev/voorwaarden.html">
+<link rel="canonical" href="https://werkwijs.app/en/terms.html">
+<link rel="alternate" hreflang="nl" href="https://werkwijs.app/voorwaarden.html">
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +85,9 @@ li{margin-top:6px}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KPH8VPZ9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="../index.html"><img src="../logo.png" width="32" height="32" alt="">Werkwijs</a>
@@ -57,7 +100,7 @@ li{margin-top:6px}
 <p class="intro">The rules for using the website, the prompts, the blueprints and the app.</p>
 
 <h2 id="about">1. About these terms</h2>
-<p>These terms apply to the website werkwijs.fly.dev, to the content of @werkwijs on Instagram, to the app "Werkwijs publicatie" and to the blueprints you order from Werkwijs. By using the site or placing an order you agree to them. Questions? Email <a href="mailto:info@boxme.nl">info@boxme.nl</a>.</p>
+<p>These terms apply to the website werkwijs.app, to the content of @werkwijs on Instagram, to the app "Werkwijs publicatie" and to the blueprints you order from Werkwijs. By using the site or placing an order you agree to them. Questions? Email <a href="mailto:info@boxme.nl">info@boxme.nl</a>.</p>
 
 <h2 id="prompts">2. Free prompts and content</h2>
 <ul>
@@ -101,5 +144,6 @@ li{margin-top:6px}
 </main>
 <footer class="foot"><span>Werkwijs · AI blueprints for your daily work</span><nav aria-label="Footer"><a href="../index.html">To the website</a><a href="../en/privacy.html">Privacy</a><a href="../en/terms.html">Terms</a><a href="https://www.instagram.com/werkwijs" rel="noopener">Instagram: @werkwijs</a></nav></footer>
 </div>
+<script src="../meten.js" data-wortel="../" defer></script>
 </body>
 </html>
