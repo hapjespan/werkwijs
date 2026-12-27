@@ -2,15 +2,31 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<!-- Werkwijs meten: dataLayer, toestemming (standaard uit) en ref-links. Moet boven Google Tag Manager staan. -->
+<!-- Werkwijs meten: toestemming eerst. Zonder "ja" wordt Google Tag Manager niet geladen en gaat er niets naar Google. -->
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
 (function () {
-  var keuze = null;
-  try { keuze = localStorage.getItem('ww_meten'); } catch (e) {}
-  if (keuze === 'ja') gtag('consent', 'update', { analytics_storage: 'granted' });
+  var GTM = 'GTM-KPH8VPZ9', GELDIG = 183 * 864e5, keuze = null, geladen = false;
+  try {
+    keuze = localStorage.getItem('ww_meten');
+    if (keuze !== 'ja' && keuze !== 'nee') keuze = null;
+    var op = +localStorage.getItem('ww_meten_op') || 0;
+    if (keuze && !op) localStorage.setItem('ww_meten_op', Date.now());
+    // De keuze geldt een half jaar, daarna wordt ze opnieuw gevraagd.
+    if (keuze && op && Date.now() - op > GELDIG) { localStorage.removeItem('ww_meten'); localStorage.removeItem('ww_meten_op'); keuze = null; }
+  } catch (e) {}
+  // Google Tag Manager wordt alleen geladen na "ja": bij het laden van de pagina of direct na de keuze (meten.js).
+  window.wwGTM = function () {
+    if (geladen) return; geladen = true;
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+    document.head.appendChild(s);
+  };
+  window.wwGTMGeladen = function () { return geladen; };
+  if (keuze === 'ja') { gtag('consent', 'update', { analytics_storage: 'granted' }); window.wwGTM(); }
   // Korte ref-links (?ref=ig-bio, ?ref=ig-story-mail) worden utm-parameters, zodat Analytics de bron herkent.
   var BRON = { ig: ['instagram', 'social'], fb: ['facebook', 'social'], li: ['linkedin', 'social'], mail: ['mail', 'email'], qr: ['qr', 'offline'] };
   var ref = '', q;
@@ -35,13 +51,6 @@ gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_pe
   dataLayer.push({ event: 'ww_start', ref: window.wwRef || undefined, toestemming: keuze || 'niet gekozen' });
 })();
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KPH8VPZ9');</script>
-<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacyverklaring · Werkwijs</title>
 <meta name="description" content="Privacyverklaring van Werkwijs: welke gegevens de website en de app Werkwijs publicatie gebruiken en hoe je ze laat verwijderen.">
@@ -85,9 +94,6 @@ li{margin-top:6px}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KPH8VPZ9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="index.html"><img src="logo.png" width="32" height="32" alt="">Werkwijs</a>
@@ -106,9 +112,9 @@ li{margin-top:6px}
 <h2 id="website">2. De website</h2>
 <ul>
 <li>De website gebruikt geen advertenties en geen volgpixels van sociale media.</li>
-<li>Statistieken: via Google Tag Manager en Google Analytics 4 (Google Ireland Limited) wordt geteld hoe vaak pagina's worden bezocht, via welke link je binnenkomt (bijvoorbeeld de link in de bio van @werkwijs) en welke knoppen worden gebruikt, zoals het kopiëren van een prompt of de mailknop. De tekst van je mail en wat je met een prompt doet, wordt niet gemeten.</li>
-<li>Cookies: alleen als je bij de melding "Ja, prima" kiest, plaatst Google Analytics cookies (<code>_ga</code> en <code>_ga_…</code>, maximaal 2 jaar) om bezoeken te herkennen. Kies je "Nee" of kies je niets, dan worden er geen analytische cookies geplaatst en komen er alleen naamloze meetsignalen zonder cookie bij Google aan. Je keuze wordt in je eigen browser onthouden. Wijzigen kan altijd via "Cookievoorkeur" onderaan elke pagina.</li>
-<li>Grondslag voor de statistieken met cookies: je toestemming. Je trekt die in via "Cookievoorkeur". Gegevens in Google Analytics worden maximaal 14 maanden bewaard en niet gebruikt voor advertenties.</li>
+<li>Statistieken: alleen als je bij de melding "Ja, prima" kiest, wordt via Google Tag Manager en Google Analytics 4 (Google Ireland Limited) geteld hoe vaak pagina's worden bezocht, via welke link je binnenkomt (bijvoorbeeld de link in de bio van @werkwijs) en welke knoppen worden gebruikt, zoals het kopiëren van een prompt of de mailknop. De tekst van je mail en wat je met een prompt doet, wordt niet gemeten.</li>
+<li>Cookies: na "Ja, prima" plaatst Google Analytics cookies (<code>_ga</code> en <code>_ga_…</code>, maximaal 2 jaar) om bezoeken te herkennen. Kies je "Nee" of kies je niets, dan wordt Google Tag Manager niet geladen, worden er geen analytische cookies geplaatst en gaat er voor de statistieken niets naar Google. Beide knoppen staan naast elkaar en zien er gelijk uit. Je keuze wordt alleen in je eigen browser onthouden en na een half jaar opnieuw gevraagd. Geeft je browser zelf een bezwaar door (Global Privacy Control), dan geldt dat als "Nee" en blijft de melding weg.</li>
+<li>Grondslag voor de statistieken: je toestemming. Je trekt die net zo makkelijk in als je haar gaf, via "Cookievoorkeur" onderaan elke pagina. De cookies van Google Analytics worden dan uit je browser verwijderd. Gegevens in Google Analytics worden maximaal 14 maanden bewaard en niet gebruikt voor advertenties.</li>
 <li>Er zijn geen formulieren en geen accounts. Je kunt de site lezen zonder iets in te vullen.</li>
 <li>De site staat bij hostingpartij Fly.io. Die legt bij elk bezoek technische gegevens vast, zoals je IP-adres, het tijdstip en de opgevraagde pagina. Dat is nodig om de site veilig en bereikbaar te houden.</li>
 <li>De lettertypen komen van Google Fonts. Je browser haalt ze op bij Google en geeft daarbij je IP-adres door.</li>

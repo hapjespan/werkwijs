@@ -77,21 +77,36 @@
     else if (d.tagName === 'DETAILS' && d.open && d.closest('#vragen')) stuur('ww_vraag_open', { klik_tekst: schoon((d.querySelector('summary') || {}).textContent), klik_plek: 'vragen' });
   }, true);
 
-  // Keuze voor statistieken: standaard uit, de bezoeker kiest.
+  // Keuze voor statistieken: standaard uit. Zonder "ja" wordt Google Tag Manager niet geladen (zie het script in de head).
+  // Beide knoppen zien er gelijk uit en staan op dezelfde laag: weigeren is even makkelijk als toestaan.
   var TEKST = EN
-    ? { t: 'May Werkwijs count visits with Google Analytics? It shows which prompts and buttons are used. No ads.', ja: 'Yes, fine', nee: 'No', meer: 'Privacy', link: 'Cookie choice', lbl: 'Statistics' }
-    : { t: 'Mag Werkwijs bezoeken tellen met Google Analytics? Zo is te zien welke prompts en knoppen gebruikt worden. Geen advertenties.', ja: 'Ja, prima', nee: 'Nee', meer: 'Privacy', link: 'Cookievoorkeur', lbl: 'Statistieken' };
+    ? { t: 'May Werkwijs count visits with Google Analytics? It shows which prompts and buttons are used. Google sets cookies for this. If you choose No, nothing is sent to Google. No ads.', ja: 'Yes, fine', nee: 'No', meer: 'Privacy and cookies', link: 'Cookie choice', lbl: 'Cookie choice for statistics' }
+    : { t: 'Mag Werkwijs bezoeken tellen met Google Analytics? Zo is te zien welke prompts en knoppen gebruikt worden. Google plaatst daarvoor cookies. Kies je Nee, dan gaat er niets naar Google. Geen advertenties.', ja: 'Ja, prima', nee: 'Nee', meer: 'Privacy en cookies', link: 'Cookievoorkeur', lbl: 'Cookiekeuze voor statistieken' };
   var wortel = (document.currentScript && document.currentScript.getAttribute('data-wortel')) || '';
   var privacy = wortel + (EN ? 'en/privacy.html' : 'privacy.html');
   var balk = null;
 
-  function keuze() { try { return localStorage.getItem('ww_meten'); } catch (e) { return null; } }
+  function keuze() { try { var k = localStorage.getItem('ww_meten'); return k === 'ja' || k === 'nee' ? k : null; } catch (e) { return null; } }
+  // Analytics-cookies weghalen na intrekken, op elk domeinniveau waarop ze gezet kunnen zijn.
+  function wisCookies() {
+    var delen = location.hostname.split('.'), domeinen = [''];
+    for (var i = 0; i < delen.length - 1; i++) domeinen.push('; domain=.' + delen.slice(i).join('.'));
+    document.cookie.split(';').forEach(function (c) {
+      var naam = c.split('=')[0].trim();
+      if (!/^_ga/.test(naam) && naam !== '_gid') return;
+      domeinen.forEach(function (d) { document.cookie = naam + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
+    });
+  }
   function kies(k) {
-    try { localStorage.setItem('ww_meten', k); } catch (e) {}
+    try { localStorage.setItem('ww_meten', k); localStorage.setItem('ww_meten_op', Date.now()); } catch (e) {}
     gtag('consent', 'update', { analytics_storage: k === 'ja' ? 'granted' : 'denied' });
     try { if (k === 'ja' && window.wwRef) sessionStorage.setItem('ww_ref', window.wwRef); if (k !== 'ja') sessionStorage.removeItem('ww_ref'); } catch (e) {}
     dl.push({ event: 'ww_toestemming', toestemming: k });
     if (balk) { balk.remove(); balk = null; }
+    if (k === 'ja') { if (window.wwGTM) window.wwGTM(); return; }
+    wisCookies();
+    // Was Tag Manager al geladen, dan de pagina opnieuw laden zodat er niets meer naar Google gaat.
+    if (window.wwGTMGeladen && window.wwGTMGeladen()) location.reload();
   }
   function stijl() {
     if (document.getElementById('ww-meten-stijl')) return;
@@ -99,8 +114,7 @@
     st.textContent = '.ww-meten{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:0 auto;background:#17171C;color:#fff;border-radius:16px;padding:18px 20px;font:400 15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 12px 32px rgba(23,23,28,.28)}' +
       '.ww-meten p{margin:0}.ww-meten a{color:#fff;text-underline-offset:3px}' +
       '.ww-meten .ww-rij{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:14px}' +
-      '.ww-meten button{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:transparent;color:#fff;cursor:pointer}' +
-      '.ww-meten button[data-ww-keuze="ja"]{background:#fff;color:#17171C}' +
+      '.ww-meten button{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;min-width:96px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:#fff;color:#17171C;cursor:pointer}' +
       '.ww-meten button:focus-visible,.ww-meten a:focus-visible{outline:3px solid #FE551C;outline-offset:3px}' +
       '.ww-voorkeur{background:none;border:0;padding:8px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}';
     document.head.appendChild(st);
@@ -112,7 +126,7 @@
     balk.className = 'ww-meten'; balk.setAttribute('role', 'region'); balk.setAttribute('aria-label', TEKST.lbl);
     var p = document.createElement('p'); p.textContent = TEKST.t; balk.appendChild(p);
     var rij = document.createElement('div'); rij.className = 'ww-rij';
-    [['ja', TEKST.ja], ['nee', TEKST.nee]].forEach(function (k) {
+    [['nee', TEKST.nee], ['ja', TEKST.ja]].forEach(function (k) {
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-ww-keuze', k[0]); b.textContent = k[1]; rij.appendChild(b);
     });
     var m = document.createElement('a'); m.href = privacy; m.textContent = TEKST.meer; rij.appendChild(m);
@@ -128,7 +142,8 @@
       voet.appendChild(b);
       stijl();
     }
-    if (!keuze()) toon(false);
+    // Geeft de browser al een bezwaar door (Global Privacy Control), dan geldt dat als nee en blijft de melding weg.
+    if (!keuze() && !navigator.globalPrivacyControl) toon(false);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
