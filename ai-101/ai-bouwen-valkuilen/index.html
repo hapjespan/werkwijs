@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<!-- Werkwijs meten: toestemming eerst. Zonder "ja" wordt Google Tag Manager niet geladen en gaat er niets naar Google. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+(function () {
+  var GTM = 'GTM-KPH8VPZ9', GELDIG = 183 * 864e5, keuze = null, geladen = false;
+  try {
+    keuze = localStorage.getItem('ww_meten');
+    if (keuze !== 'ja' && keuze !== 'nee') keuze = null;
+    var op = +localStorage.getItem('ww_meten_op') || 0;
+    if (keuze && !op) localStorage.setItem('ww_meten_op', Date.now());
+    // De keuze geldt een half jaar, daarna wordt ze opnieuw gevraagd.
+    if (keuze && op && Date.now() - op > GELDIG) { localStorage.removeItem('ww_meten'); localStorage.removeItem('ww_meten_op'); keuze = null; }
+  } catch (e) {}
+  // Google Tag Manager wordt alleen geladen na "ja": bij het laden van de pagina of direct na de keuze (meten.js).
+  window.wwGTM = function () {
+    if (geladen) return; geladen = true;
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+    document.head.appendChild(s);
+  };
+  window.wwGTMGeladen = function () { return geladen; };
+  if (keuze === 'ja') { gtag('consent', 'update', { analytics_storage: 'granted' }); window.wwGTM(); }
+  // Korte ref-links (?ref=ig-bio, ?ref=ig-story-mail) worden utm-parameters, zodat Analytics de bron herkent.
+  var BRON = { ig: ['instagram', 'social'], threads: ['threads', 'social'], fb: ['facebook', 'social'], li: ['linkedin', 'social'], mail: ['mail', 'email'], qr: ['qr', 'offline'] };
+  var ref = '', q;
+  try {
+    q = new URLSearchParams(location.search);
+    ref = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+    if (ref && !q.get('utm_source')) {
+      var d = ref.split('-'), b = BRON[d[0]];
+      q.set('utm_source', b ? b[0] : d[0]);
+      q.set('utm_medium', b ? b[1] : 'referral');
+      q.set('utm_campaign', d[1] || 'ref');
+      if (d.length > 2) q.set('utm_content', d.slice(2).join('-'));
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    }
+    if (!ref && q.get('utm_source')) ref = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  } catch (e) {}
+  try {
+    if (ref && keuze === 'ja') sessionStorage.setItem('ww_ref', ref);
+    if (!ref) ref = sessionStorage.getItem('ww_ref') || '';
+  } catch (e) {}
+  window.wwRef = ref || '';
+  dataLayer.push({ event: 'ww_start', ref: window.wwRef || undefined, toestemming: keuze || 'niet gekozen' });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouwen met AI: 8 valkuilen en hoe je ze omzeilt | Werkwijs</title>
+<meta name="description" content="Een app bouwen met AI is zo gebeurd. Hem goed krijgen niet. Acht valkuilen bij bouwen met AI, met per valkuil wat je eraan doet voordat het misgaat.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://werkwijs.app/ai-101/ai-bouwen-valkuilen/">
+<link rel="prev" href="https://werkwijs.app/ai-101/chat-of-cli/">
+<link rel="next" href="https://werkwijs.app/ai-101/ai-en-privacy/">
+<meta property="og:title" content="Bouwen met AI: 8 valkuilen.">
+<meta property="og:description" content="Een app bouwen met AI is zo gebeurd. Hem goed krijgen niet. Acht valkuilen bij bouwen met AI, met per valkuil wat je eraan doet voordat het misgaat.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://werkwijs.app/ai-101/ai-bouwen-valkuilen/">
+<meta property="og:site_name" content="Werkwijs">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="https://werkwijs.app/ai-101/beeld/ai-bouwen-valkuilen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bouwen met AI: 8 valkuilen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6EDE4">
+<link rel="icon" href="../../logo.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../meten.css?v=1">
+<style>
+:root{--ground:#F6EDE4;--surface:#FFFBF6;--ink:#17171C;--muted:#55555C;--line:#D9CEC2;--accent:#FE551C;--accent-text:#B53A0B;--on-dark:#fff;--display:"Poppins",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--pad:40px}
+*{margin:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;scroll-behavior:smooth}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:var(--ground)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 16px;z-index:20}
+.skip:focus{left:8px;top:8px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;min-height:44px}
+.brand img{border-radius:6px}
+.navlinks{display:flex;align-items:center;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
+.navlinks a{text-decoration:none;padding:10px 0}
+.navlinks a:hover,.navlinks [aria-current]{text-decoration:underline;text-underline-offset:4px}
+.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink)}
+.igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(../../instagram.svg) center/contain no-repeat;mask:url(../../instagram.svg) center/contain no-repeat}
+.ig:hover{background:var(--ink);color:#fff}
+.iglink{display:inline-flex;align-items:center;gap:8px}.iglink .igi{width:20px;height:20px}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-wrap:balance}
+h1{letter-spacing:-.035em;line-height:1.2;font-size:clamp(34px,4.6vw,56px)}
+h2{letter-spacing:-.025em;line-height:1.15;font-size:clamp(25px,2.8vw,32px)}
+h3{letter-spacing:-.02em;line-height:1.25;font-size:20px}
+mark{background:var(--accent);color:#fff;border-radius:6px;padding:0 .14em;line-height:1;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h1 mark,.rk mark{white-space:nowrap}
+@media (max-width:380px){h1 mark,.rk mark{white-space:normal}}
+p,li,dd{text-wrap:pretty}
+.kruim{font-size:15px;color:var(--muted);padding-top:20px}
+.kruim ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.kruim li+li::before{content:"/";margin-right:8px}
+.kruim a{display:inline-block;padding:6px 0}
+.lbl{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:center;padding:32px 0 56px}
+.hero .lbl{margin-bottom:14px}
+.antwoord{margin-top:24px;font-size:19px;line-height:1.55}
+.bij{margin-top:16px;font-size:15px;color:var(--muted)}
+.reel{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;padding-bottom:26px}
+.reel progress{display:block;width:100%;height:8px;border:0;background:var(--line);-webkit-appearance:none;appearance:none}
+.reel progress::-webkit-progress-bar{background:var(--line)}
+.reel progress::-webkit-progress-value{background:var(--accent)}
+.reel progress::-moz-progress-bar{background:var(--accent)}
+.reel>.lbl,.reel>.rk{margin-left:26px;margin-right:26px}
+.reel>.lbl{margin-top:24px}
+.rk{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:30px;line-height:1.25;margin-top:8px}
+.reel dl{background:#fff;border:1px solid var(--line);border-radius:14px;margin:20px 26px 0;padding:4px 20px}
+.reel dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;align-items:baseline}
+.reel dl div+div{border-top:1px solid var(--line)}
+.reel dt{font-size:14px;font-weight:600;color:var(--accent-text)}
+.reel dd{font-size:17px;font-weight:500;line-height:1.35}
+.les{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0 72px;border-top:1px solid var(--line);padding-top:48px}
+.tekst{max-width:760px;grid-column:1;grid-row:1}
+.toc{grid-column:2;grid-row:1;align-self:start;position:sticky;top:24px;font-size:15px}
+.toc ul{list-style:none;padding:0;margin-top:8px}
+.toc a{display:block;padding:7px 0;line-height:1.35;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.tekst section+section{margin-top:56px}
+.tekst p,.tekst ul,.tekst ol{margin-top:16px}
+.tekst ul,.tekst ol{padding-left:24px}
+.tekst li{margin-top:10px;padding-left:4px}
+.tekst li::marker{color:var(--accent-text);font-weight:600}
+strong{font-weight:600}
+table{width:100%;border-collapse:separate;margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;border-spacing:0;overflow:hidden;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:14px 18px}
+thead th{background:var(--ink);color:#fff;font-weight:600;font-size:15px}
+tbody th{font-weight:600}
+tbody tr+tr>*{border-top:1px solid var(--line)}
+.vb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-top:20px}
+.vb dt{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.vb dd{margin:4px 0 0}.vb dd+dt{margin-top:18px}
+.prompt{background:var(--ink);color:#fff;border-radius:16px;padding:22px 24px 18px;margin-top:20px}
+.prompt::before{content:"";display:block;width:42px;height:6px;margin-bottom:14px;background:radial-gradient(circle,#6B6B75 3px,transparent 3.5px) 0 0/14px 6px repeat-x}
+.tekst .prompt p{margin-top:0}
+.prompt :focus-visible{outline-color:#fff}
+.pv{display:flex;align-items:center;gap:12px;margin-top:16px;min-height:44px}
+.copy{font:inherit;font-size:15px;font-weight:600;color:inherit;background:none;border:1.5px solid currentColor;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
+.copy:hover{background:#fff;color:var(--ink);border-color:#fff}.copied{font-size:15px}
+.faq{margin-top:12px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;padding:18px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:500;font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding-bottom:20px;color:var(--muted)}
+.bron{font-size:16px}
+.tekst .klein{font-size:15px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:17px;line-height:1.3;text-decoration:none}
+.btn:hover{background:#34343C}.btn.ghost{background:none;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.band{background:var(--ink);color:#fff;border-radius:20px;padding:44px 48px;margin-top:80px;display:grid;gap:8px}
+.band .lbl{color:#FF8A5E}
+.band p{color:#C9C9D1;max-width:620px}
+.band .btn{background:#fff;border-color:#fff;color:var(--ink)}.band .btn:hover{background:var(--ground)}
+.band .btn.ghost{background:none;color:#fff}.band .btn.ghost:hover{background:#fff;color:var(--ink)}
+.band :focus-visible{outline-color:#fff}
+.groep{border-top:1px solid var(--line);padding:48px 0 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px}
+.groep+.groep{margin-top:56px}
+.groep>div>p{color:var(--muted);margin-top:10px}
+.lessen{list-style:none;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.lessen li+li{border-top:1px solid var(--line)}
+.lessen a{display:grid;grid-template-columns:44px 1fr;gap:2px 12px;padding:20px 24px;text-decoration:none}
+.lessen a:hover{background:#fff}
+.lessen .nr{font-weight:600;color:var(--accent-text);line-height:1.6;font-size:16px}
+.lessen a p{grid-column:2;color:var(--muted);font-size:16px;line-height:1.5}
+.termen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.termen div{border-top:1px solid var(--line);padding:16px 0}
+.termen dt{font-weight:600}.termen dd{color:var(--muted);font-size:16px}
+.breed{border-top:1px solid var(--line);margin-top:56px;padding-top:48px}
+.breed h2+*{margin-top:20px}
+.breed .faq{max-width:820px}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:32px 0 56px;margin-top:64px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.foot nav{display:flex;gap:4px 20px;flex-wrap:wrap;align-items:center}
+.foot a{padding:10px 0}
+@media (max-width:960px){
+.hero{grid-template-columns:minmax(0,1fr);padding:24px 0 40px}
+.les{grid-template-columns:minmax(0,1fr);padding-top:32px}
+.tekst{grid-row:2}
+.toc{grid-column:1;position:static;margin-bottom:40px}
+.groep{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+:root{--pad:20px}
+body{font-size:17px}
+.nav{gap:0 12px}
+.navlinks{width:100%;gap:22px}
+.navlinks{order:3}
+.antwoord{font-size:18px}
+.tekst section+section{margin-top:44px}
+.termen{grid-template-columns:minmax(0,1fr)}
+.band{padding:32px 24px;margin-top:56px}
+.btn{width:100%}
+.lessen a{padding:18px;grid-template-columns:32px 1fr}
+.reel>.lbl,.reel>.rk{margin-left:20px;margin-right:20px}
+.reel dl{margin:18px 20px 0;padding:4px 16px}
+.reel dl div{grid-template-columns:82px 1fr}
+table,tbody,tr,th,td{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody tr{padding:16px 18px}
+tbody tr+tr{border-top:1px solid var(--line)}
+tbody tr+tr>*{border-top:0}
+th,td{padding:0}
+tbody th{font-size:17px}
+td{margin-top:6px}
+td::before{content:attr(data-kop);display:block;font-size:14px;color:var(--muted)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://werkwijs.app/#organisatie","name":"Werkwijs","url":"https://werkwijs.app/","logo":{"@type":"ImageObject","url":"https://werkwijs.app/logo-512.png","width":512,"height":512},"sameAs":["https://www.instagram.com/werkwijs/"]},{"@type":"WebSite","@id":"https://werkwijs.app/#website","name":"Werkwijs","url":"https://werkwijs.app/","inLanguage":"nl","publisher":{"@id":"https://werkwijs.app/#organisatie"}},{"@type":"WebPage","@id":"https://werkwijs.app/ai-101/ai-bouwen-valkuilen/#pagina","url":"https://werkwijs.app/ai-101/ai-bouwen-valkuilen/","name":"Bouwen met AI: 8 valkuilen en hoe je ze omzeilt | Werkwijs","description":"Een app bouwen met AI is zo gebeurd. Hem goed krijgen niet. Acht valkuilen bij bouwen met AI, met per valkuil wat je eraan doet voordat het misgaat.","inLanguage":"nl","isPartOf":{"@id":"https://werkwijs.app/#website"},"breadcrumb":{"@id":"https://werkwijs.app/ai-101/ai-bouwen-valkuilen/#kruimel"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://werkwijs.app/ai-101/beeld/ai-bouwen-valkuilen.png","width":1200,"height":630},"datePublished":"2026-12-28","dateModified":"2026-12-28","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".antwoord"]},"mainEntity":{"@id":"https://werkwijs.app/ai-101/ai-bouwen-valkuilen/#artikel"}},{"@type":"BreadcrumbList","@id":"https://werkwijs.app/ai-101/ai-bouwen-valkuilen/#kruimel","itemListElement":[{"@type":"ListItem","position":1,"name":"Werkwijs","item":"https://werkwijs.app/"},{"@type":"ListItem","position":2,"name":"AI 101","item":"https://werkwijs.app/ai-101/"},{"@type":"ListItem","position":3,"name":"Bouwen met AI: de valkuilen","item":"https://werkwijs.app/ai-101/ai-bouwen-valkuilen/"}]},{"@type":["Article","LearningResource"],"@id":"https://werkwijs.app/ai-101/ai-bouwen-valkuilen/#artikel","headline":"Bouwen met AI: 8 valkuilen.","description":"Een app bouwen met AI is zo gebeurd. Hem goed krijgen niet. Acht valkuilen bij bouwen met AI, met per valkuil wat je eraan doet voordat het misgaat.","abstract":"De grootste valkuil bij bouwen met AI is denken dat het klaar is omdat het werkt. Een eerste versie staat er in een middag. Daarna komen de vragen: klopt het ook met rare invoer, wie kan bij de gegevens, wat mag van de wet en wie lost het op als het stukgaat?","image":{"@type":"ImageObject","url":"https://werkwijs.app/ai-101/beeld/ai-bouwen-valkuilen.png","width":1200,"height":630},"inLanguage":"nl","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@id":"https://werkwijs.app/#organisatie"},"publisher":{"@id":"https://werkwijs.app/#organisatie"},"mainEntityOfPage":{"@id":"https://werkwijs.app/ai-101/ai-bouwen-valkuilen/#pagina"},"isPartOf":{"@id":"https://werkwijs.app/ai-101/#lessen"},"position":9,"learningResourceType":"Uitleg","educationalLevel":"Beginner","isAccessibleForFree":true,"articleSection":"Bouwen met AI","about":"Bouwen met AI: de valkuilen"},{"@type":"FAQPage","@id":"https://werkwijs.app/ai-101/ai-bouwen-valkuilen/#vragen","isPartOf":{"@id":"https://werkwijs.app/ai-101/ai-bouwen-valkuilen/#pagina"},"inLanguage":"nl","mainEntity":[{"@type":"Question","name":"Kan ik zonder te programmeren een app bouwen met AI?","acceptedAnswer":{"@type":"Answer","text":"Ja, voor iets kleins lukt dat goed. Hoe meer gebruikers, gegevens of geld erbij komen, hoe belangrijker het wordt dat iemand met ervaring meekijkt."}},{"@type":"Question","name":"Wat is vibe coding?","acceptedAnswer":{"@type":"Answer","text":"Vibe coding is software maken door AI te vertellen wat je wilt en vooral naar het resultaat te kijken, niet naar de code. Prima voor een proefje. Voor iets dat live gaat, moet je ook onder de motorkap laten kijken."}},{"@type":"Question","name":"Hoe weet ik of iets echt af is?","acceptedAnswer":{"@type":"Answer","text":"Schrijf vooraf op wanneer je tevreden bent, bijvoorbeeld in vijf controles. Voer ze zelf uit, ook met rare invoer. Pas als alles klopt, is het af."}}]}]}</script>
+</head>
+<body data-thema="ai-101-ai-bouwen-valkuilen">
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="wrap">
+<header class="nav">
+<a class="brand" href="../../"><img src="../../logo.png" width="32" height="32" alt="">Werkwijs</a>
+<nav class="navlinks" aria-label="Hoofdmenu"><a href="../">AI 101</a><a href="../../#prompts">Prompts</a><a href="../../#blauwdrukken">Blauwdrukken</a></nav><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram"><span class="igi"></span></a>
+</header>
+<nav class="kruim" aria-label="Kruimelpad"><ol><li><a href="../../">Werkwijs</a></li><li><a href="../">AI 101</a></li><li aria-current="page">Bouwen met AI: de valkuilen</li></ol></nav>
+<main id="inhoud">
+<div class="hero"><div><span class="lbl">AI 101 · Les 9 van 13</span><h1>Bouwen met AI: <mark>8 valkuilen.</mark></h1><p class="antwoord">De grootste valkuil bij bouwen met AI is denken dat het klaar is omdat het werkt. Een eerste versie staat er in een middag. Daarna komen de vragen: klopt het ook met rare invoer, wie kan bij de gegevens, wat mag van de wet en wie lost het op als het stukgaat?</p></div><aside class="reel" aria-label="In beeld"><progress max="13" value="9" aria-label="Les 9 van 13"></progress><span class="lbl">Je eerste app</span><p class="rk">Hij doet het. <mark>En nu?</mark></p><dl><div><dt>10:00</dt><dd>“Het werkt al!”</dd></div><div><dt>11:30</dt><dd>“Even online zetten.”</dd></div><div><dt>14:00</dt><dd>“Wie zijn deze mensen?”</dd></div><div><dt>14:05</dt><dd>“Waarom zien ze alles?”</dd></div></dl></aside></div>
+<div class="les"><nav class="toc" aria-label="In deze les"><span class="lbl">In deze les</span><ul><li><a href="#welke-valkuilen-kom-je-tegen">Welke valkuilen kom je tegen?</a></li><li><a href="#hoe-pak-je-het-wel-aan">Hoe pak je het wel aan?</a></li><li><a href="#wanneer-moet-je-hulp-vragen">Wanneer moet je hulp vragen?</a></li><li><a href="#de-drie-grote-onderwerpen">De drie grote onderwerpen</a></li><li><a href="#vragen">Veelgestelde vragen</a></li></ul></nav>
+<article class="tekst">
+<section id="welke-valkuilen-kom-je-tegen"><h2>Welke valkuilen kom je tegen?</h2>
+<ol><li><strong>Bouwen voordat je weet wat.</strong> Schrijf eerst in vijf zinnen op voor wie het is en wat het moet doen. AI bouwt anders vlot het verkeerde.</li><li><strong>Alles in één keer vragen.</strong> Een hele app in één opdracht geeft een grote berg waar je geen grip op hebt. Vraag één onderdeel, test het en ga dan verder.</li><li><strong>Alleen testen wat goed gaat.</strong> Vul ook eens niets in. Of een naam met een apostrof. Of klik twee keer op verzenden.</li><li><strong>Geen weg terug.</strong> Bewaar elke werkende versie. Dat kan met Git, of voor nu met een kopie van de map.</li><li><strong>“Klaar” geloven.</strong> AI zegt snel dat het af is. Vraag om bewijs en probeer het zelf.</li><li><strong>Sleutels in de code.</strong> Wachtwoorden en API-sleutels horen niet in je bestanden. Hoe het wel moet, staat bij <a href="../ai-security/">security</a>.</li><li><strong>Niet snappen wat er staat.</strong> Je hoeft niet elke regel te lezen. Je moet wel kunnen vertellen waar de gegevens staan en wie erbij kan.</li><li><strong>Vergeten dat het blijft bestaan.</strong> Iemand moet updates doen, de rekening betalen en de mail beantwoorden als het stuk is.</li></ol></section>
+<section id="hoe-pak-je-het-wel-aan"><h2>Hoe pak je het wel aan?</h2>
+<p>Laat AI eerst vragen stellen. Dat voelt traag, maar je haalt de fouten eruit voordat ze gebouwd zijn.</p>
+<div class="prompt"><p>Ik wil dit bouwen: [idee]. Bouw nog niets. Stel me eerst maximaal 7 vragen over wie het gebruikt, welke gegevens erin komen en wat er mis kan gaan. Maak daarna een plan in kleine stappen, met per stap hoe ik test of het werkt.</p><div class="pv"><button class="copy" type="button" data-copy="Ik wil dit bouwen: [idee]. Bouw nog niets. Stel me eerst maximaal 7 vragen over wie het gebruikt, welke gegevens erin komen en wat er mis kan gaan. Maak daarna een plan in kleine stappen, met per stap hoe ik test of het werkt." hidden>Kopieer</button><span class="copied" role="status"></span></div></div></section>
+<section id="wanneer-moet-je-hulp-vragen"><h2>Wanneer moet je hulp vragen?</h2>
+<p>Voor een rekenhulpje voor jezelf hoef je niemand te bellen. Laat een ervaren ontwikkelaar meekijken zodra een van deze dingen speelt:</p>
+<ul><li>Mensen maken een account aan of loggen in.</li><li>Er gaat geld om.</li><li>Je bewaart gegevens van klanten, patiënten of leerlingen.</li><li>Je werkgever of een klant gaat erop vertrouwen.</li></ul></section>
+<section id="de-drie-grote-onderwerpen"><h2>De drie grote onderwerpen</h2>
+<p>Privacy, wet en veiligheid lopen vaak door elkaar. Hier staan ze los, elk met een lijstje om af te vinken.</p>
+<ul><li><a href="../ai-en-privacy/">AI en privacy</a>: welke gegevens mogen erin en welke niet.</li><li><a href="../ai-wet/">De AI-wet</a>: wat de Europese regels van jou vragen.</li><li><a href="../ai-security/">Security</a>: hoe je lekken en misbruik voorkomt.</li><li><a href="../ai-veilig-live/">Veilig live</a>: de lijst voor de dag dat je hem aanzet.</li></ul></section>
+<section id="vragen"><h2>Veelgestelde vragen</h2><div class="faq"><details><summary><h3>Kan ik zonder te programmeren een app bouwen met AI?</h3></summary><p>Ja, voor iets kleins lukt dat goed. Hoe meer gebruikers, gegevens of geld erbij komen, hoe belangrijker het wordt dat iemand met ervaring meekijkt.</p></details><details><summary><h3>Wat is vibe coding?</h3></summary><p>Vibe coding is software maken door AI te vertellen wat je wilt en vooral naar het resultaat te kijken, niet naar de code. Prima voor een proefje. Voor iets dat live gaat, moet je ook onder de motorkap laten kijken.</p></details><details><summary><h3>Hoe weet ik of iets echt af is?</h3></summary><p>Schrijf vooraf op wanneer je tevreden bent, bijvoorbeeld in vijf controles. Voer ze zelf uit, ook met rare invoer. Pas als alles klopt, is het af.</p></details></div></section>
+<section id="bronnen"><p class="klein">Bijgewerkt op <time datetime="2026-12-28">28 december 2026</time>. Deze uitleg is gemaakt met hulp van AI, en de feiten zijn vergeleken met openbare bronnen. Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=AI%20101">info@boxme.nl</a>.</p></section>
+</article></div>
+<section class="band" id="volgende" data-ww-einde><span class="lbl">Les 10 van 13</span><h2>Valkuil 1: privacy</h2><p>Mag je klantgegevens in ChatGPT zetten? Lees wat de AVG vraagt, wanneer het een datalek is en hoe je AI gebruikt zonder gegevens van anderen te delen.</p><div class="knoppen"><a class="btn" href="../ai-en-privacy/">Volgende les</a><a class="btn ghost" href="../">Alle lessen</a></div></section>
+</main>
+<footer class="foot"><span>Werkwijs · AI in gewone taal</span><nav aria-label="Voet"><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="igi" aria-hidden="true"></span>Instagram: @werkwijs</a></nav></footer>
+</div>
+<script src="../../prompts/kopieer.js?v=1" defer></script>
+<script src="../../meten.js?v=7" data-wortel="../../" defer></script>
+</body>
+</html>

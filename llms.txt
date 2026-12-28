@@ -11,6 +11,25 @@ Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. D
 - [Over Werkwijs](https://werkwijs.app/#over): achtergrond
 - [Instagram @werkwijs](https://www.instagram.com/werkwijs/): reels en carrousels bij elk thema
 
+## AI 101
+
+Gratis uitleg over AI in gewone taal, dertien lessen. Elke pagina begint met een kort antwoord.
+
+- [AI 101, overzicht](https://werkwijs.app/ai-101/): alle lessen en een begrippenlijst
+- [Wat is AI?](https://werkwijs.app/ai-101/wat-is-ai/): AI is software die taken doet waar je normaal je hoofd voor gebruikt: tekst schrijven, beelden herkennen, een vraag beantwoorden. De AI die je nu overal ziet, zoals ChatGPT, Claude en Gemini, heeft patronen geleerd uit enorm veel tekst. Daarmee voorspelt hij steeds het volgende stukje van een antwoord.
+- [Wat doet AI?](https://werkwijs.app/ai-101/wat-doet-ai/): AI helpt je met schrijven, samenvatten, ordenen, bedenken, uitleggen en controleren. Het is vooral handig voor een eerste versie: jij geeft de opdracht en de gegevens, AI maakt een opzet en jij maakt hem af. Beslissen en controleren blijven jouw werk.
+- [OpenAI, Google, Anthropic en xAI](https://werkwijs.app/ai-101/ai-aanbieders/): De vier bekendste AI-aanbieders zijn OpenAI (ChatGPT), Google (Gemini), Anthropic (Claude) en xAI (Grok). Alle vier hebben een assistent die schrijft, zoekt en meedenkt, met een gratis versie en betaalde abonnementen. Het grootste verschil zit in de apps eromheen.
+- [Welke AI is er nog meer?](https://werkwijs.app/ai-101/andere-ai-tools/): Naast ChatGPT, Gemini, Claude en Grok kom je vooral Microsoft Copilot, Mistral Vibe, Perplexity, Meta AI en DeepSeek tegen. Nederland heeft met GPT-NL een eigen taalmodel. Voor beeld, stem, muziek en vertalen bestaan aparte tools.
+- [Wat is een agent?](https://werkwijs.app/ai-101/wat-is-een-ai-agent/): Een AI-agent is AI die een doel krijgt en zelf de stappen uitvoert om daar te komen. Een chatbot geeft antwoord. Een agent zoekt iets op, opent een bestand, past iets aan, kijkt of het gelukt is en gaat dan verder. Jij bepaalt het doel en wat hij mag aanraken.
+- [Wat is een skill?](https://werkwijs.app/ai-101/wat-is-een-skill/): Een skill is een map met instructies waarin staat hoe AI een bepaalde taak moet doen. Je schrijft één keer op hoe jij het wilt. Daarna pakt de AI de skill er zelf bij zodra de taak langskomt. In de map zit altijd het bestand SKILL.md, vaak met voorbeelden of sjablonen erbij.
+- [Wat is een MCP?](https://werkwijs.app/ai-101/wat-is-mcp/): MCP (Model Context Protocol) is een open standaard waarmee je AI aan andere apps koppelt, zoals je agenda, je bestanden of een database. Vergelijk het met een stekker die overal past. Zonder koppeling weet AI alleen wat jij erin plakt. Met MCP kan hij het zelf opzoeken, en soms ook aanpassen.
+- [Chat of CLI?](https://werkwijs.app/ai-101/chat-of-cli/): Een chat is een gesprek in je browser of app: jij vraagt, AI antwoordt. Een CLI, zoals Claude Code, Codex of OpenCode, start je in de terminal van je computer. Daar werkt de AI in je eigen bestanden: hij leest ze, past ze aan en voert opdrachten uit. Een chat denkt mee, een CLI werkt mee.
+- [Bouwen met AI: de valkuilen](https://werkwijs.app/ai-101/ai-bouwen-valkuilen/): De grootste valkuil bij bouwen met AI is denken dat het klaar is omdat het werkt. Een eerste versie staat er in een middag. Daarna komen de vragen: klopt het ook met rare invoer, wie kan bij de gegevens, wat mag van de wet en wie lost het op als het stukgaat?
+- [Valkuil 1: privacy](https://werkwijs.app/ai-101/ai-en-privacy/): Zet geen gegevens van anderen in een AI-assistent, tenzij je organisatie dat heeft geregeld. Namen, mailadressen, klantnummers en dossiers zijn persoonsgegevens en daarvoor geldt de AVG. Plak je ze tegen de afspraken in een chatbot, dan is dat volgens de Autoriteit Persoonsgegevens een datalek.
+- [Valkuil 2: de AI-wet](https://werkwijs.app/ai-101/ai-wet/): De Europese AI-wet (AI Act) deelt AI in naar risico. Hoe groter het risico voor mensen, hoe strenger de regels. Voor een mail herschrijven hoef je bijna niets. Heb je een chatbot op je site, dan moeten bezoekers weten dat ze met AI praten. De zware regels voor hoog risico gaan voor de meeste toepassingen in op 2 december 2027.
+- [Valkuil 3: security](https://werkwijs.app/ai-101/ai-security/): De grootste veiligheidsrisico’s bij AI zijn prompt injection (verstopte opdrachten in tekst), gevoelige gegevens die naar buiten komen en agents die te veel mogen. Bouw je zelf iets, dan komen daar sleutels in je code en open databases bij. Je voorkomt het meeste met weinig toegang en een mens bij het laatste stapje.
+- [Veilig live in 15 checks](https://werkwijs.app/ai-101/ai-veilig-live/): Zet je app pas live als je drie dingen weet: wie bij de gegevens kan, hoe je teruggaat naar de vorige versie en wie het merkt als het stuk is. Test eerst op een proefomgeving met nepgegevens. Laat daarna een klein groepje binnen en open de deur pas verder als dat een week goed gaat.
+
 ## Weekthema's
 
 - [Mail](https://werkwijs.app/#thema-mail): vanaf 28 december 2026

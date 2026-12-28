@@ -5,7 +5,7 @@ import base64, hashlib, json, pathlib, re, sys
 site, doel, bron = (pathlib.Path(p) for p in sys.argv[1:4])
 scripts, stijlen = set(), set()
 code = lambda t: "'sha256-" + base64.b64encode(hashlib.sha256(t.encode()).digest()).decode() + "'"
-for f in [f for map in (site, bron) for deel in ('*.html', 'en/*.html', 'prompts/*/index.html') for f in map.glob(deel)]:
+for f in [f for map in (site, bron) for deel in ('*.html', 'en/*.html', 'prompts/*/index.html', 'ai-101/*.html', 'ai-101/*/index.html') for f in map.glob(deel)]:
     t = f.read_bytes().decode()
     for attr, inhoud in re.findall(r'<script([^>]*)>(.*?)</script>', t, re.S):
         if 'src=' not in attr and 'ld+json' not in attr: scripts.add(code(inhoud))

@@ -50,7 +50,7 @@
     if (t.closest('[data-ww-voorkeur]')) { e.preventDefault(); toon(true); return; }
 
     var a = t.closest('a[href]'); if (!a) return;
-    var href = a.getAttribute('href') || '', d = { klik_tekst: schoon(a.textContent) || schoon(a.getAttribute('aria-label')), klik_plek: plek(a) };
+    var href = a.getAttribute('href') || '', d = { klik_tekst: schoon(a.textContent) || schoon(a.getAttribute('aria-label')), klik_plek: plek(a), thema: document.body.dataset.thema };
     // De ene oproep voor de blauwdrukken: overal dezelfde knop, klik_plek zegt waar er is geklikt.
     if (a.hasAttribute('data-ww-cta')) {
       d.klik_doel = a.getAttribute('data-ww-cta'); stuur('ww_blauwdruk_cta', d);
@@ -78,8 +78,19 @@
     var d = e.target;
     if (!klaar || !d || !d.classList) return;
     if (d.classList.contains('thema') && d.open) stuur('ww_thema_open', { thema: d.id.replace('thema-', ''), klik_plek: 'prompts' });
-    else if (d.tagName === 'DETAILS' && d.open && d.closest('#vragen')) stuur('ww_vraag_open', { klik_tekst: schoon((d.querySelector('summary') || {}).textContent), klik_plek: 'vragen' });
+    else if (d.tagName === 'DETAILS' && d.open && d.closest('#vragen')) stuur('ww_vraag_open', { klik_tekst: schoon((d.querySelector('summary') || {}).textContent), klik_plek: 'vragen', thema: document.body.dataset.thema });
   }, true);
+
+  // AI 101: telt een les als gelezen zodra het blok met de volgende les in beeld komt, een keer per bezoek aan de pagina.
+  function volgLezen() {
+    var einde = document.querySelector('[data-ww-einde]');
+    if (!einde || !window.IntersectionObserver) return;
+    var kijk = new IntersectionObserver(function (r) {
+      if (!r.some(function (x) { return x.isIntersecting; })) return;
+      kijk.disconnect(); stuur('ww_les_gelezen', { thema: document.body.dataset.thema, klik_plek: 'volgende' });
+    }, { threshold: 0.4 });
+    kijk.observe(einde);
+  }
 
   // Keuze voor statistieken: standaard uit. Zonder "ja" wordt Google Tag Manager niet geladen (zie het script in de head).
   // Beide knoppen zien er gelijk uit en staan op dezelfde laag: weigeren is even makkelijk als toestaan.
@@ -127,6 +138,7 @@
     if (focus) balk.querySelector('button').focus();
   }
   function start() {
+    volgLezen();
     // Link in de voet om de keuze later te wijzigen.
     var voet = document.querySelector('.footlinks, .foot nav');
     if (voet && !voet.querySelector('[data-ww-voorkeur]')) {
