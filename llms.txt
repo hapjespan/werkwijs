@@ -2,12 +2,12 @@
 
 > Werkwijs helpt je AI vast te gebruiken in je dagelijks werk. Elke week staan er drie gratis AI-prompts rond een werkthema op de site en op Instagram (@werkwijs). Blauwdrukken maken van zo'n prompt een vaste werkwijze.
 
-Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. De prompts werken in elke AI-assistent; de blauwdrukken zijn gemaakt voor en getest met Claude.
+Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. De prompts werken in elke AI-assistent; de blauwdrukken zijn in de maak en worden gemaakt voor Claude.
 
 ## Pagina's
 
 - [Prompts per thema](https://werkwijs.app/#prompts): gratis prompts om te kopiëren, per weekthema
-- [Blauwdrukken](https://werkwijs.app/#blauwdrukken): wat er in een blauwdruk zit en voor welke thema's
+- [Blauwdrukken](https://werkwijs.app/#blauwdrukken): in de maak: wat er in een blauwdruk komt en voor welke thema's
 - [Over Werkwijs](https://werkwijs.app/#over): achtergrond
 - [Instagram @werkwijs](https://www.instagram.com/werkwijs/): reels en carrousels bij elk thema
 
@@ -37,7 +37,7 @@ Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. D
 Een prompt is een vraag die je elke keer opnieuw typt. Een blauwdruk is een map met jouw context, vaste prompts, sjablonen en een voorbeeld. Je richt hem een keer in en gebruikt hem daarna elke dag.
 
 ### Voor welke AI-assistent is dit gemaakt?
-De prompts werken in elke AI-assistent. De blauwdrukken zijn gemaakt voor en getest met Claude. De bestanden zijn gewone tekst, dus de opzet is over te nemen in een andere assistent die met bestanden kan werken.
+De prompts werken in elke AI-assistent. De blauwdrukken worden gemaakt voor Claude. De bestanden zijn gewone tekst, dus de opzet is over te nemen in een andere assistent die met bestanden kan werken.
 
 ### Heb ik technische kennis nodig?
 Nee. Je moet mappen en tekstbestanden kunnen aanmaken. Meer niet.
@@ -45,11 +45,8 @@ Nee. Je moet mappen en tekstbestanden kunnen aanmaken. Meer niet.
 ### Wat mag ik wel en niet in AI zetten?
 Plak nooit wachtwoorden, persoonsgegevens van klanten of vertrouwelijke stukken van anderen. Lees cijfers, namen en bronnen altijd na. En vraag wat bij jouw organisatie is toegestaan. De blauwdrukken zelf staan op je eigen computer.
 
-### Hoe krijg ik de bestanden?
-Je mailt welke blauwdruk je wilt. Je krijgt een betaalverzoek en daarna de bestanden per mail.
-
-### Wat als het niet bij me past?
-Mail binnen 14 dagen en je krijgt je geld terug.
+### Wanneer komen de blauwdrukken?
+Ze zijn in de maak. Volg @werkwijs op Instagram, daar hoor je het als eerste. Tot die tijd kopieer je de prompts gratis op deze site.
 
 ## Optional
 

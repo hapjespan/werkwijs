@@ -51,7 +51,10 @@
 
     var a = t.closest('a[href]'); if (!a) return;
     var href = a.getAttribute('href') || '', d = { klik_tekst: schoon(a.textContent) || schoon(a.getAttribute('aria-label')), klik_plek: plek(a) };
-    if (/^mailto:/i.test(href) || /email-protection/.test(href)) {
+    // De ene oproep voor de blauwdrukken: overal dezelfde knop, klik_plek zegt waar er is geklikt.
+    if (a.hasAttribute('data-ww-cta')) {
+      d.klik_doel = a.getAttribute('data-ww-cta'); stuur('ww_blauwdruk_cta', d);
+    } else if (/^mailto:/i.test(href) || /email-protection/.test(href)) {
       var ond = /[?&]subject=([^&]*)/i.exec(href), onderwerp = '';
       try { onderwerp = ond ? decodeURIComponent(ond[1]) : ''; } catch (x) {}
       d.klik_doel = onderwerp || 'mail';
