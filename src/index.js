@@ -1,6 +1,6 @@
 // Werkwijs meldingen: bewaart aanmeldingen en stuurt elke werkdag om 7:30 (Nederlandse tijd)
 // een melding dat de nieuwe post online staat. Draait als Cloudflare Worker op werkwijs.app/push/*.
-// Laat daarnaast de themapagina's (/prompts/<thema>/) pas door vanaf de maandag van het thema, en houdt ze tot dan uit de sitemap.
+// Bouwt daarnaast de themapagina's uit de database en geeft ze pas vrij vanaf de maandag van het thema.
 // Opslag: KV-namespace met binding PUSH. De VAPID-sleutels maakt de Worker zelf aan en bewaart ze in KV.
 
 const SITE = 'https://werkwijs.app';
@@ -47,7 +47,7 @@ export function meldingVan(datum, dag) {
   if (!thema) return null;
   const [slug, naam, voor] = thema;
   if (dag === 'Mon' || dag === 'Wed' || dag === 'Fri') return { title: `Nieuwe reel: ${naam}`, body: `Een prompt voor ${voor}, in een halve minuut. Nu op @werkwijs.`, url: INSTAGRAM, tag: 'werkwijs-' + datum };
-  if (dag === 'Tue') return { title: `3 prompts voor ${voor}`, body: 'De carrousel staat op @werkwijs. Kopieer de prompts op de site.', url: `${SITE}/?ref=push-melding-${slug}#thema-${slug}`, tag: 'werkwijs-' + datum };
+  if (dag === 'Tue') return { title: `3 prompts voor ${voor}`, body: 'De carrousel staat op @werkwijs. Kopieer de prompts op de site.', url: `${SITE}/prompts/${slug}/?ref=push-melding-${slug}`, tag: 'werkwijs-' + datum };
   if (dag === 'Thu') return { title: `Nieuwe carrousel: ${naam}`, body: `Meer uit ${voor} halen. Nu op @werkwijs.`, url: INSTAGRAM, tag: 'werkwijs-' + datum };
   return null;
 }
@@ -118,29 +118,67 @@ async function alleAanmeldingen(env) {
   return uit;
 }
 
-// Thema's die op deze datum nog niet zijn verschenen.
-export const komend = (datum) => THEMAS.filter((t) => t[3] > datum).map((t) => t[0]);
+// ---------- themapagina's uit de database ----------
+// KV-sleutel "themas": { slug: { naam, start, title, h1, omschrijving, intro, prompts, letop, slot } }.
+// Alles gaat pas naar buiten vanaf de datum in "start"; de vorm komt uit /prompts/sjabloon/ op de site.
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const alineas = (t) => String(t).split('\n').map((x) => `<p>${esc(x)}</p>`).join('');
+const punten = (l) => '<ul>' + l.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+const kopieer = (t) => `<button class="copy" type="button" data-copy="${esc(t)}" hidden>Kopieer</button><span class="copied" role="status"></span>`;
 
-async function pagina(request, pad) {
-  const straks = komend(nlTijd().datum);
+export async function verschenen(env, datum) {
+  const alles = (await env.PUSH.get('themas', { type: 'json', cacheTtl: 300 })) || {};
+  return Object.fromEntries(Object.entries(alles).filter(([, d]) => d.start && d.start <= datum));
+}
+export function maakBlok(slug, d) {
+  const kaarten = d.prompts.map((p, i) => p.prompt
+    ? `<div class="prompt"><span class="pl">Prompt ${i + 1} van ${d.prompts.length}</span><p class="pt">${esc(p.prompt)}</p><div class="pv"><span class="bij">${esc(p.bij || '')}</span>${kopieer(p.prompt)}</div></div>`
+    : `<div class="prompt lijst"><span class="pl">${esc(p.label)}</span>${punten(p.lijst)}</div>`).join('');
+  return `<div class="rij">${kaarten}</div><p class="uitleg"><a href="prompts/${slug}/">Uitleg en voorbeelden bij dit thema</a></p>\n`;
+}
+export function maakPagina(sjabloon, slug, d) {
+  const url = `${SITE}/prompts/${slug}/`;
+  const inhoud = d.prompts.map((p, i) => `<section><h2>${i + 1}. ${esc(p.titel)}</h2>\n${alineas(p.wanneer)}\n<div class="prompt">${p.prompt ? `<p>${esc(p.prompt)}</p><div class="pv">${kopieer(p.prompt)}</div>` : punten(p.lijst)}</div>\n` +
+    `<h3>Waarom dit werkt</h3>${alineas(p.waarom)}\n<h3>Voorbeeld</h3><div class="kader"><p class="vb">${esc(p.voor_label)}</p>${alineas(p.voor)}<p class="vb">${esc(p.na_label)}</p>${alineas(p.na)}</div>\n` +
+    `<h3>${p.prompt ? 'Pas hem aan' : 'Zo pak je het aan'}</h3>${punten(p.aanpassen)}</section>`).join('\n');
+  const org = { '@type': 'Organization', '@id': SITE + '/#organisatie', name: 'Werkwijs', url: SITE + '/', logo: SITE + '/logo-512.png' };
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', headline: d.h1, description: d.omschrijving, inLanguage: 'nl', url, mainEntityOfPage: url, image: SITE + '/deelbeeld.png', datePublished: d.start, dateModified: d.gewijzigd || d.start, author: org, publisher: org },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Werkwijs', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Prompts: ' + d.naam, item: url }] }] }).replace(/</g, '\\u003c');
+  const vul = { slug, url, title: esc(d.title), h1: esc(d.h1), omschrijving: esc(d.omschrijving), naam: esc(d.naam), intro: esc(d.intro), inhoud, letop: punten(d.letop), slot: alineas(d.slot), ld };
+  return sjabloon.replace('<meta name="robots" content="noindex">\n', '').replace(/\{\{(\w+)\}\}/g, (heel, k) => (k in vul ? vul[k] : heel));
+}
+const nietGevonden = () => new Response('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Niet gevonden · Werkwijs</title><h1>Deze pagina is er niet, of nog niet</h1><p>Elke maandag verschijnt er een thema.</p><p><a href="/#prompts">Bekijk de prompts die er al staan</a></p></html>', {
+  status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", 'x-content-type-options': 'nosniff' } });
+
+async function pagina(request, env, pad) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
+  if (pad === '/prompts/kopieer.js') return fetch(request);
+  const open = await verschenen(env, nlTijd().datum);
   if (pad === '/sitemap.xml') {
-    const r = await fetch(request);
-    if (!r.ok || request.method !== 'GET') return r;
-    const xml = (await r.text()).split('\n').filter((regel) => !straks.some((s) => regel.includes(`/prompts/${s}/`))).join('\n');
-    return new Response(xml, { status: 200, headers: { 'content-type': 'text/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+    const r = await fetch(SITE + pad); if (!r.ok) return r;
+    const regels = Object.entries(open).map(([s, d]) => `  <url><loc>${SITE}/prompts/${s}/</loc><lastmod>${d.gewijzigd || d.start}</lastmod></url>\n`).join('');
+    return new Response((await r.text()).replace('</urlset>', regels + '</urlset>'), { headers: { 'content-type': 'text/xml; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' } });
   }
-  let deel = ''; try { deel = decodeURIComponent(pad).toLowerCase(); } catch (e) { return new Response('Niet gevonden', { status: 404 }); }
-  if (straks.some((s) => deel.split('/').includes(s))) {
-    return new Response('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Nog niet verschenen · Werkwijs</title><h1>Dit thema is nog niet verschenen</h1><p><a href="/#prompts">Bekijk de prompts die er al staan</a></p></html>', {
-      status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", 'x-content-type-options': 'nosniff' } });
+  if (pad === '/llms.txt') {
+    const r = await fetch(SITE + pad); if (!r.ok) return r;
+    return new Response((await r.text()).replace(/\/#thema-([a-z-]+)/g, (heel, s) => (open[s] ? `/prompts/${s}/` : heel)), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' } });
   }
-  return fetch(request);
+  const m = pad.match(/^\/prompts\/([a-z-]+)(\/|\/index\.html|\/blok\.html)?$/);
+  if (!m || !Object.hasOwn(open, m[1])) return nietGevonden();
+  const [, slug, rest] = m;
+  if (rest === '/blok.html') return new Response(maakBlok(slug, open[slug]), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' } });
+  if (rest !== '/') return Response.redirect(`${SITE}/prompts/${slug}/`, 301);
+  const r = await fetch(SITE + '/prompts/sjabloon/'); if (!r.ok) return r;
+  const koppen = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' });
+  for (const k of ['content-security-policy', 'x-content-type-options', 'x-frame-options', 'referrer-policy']) if (r.headers.get(k)) koppen.set(k, r.headers.get(k));
+  return new Response(maakPagina(await r.text(), slug, open[slug]), { headers: koppen });
 }
 
 export default {
   async fetch(request, env) {
     const pad = new URL(request.url).pathname;
-    if (pad === '/sitemap.xml' || pad.startsWith('/prompts/')) return pagina(request, pad);
+    if (pad === '/sitemap.xml' || pad === '/llms.txt' || pad.startsWith('/prompts/')) return pagina(request, env, pad);
     if (request.method === 'GET' && pad === '/push/sleutel') return json({ sleutel: (await vapid(env)).publiek });
     if (request.method === 'GET' && pad === '/push/stand') return json({ aanmeldingen: (await alleAanmeldingen(env)).length });
     if (request.method === 'POST' && (pad === '/push/aan' || pad === '/push/uit')) {

@@ -10,3 +10,7 @@ Cloudflare Worker op `werkwijs.app/push/*`. Bewaart aanmeldingen voor meldingen 
 Opslag: KV-namespace `werkwijs-meldingen` (binding `PUSH`). De VAPID-sleutels maakt de Worker zelf aan bij het eerste gebruik en bewaart ze in KV; er staan geen geheimen in deze code.
 
 De teksten en het weekritme staan in `src/index.js` (`THEMAS` en `meldingVan`). Uitrollen: de code van `src/index.js` in Cloudflare plakken (Workers, werkwijs-meldingen, Edit code) en op Deploy klikken. Er is bewust geen koppeling tussen Cloudflare en GitHub.
+
+## Themapagina's
+
+De inhoud staat niet in deze openbare repo maar in KV, onder de sleutel `themas` (JSON). Elk thema heeft een `start`; tot die datum geeft de Worker een 404 en ontbreekt het in de sitemap en `llms.txt`. De vorm staat in `prompts/sjabloon/index.html` op de tak `gh-pages`.

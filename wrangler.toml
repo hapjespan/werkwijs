@@ -7,6 +7,7 @@ workers_dev = false
 routes = [
   { pattern = "werkwijs.app/push/*", zone_name = "werkwijs.app" },
   { pattern = "werkwijs.app/prompts/*", zone_name = "werkwijs.app" },
+  { pattern = "werkwijs.app/llms.txt", zone_name = "werkwijs.app" },
   { pattern = "werkwijs.app/sitemap.xml", zone_name = "werkwijs.app" },
 ]
 
