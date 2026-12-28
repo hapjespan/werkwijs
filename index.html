@@ -506,7 +506,7 @@ html:not(.js) .tabs{display:none}
     };
     window.addEventListener('scroll', function () { if (!bezig) { bezig = true; requestAnimationFrame(upd); } }, { passive: true });
     window.addEventListener('resize', upd);
-    upd();
+    // Geen meting bij het laden: de knop begint verborgen en een pagina die lager opent geeft zelf een scroll-melding.
   }
 })();
 
