@@ -1,0 +1,61 @@
+# Werkwijs
+
+> Werkwijs helpt je AI vast te gebruiken in je dagelijks werk. Elke week staan er drie gratis AI-prompts rond een werkthema op de site en op Instagram (@werkwijs). Blauwdrukken maken van zo'n prompt een vaste werkwijze.
+
+Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. De prompts werken in elke AI-assistent; de blauwdrukken zijn gemaakt voor en getest met Claude.
+
+## Pagina's
+
+- [Prompts per thema](https://werkwijs.app/#prompts): gratis prompts om te kopiëren, per weekthema
+- [Blauwdrukken](https://werkwijs.app/#blauwdrukken): wat er in een blauwdruk zit en voor welke thema's
+- [Over Werkwijs](https://werkwijs.app/#over): achtergrond
+- [Instagram @werkwijs](https://www.instagram.com/werkwijs/): reels en carrousels bij elk thema
+
+## Weekthema's
+
+- [Mail](https://werkwijs.app/#thema-mail): vanaf 28 december 2026
+- [Overleg](https://werkwijs.app/#thema-overleg): vanaf 4 januari 2027
+- [Planning](https://werkwijs.app/#thema-planning): vanaf 11 januari 2027
+- [Schrijven](https://werkwijs.app/#thema-schrijven): vanaf 18 januari 2027
+- [Lange documenten](https://werkwijs.app/#thema-lange-documenten): vanaf 25 januari 2027
+- [Gesprekken](https://werkwijs.app/#thema-gesprekken): vanaf 1 februari 2027
+- [Presenteren](https://werkwijs.app/#thema-presenteren): vanaf 8 februari 2027
+- [Beslissen](https://werkwijs.app/#thema-beslissen): vanaf 15 februari 2027
+- [Feedback](https://werkwijs.app/#thema-feedback): vanaf 22 februari 2027
+- [Leren](https://werkwijs.app/#thema-leren): vanaf 1 maart 2027
+- [Veilig werken met AI](https://werkwijs.app/#thema-veilig-werken-met-ai): vanaf 8 maart 2027
+- [Klantcontact](https://werkwijs.app/#thema-klantcontact): vanaf 15 maart 2027
+- [Cijfers en Excel](https://werkwijs.app/#thema-cijfers-en-excel): vanaf 22 maart 2027
+- [Ideeën](https://werkwijs.app/#thema-ideeen): vanaf 29 maart 2027
+- [Focus](https://werkwijs.app/#thema-focus): vanaf 5 april 2027
+- [Samenwerken](https://werkwijs.app/#thema-samenwerken): vanaf 12 april 2027
+- [Beter prompten](https://werkwijs.app/#thema-beter-prompten): vanaf 19 april 2027
+
+## Veelgestelde vragen
+
+### Wat is het verschil tussen een prompt en een blauwdruk?
+Een prompt is een vraag die je elke keer opnieuw typt. Een blauwdruk is een map met jouw context, vaste prompts, sjablonen en een voorbeeld. Je richt hem een keer in en gebruikt hem daarna elke dag.
+
+### Voor welke AI-assistent is dit gemaakt?
+De prompts werken in elke AI-assistent. De blauwdrukken zijn gemaakt voor en getest met Claude. De bestanden zijn gewone tekst, dus de opzet is over te nemen in een andere assistent die met bestanden kan werken.
+
+### Heb ik technische kennis nodig?
+Nee. Je moet mappen en tekstbestanden kunnen aanmaken. Meer niet.
+
+### Wat mag ik wel en niet in AI zetten?
+Plak nooit wachtwoorden, persoonsgegevens van klanten of vertrouwelijke stukken van anderen. Lees cijfers, namen en bronnen altijd na. En vraag wat bij jouw organisatie is toegestaan. De blauwdrukken zelf staan op je eigen computer.
+
+### Hoe krijg ik de bestanden?
+Je mailt welke blauwdruk je wilt. Je krijgt een betaalverzoek en daarna de bestanden per mail.
+
+### Wat als het niet bij me past?
+Mail binnen 14 dagen en je krijgt je geld terug.
+
+## Optional
+
+- [Privacyverklaring](https://werkwijs.app/privacy.html)
+- [Gebruiksvoorwaarden](https://werkwijs.app/voorwaarden.html)
+- [Privacy policy (English)](https://werkwijs.app/en/privacy.html)
+- [Terms of service (English)](https://werkwijs.app/en/terms.html)
+
+Contact: info@boxme.nl
