@@ -13,7 +13,7 @@ Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. D
 
 ## Weekthema's
 
-- [Mail](https://werkwijs.app/#thema-mail): vanaf 28 december 2026
+- [Mail](https://werkwijs.app/prompts/mail/): vanaf 28 december 2026
 - [Overleg](https://werkwijs.app/#thema-overleg): vanaf 4 januari 2027
 - [Planning](https://werkwijs.app/#thema-planning): vanaf 11 januari 2027
 - [Schrijven](https://werkwijs.app/#thema-schrijven): vanaf 18 januari 2027

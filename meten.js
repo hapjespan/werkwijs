@@ -23,13 +23,14 @@
   function themaVan(el) {
     var d = el.closest('details.thema');
     if (d) return d.id.replace('thema-', '');
+    if (document.body.dataset.thema) return document.body.dataset.thema;
     if (el.closest('.week')) return schoon((document.getElementById('weeknaam') || {}).textContent).toLowerCase().replace(/\s+/g, '-');
     return '';
   }
   function promptNr(el) {
     var p = el.closest('.prompt');
     if (!p || !p.parentNode) return '';
-    return Array.prototype.indexOf.call(p.parentNode.querySelectorAll('.prompt'), p) + 1;
+    return Array.prototype.indexOf.call((document.body.dataset.thema ? document : p.parentNode).querySelectorAll('.prompt'), p) + 1;
   }
 
   document.addEventListener('click', function (e) {

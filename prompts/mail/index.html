@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<!-- Werkwijs meten: toestemming eerst. Zonder "ja" wordt Google Tag Manager niet geladen en gaat er niets naar Google. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+(function () {
+  var GTM = 'GTM-KPH8VPZ9', GELDIG = 183 * 864e5, keuze = null, geladen = false;
+  try {
+    keuze = localStorage.getItem('ww_meten');
+    if (keuze !== 'ja' && keuze !== 'nee') keuze = null;
+    var op = +localStorage.getItem('ww_meten_op') || 0;
+    if (keuze && !op) localStorage.setItem('ww_meten_op', Date.now());
+    // De keuze geldt een half jaar, daarna wordt ze opnieuw gevraagd.
+    if (keuze && op && Date.now() - op > GELDIG) { localStorage.removeItem('ww_meten'); localStorage.removeItem('ww_meten_op'); keuze = null; }
+  } catch (e) {}
+  // Google Tag Manager wordt alleen geladen na "ja": bij het laden van de pagina of direct na de keuze (meten.js).
+  window.wwGTM = function () {
+    if (geladen) return; geladen = true;
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+    document.head.appendChild(s);
+  };
+  window.wwGTMGeladen = function () { return geladen; };
+  if (keuze === 'ja') { gtag('consent', 'update', { analytics_storage: 'granted' }); window.wwGTM(); }
+  // Korte ref-links (?ref=ig-bio, ?ref=ig-story-mail) worden utm-parameters, zodat Analytics de bron herkent.
+  var BRON = { ig: ['instagram', 'social'], fb: ['facebook', 'social'], li: ['linkedin', 'social'], mail: ['mail', 'email'], qr: ['qr', 'offline'] };
+  var ref = '', q;
+  try {
+    q = new URLSearchParams(location.search);
+    ref = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+    if (ref && !q.get('utm_source')) {
+      var d = ref.split('-'), b = BRON[d[0]];
+      q.set('utm_source', b ? b[0] : d[0]);
+      q.set('utm_medium', b ? b[1] : 'referral');
+      q.set('utm_campaign', d[1] || 'ref');
+      if (d.length > 2) q.set('utm_content', d.slice(2).join('-'));
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    }
+    if (!ref && q.get('utm_source')) ref = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  } catch (e) {}
+  try {
+    if (ref && keuze === 'ja') sessionStorage.setItem('ww_ref', ref);
+    if (!ref) ref = sessionStorage.getItem('ww_ref') || '';
+  } catch (e) {}
+  window.wwRef = ref || '';
+  dataLayer.push({ event: 'ww_start', ref: window.wwRef || undefined, toestemming: keuze || 'niet gekozen' });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-prompts voor mail: nee zeggen, inkorten en rustig reageren · Werkwijs</title>
+<meta name="description" content="Drie gratis AI-prompts voor zakelijke mail: vriendelijk nee zeggen, een lange mail halveren en rustig antwoorden als je boos bent. Met uitleg en voorbeelden.">
+<link rel="canonical" href="https://werkwijs.app/prompts/mail/">
+<meta property="og:title" content="3 AI-prompts voor je mail">
+<meta property="og:description" content="Drie gratis AI-prompts voor zakelijke mail: vriendelijk nee zeggen, een lange mail halveren en rustig antwoorden als je boos bent. Met uitleg en voorbeelden.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://werkwijs.app/prompts/mail/">
+<meta property="og:site_name" content="Werkwijs">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="https://werkwijs.app/deelbeeld.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Werkwijs: van losse prompt naar vaste werkwijze">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../logo.png">
+<link rel="preload" href="../../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../meten.css?v=1">
+<style>
+:root{--ground:#F6EDE4;--surface:#FFFBF6;--ink:#17171C;--muted:#55555C;--line:#D9CEC2;--accent:#FE551C;--accent-text:#B53A0B;--display:"Poppins",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--pad:40px}
+*{margin:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:820px;margin:0 auto;padding:0 var(--pad)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-0.03em;text-decoration:none}
+.brand img{border-radius:6px}
+.lang{font-size:15px;font-weight:500;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.lang a{padding:8px 0}
+.lang [aria-current]{text-decoration:none;color:var(--muted)}
+main{padding:56px 0 24px}
+.lbl{display:inline-block;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-text);margin-bottom:12px}
+h1{font-family:var(--display);font-weight:800;letter-spacing:-0.035em;line-height:1.05;font-size:clamp(34px,6vw,52px);text-wrap:balance}
+.datum{color:var(--muted);font-size:15px;margin-top:14px}
+.intro{margin-top:24px;font-size:20px;line-height:1.5}
+h2{font-family:var(--display);font-weight:800;letter-spacing:-0.02em;line-height:1.15;font-size:24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+p,ul{margin-top:14px}
+p,li{text-wrap:pretty}
+ul{padding-left:22px}
+li{margin-top:6px}
+.kader{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:20px}
+.kader p:first-child{margin-top:0}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:32px 0 56px;margin-top:40px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.foot nav{display:flex;gap:8px 20px;flex-wrap:wrap}
+.foot a{padding:8px 0}
+@media (max-width:600px){:root{--pad:20px}body{font-size:17px}main{padding-top:40px}}
+.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);font-family:var(--display);font-weight:800;font-size:19px;line-height:1;text-decoration:none;padding:0 0 2px}.ig:hover{background:var(--ink);color:var(--on-dark,#fff)}.iglink{display:inline-flex;align-items:center;gap:8px}.iglink .ig{width:28px;height:28px;font-size:13px;border-width:1.5px;padding:0 0 1px}.iglink:hover .ig{background:var(--ink);color:var(--on-dark,#fff)}.navacties{display:flex;align-items:center;gap:10px}
+.prompt{background:var(--ink);color:#fff;border-radius:16px;padding:22px 24px 18px;margin-top:20px}
+.prompt::before{content:"";display:block;width:42px;height:6px;margin-bottom:12px;background:radial-gradient(circle,#6B6B75 3px,transparent 3.5px) 0 0/14px 6px repeat-x}
+.prompt p{margin-top:0}.prompt :focus-visible{outline-color:#fff}
+.pv{display:flex;align-items:center;gap:12px;margin-top:16px}
+.copy{font:inherit;font-size:15px;font-weight:600;color:inherit;background:none;border:1.5px solid currentColor;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
+.copy:hover{background:#fff;color:var(--ink);border-color:#fff}.copied{font-size:15px}
+h3{font-size:16px;font-weight:600;margin-top:24px}h3+p,h3+ul{margin-top:6px}
+.kader .vb{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.kader p+.vb{margin-top:20px}.kader .vb+p{margin-top:4px}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.btn:hover{background:#34343C}.btn.ghost{background:none;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"3 AI-prompts voor je mail","description":"Drie gratis AI-prompts voor zakelijke mail: vriendelijk nee zeggen, een lange mail halveren en rustig antwoorden als je boos bent. Met uitleg en voorbeelden.","inLanguage":"nl","url":"https://werkwijs.app/prompts/mail/","mainEntityOfPage":"https://werkwijs.app/prompts/mail/","image":"https://werkwijs.app/deelbeeld.png","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@id":"https://werkwijs.app/#organisatie"},"publisher":{"@type":"Organization","@id":"https://werkwijs.app/#organisatie","name":"Werkwijs","url":"https://werkwijs.app/","logo":"https://werkwijs.app/logo-512.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Werkwijs","item":"https://werkwijs.app/"},{"@type":"ListItem","position":2,"name":"Prompts: Mail","item":"https://werkwijs.app/prompts/mail/"}]}]}</script>
+</head>
+<body data-thema="mail">
+<div class="wrap">
+<header class="nav">
+<a class="brand" href="../../"><img src="../../logo.png" width="32" height="32" alt="">Werkwijs</a>
+<nav class="lang" aria-label="Hoofdmenu"><a href="../../#prompts">Alle prompts</a><a href="../../#blauwdrukken">Blauwdrukken</a><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram" title="Werkwijs op Instagram">@</a></nav>
+</header>
+<main>
+<span class="lbl">Weekthema: Mail</span>
+<h1>3 AI-prompts voor je mail</h1>
+<p class="intro">De meeste tijd gaat zitten in mails die je uitstelt, te lang maakt of beter niet had verstuurd. Voor elk van die drie staat hier een prompt om te kopiëren, met een voorbeeld en manieren om hem aan te passen.</p>
+<section><h2>1. Vriendelijk nee zeggen</h2>
+<p>Voor die mail die je blijft uitstellen: een verzoek waar je geen tijd, budget of zin in hebt, van iemand die je te vriend wilt houden.</p>
+<div class="prompt"><p>Schrijf een antwoord op deze mail. Ik wil nee zeggen, maar de relatie goed houden. Toon: vriendelijk en duidelijk. Maximaal 5 zinnen.</p><div class="pv"><button class="copy" type="button" data-copy="Schrijf een antwoord op deze mail. Ik wil nee zeggen, maar de relatie goed houden. Toon: vriendelijk en duidelijk. Maximaal 5 zinnen." hidden>Kopieer</button><span class="copied" role="status"></span></div></div>
+<h3>Waarom dit werkt</h3><p>Je geeft de uitkomst (nee), het belang (de relatie) en een grens (5 zinnen). Zonder die grens krijg je vaak een lang antwoord vol excuses, en dan leest een nee al snel als een misschien.</p>
+<h3>Voorbeeld</h3><div class="kader"><p class="vb">Verzoek</p><p>Zou jij donderdag een uurtje willen meekijken met onze planning voor volgend kwartaal? Jouw blik zou enorm helpen.</p><p class="vb">Antwoord</p><p>Dank je dat je aan mij denkt. Donderdag lukt me niet, en de weken erna zitten ook vol. Ik zeg daarom liever nu nee dan dat ik je laat wachten. Loop je vast op één concrete vraag, mail die dan gerust. Succes met de planning!</p></div>
+<h3>Pas hem aan</h3><ul><li>Wil je iets anders aanbieden, zet erbij: &quot;Stel voor dat ik na 15 januari kan meekijken.&quot;</li><li>Moet de reden erin, geef hem dan zelf. Anders kan de AI er een verzinnen.</li><li>Schrijf je naar een klant, voeg dan toe: &quot;Gebruik u.&quot;</li></ul></section>
+<section><h2>2. Een lange mail halveren</h2>
+<p>Voor de mail die klaarstaat, maar waarvan je zelf al ziet dat niemand hem helemaal leest.</p>
+<div class="prompt"><p>Maak deze mail half zo lang. Zet de vraag aan de lezer in de eerste zin. Behoud mijn toon.</p><div class="pv"><button class="copy" type="button" data-copy="Maak deze mail half zo lang. Zet de vraag aan de lezer in de eerste zin. Behoud mijn toon." hidden>Kopieer</button><span class="copied" role="status"></span></div></div>
+<h3>Waarom dit werkt</h3><p>&quot;Korter&quot; is vaag, &quot;half zo lang&quot; niet. Met de vraag in de eerste zin weet de lezer meteen wat je nodig hebt, ook als hij alleen het begin ziet op zijn telefoon.</p>
+<h3>Voorbeeld</h3><div class="kader"><p class="vb">Eerst</p><p>Hoi allemaal, zoals jullie weten zijn we al een tijdje bezig met de nieuwe indeling van het kantoor. Er zijn inmiddels twee voorstellen binnen en die heb ik als bijlage toegevoegd. Ik ben benieuwd wat jullie ervan vinden. Het zou fijn zijn als ik uiterlijk vrijdag weet welke van de twee jullie voorkeur heeft, want dan kan ik de leverancier bellen.</p><p class="vb">Daarna</p><p>Hoi allemaal, welk voorstel voor de kantoorindeling heeft jullie voorkeur, A of B? Beide zitten in de bijlage. Laat het me voor vrijdag weten, dan bel ik de leverancier.</p></div>
+<h3>Pas hem aan</h3><ul><li>Heb je meer vragen, zet erbij: &quot;Zet de vragen in een genummerde lijst.&quot;</li><li>Controleer of datums, bedragen en namen er nog in staan. Bij inkorten valt er soms een weg.</li><li>Klinkt het niet als jij, plak er dan twee eerdere mails van jezelf bij als voorbeeld.</li></ul></section>
+<section><h2>3. Rustig antwoorden als je boos bent</h2>
+<p>Voor de mail waar je hartslag van omhoog gaat. Laat de AI de eerste versie schrijven en lees die pas terug als je bent afgekoeld.</p>
+<div class="prompt"><p>Ik ben geïrriteerd over deze mail. Schrijf een rustig, zakelijk antwoord dat mijn punt maakt zonder verwijt.</p><div class="pv"><button class="copy" type="button" data-copy="Ik ben geïrriteerd over deze mail. Schrijf een rustig, zakelijk antwoord dat mijn punt maakt zonder verwijt." hidden>Kopieer</button><span class="copied" role="status"></span></div></div>
+<h3>Waarom dit werkt</h3><p>Je zegt eerlijk hoe je je voelt, maar vraagt iets anders terug. Zo blijft je punt overeind en verdwijnt de scherpte. Vertel er wel bij wat je punt is, anders moet de AI ernaar raden.</p>
+<h3>Voorbeeld</h3><div class="kader"><p class="vb">Wat je wilde sturen</p><p>Dit is nu de derde keer dat jullie te laat zijn. Ik begrijp echt niet hoe moeilijk het kan zijn om je aan een afspraak te houden.</p><p class="vb">Wat je verstuurt</p><p>De levering is voor de derde keer later dan afgesproken, en daardoor schuift onze planning op. Ik wil graag voor woensdag weten op welke datum ik kan rekenen. Kunnen we ook afspreken hoe je me voortaan eerder laat weten dat het niet lukt?</p></div>
+<h3>Pas hem aan</h3><ul><li>Noem wat je wilt bereiken: &quot;Ik wil een nieuwe datum en geen excuses.&quot;</li><li>Is het al vaker misgegaan, zet erbij: &quot;Benoem dat dit de derde keer is, zonder oordeel.&quot;</li><li>Gevoelige kwestie? Vraag: &quot;Is bellen hier beter dan mailen, en waarom?&quot;</li></ul></section>
+<section><h2>Let op</h2><ul><li>Haal namen, adressen en andere persoonsgegevens weg voordat je een mail in een AI-assistent plakt, en vraag wat er in jouw organisatie mag.</li><li>Lees elk antwoord zelf na. Jij verstuurt het, dus jij staat ervoor.</li><li>De voorbeelden op deze pagina zijn bedacht. Jouw resultaat hangt af van de mail en de assistent die je gebruikt.</li></ul></section>
+<section><h2>Vaker nodig?</h2><p>Een prompt typ je elke keer opnieuw. In een blauwdruk leg je je toon, je afsluiting en je vaste lengte één keer vast, zodat je alleen de mail nog hoeft te plakken.</p>
+<div class="knoppen"><a class="btn" href="../../#blauwdrukken">Bekijk de blauwdrukken</a><a class="btn ghost" href="../../#prompts">Andere thema's</a></div></section>
+</main>
+<footer class="foot"><span>Werkwijs · AI-blauwdrukken voor je dagelijks werk</span><nav aria-label="Voet"><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="ig" aria-hidden="true">@</span>Instagram: @werkwijs</a></nav></footer>
+</div>
+<script src="../kopieer.js?v=1" defer></script>
+<script src="../../meten.js?v=5" data-wortel="../../" defer></script>
+</body>
+</html>
