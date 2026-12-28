@@ -103,14 +103,14 @@ li{margin-top:6px}
 .foot nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 .foot a{padding:8px 0}
 @media (max-width:600px){:root{--pad:20px}body{font-size:17px}main{padding-top:40px}}
-.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);font-family:var(--display);font-weight:800;font-size:19px;line-height:1;text-decoration:none;padding:0 0 2px}.ig:hover{background:var(--ink);color:var(--on-dark,#fff)}.iglink{display:inline-flex;align-items:center;gap:8px}.iglink .ig{width:28px;height:28px;font-size:13px;border-width:1.5px;padding:0 0 1px}.iglink:hover .ig{background:var(--ink);color:var(--on-dark,#fff)}.navacties{display:flex;align-items:center;gap:10px}
+.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);text-decoration:none;padding:0}.igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(instagram.svg) center/contain no-repeat;mask:url(instagram.svg) center/contain no-repeat}.ig:hover{background:var(--ink);color:var(--on-dark,#fff)}.iglink{display:inline-flex;align-items:center;gap:8px}.iglink .ig{width:auto;height:auto;border:0}.iglink .igi{width:20px;height:20px}.iglink:hover .ig{background:none;color:var(--ink)}.navacties{display:flex;align-items:center;gap:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="index.html"><img src="logo.png" width="32" height="32" alt="">Werkwijs</a>
-<nav class="lang" aria-label="Taal en pagina"><a href="privacy.html" aria-current="page">Privacy</a><a href="voorwaarden.html">Voorwaarden</a><a href="en/privacy.html" lang="en" hreflang="en">English</a><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram" title="Werkwijs op Instagram">@</a></nav>
+<nav class="lang" aria-label="Taal en pagina"><a href="privacy.html" aria-current="page">Privacy</a><a href="voorwaarden.html">Voorwaarden</a><a href="en/privacy.html" lang="en" hreflang="en">English</a><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram" title="Werkwijs op Instagram"><span class="igi"></span></a></nav>
 </header>
 <main>
 <span class="lbl">Privacy</span>
@@ -184,7 +184,7 @@ li{margin-top:6px}
 <p>Deze verklaring kan worden aangepast, bijvoorbeeld als de site of de app verandert. De datum bovenaan laat zien wanneer dat voor het laatst is gebeurd.</p>
 
 </main>
-<footer class="foot"><span>Werkwijs · AI-blauwdrukken voor je dagelijks werk</span><nav aria-label="Voet"><a href="index.html">Naar de website</a><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="ig" aria-hidden="true">@</span>Instagram: @werkwijs</a></nav></footer>
+<footer class="foot"><span>Werkwijs · AI-blauwdrukken voor je dagelijks werk</span><nav aria-label="Voet"><a href="index.html">Naar de website</a><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="ig" aria-hidden="true"><span class="igi"></span></span>Instagram: @werkwijs</a></nav></footer>
 </div>
 <script src="meten.js?v=5" data-wortel="" defer></script>
 </body>

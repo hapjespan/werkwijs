@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<!-- Werkwijs meten: toestemming eerst. Zonder "ja" wordt Google Tag Manager niet geladen en gaat er niets naar Google. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+(function () {
+  var GTM = 'GTM-KPH8VPZ9', GELDIG = 183 * 864e5, keuze = null, geladen = false;
+  try {
+    keuze = localStorage.getItem('ww_meten');
+    if (keuze !== 'ja' && keuze !== 'nee') keuze = null;
+    var op = +localStorage.getItem('ww_meten_op') || 0;
+    if (keuze && !op) localStorage.setItem('ww_meten_op', Date.now());
+    // De keuze geldt een half jaar, daarna wordt ze opnieuw gevraagd.
+    if (keuze && op && Date.now() - op > GELDIG) { localStorage.removeItem('ww_meten'); localStorage.removeItem('ww_meten_op'); keuze = null; }
+  } catch (e) {}
+  // Google Tag Manager wordt alleen geladen na "ja": bij het laden van de pagina of direct na de keuze (meten.js).
+  window.wwGTM = function () {
+    if (geladen) return; geladen = true;
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+    document.head.appendChild(s);
+  };
+  window.wwGTMGeladen = function () { return geladen; };
+  if (keuze === 'ja') { gtag('consent', 'update', { analytics_storage: 'granted' }); window.wwGTM(); }
+  // Korte ref-links (?ref=ig-bio, ?ref=ig-story-mail) worden utm-parameters, zodat Analytics de bron herkent.
+  var BRON = { ig: ['instagram', 'social'], fb: ['facebook', 'social'], li: ['linkedin', 'social'], mail: ['mail', 'email'], qr: ['qr', 'offline'] };
+  var ref = '', q;
+  try {
+    q = new URLSearchParams(location.search);
+    ref = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+    if (ref && !q.get('utm_source')) {
+      var d = ref.split('-'), b = BRON[d[0]];
+      q.set('utm_source', b ? b[0] : d[0]);
+      q.set('utm_medium', b ? b[1] : 'referral');
+      q.set('utm_campaign', d[1] || 'ref');
+      if (d.length > 2) q.set('utm_content', d.slice(2).join('-'));
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    }
+    if (!ref && q.get('utm_source')) ref = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  } catch (e) {}
+  try {
+    if (ref && keuze === 'ja') sessionStorage.setItem('ww_ref', ref);
+    if (!ref) ref = sessionStorage.getItem('ww_ref') || '';
+  } catch (e) {}
+  window.wwRef = ref || '';
+  dataLayer.push({ event: 'ww_start', ref: window.wwRef || undefined, toestemming: keuze || 'niet gekozen' });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{omschrijving}}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{url}}">
+<meta property="og:title" content="{{h1}}">
+<meta property="og:description" content="{{omschrijving}}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{{url}}">
+<meta property="og:site_name" content="Werkwijs">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="https://werkwijs.app/deelbeeld.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Werkwijs: van losse prompt naar vaste werkwijze">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../logo.png">
+<link rel="preload" href="../../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../meten.css?v=1">
+<style>
+:root{--ground:#F6EDE4;--surface:#FFFBF6;--ink:#17171C;--muted:#55555C;--line:#D9CEC2;--accent:#FE551C;--accent-text:#B53A0B;--display:"Poppins",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--pad:40px}
+*{margin:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:820px;margin:0 auto;padding:0 var(--pad)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-0.03em;text-decoration:none}
+.brand img{border-radius:6px}
+.lang{font-size:15px;font-weight:500;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.lang a{padding:8px 0}
+.lang [aria-current]{text-decoration:none;color:var(--muted)}
+main{padding:56px 0 24px}
+.lbl{display:inline-block;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-text);margin-bottom:12px}
+h1{font-family:var(--display);font-weight:800;letter-spacing:-0.035em;line-height:1.05;font-size:clamp(34px,6vw,52px);text-wrap:balance}
+.datum{color:var(--muted);font-size:15px;margin-top:14px}
+.intro{margin-top:24px;font-size:20px;line-height:1.5}
+h2{font-family:var(--display);font-weight:800;letter-spacing:-0.02em;line-height:1.15;font-size:24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+p,ul{margin-top:14px}
+p,li{text-wrap:pretty}
+ul{padding-left:22px}
+li{margin-top:6px}
+.kader{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:20px}
+.kader p{overflow-wrap:anywhere}
+.kader p:first-child{margin-top:0}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:32px 0 56px;margin-top:40px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.foot nav{display:flex;gap:8px 20px;flex-wrap:wrap}
+.foot a{padding:8px 0}
+@media (max-width:600px){:root{--pad:20px}body{font-size:17px}main{padding-top:40px}}
+.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);text-decoration:none;padding:0}.igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(../../instagram.svg) center/contain no-repeat;mask:url(../../instagram.svg) center/contain no-repeat}.ig:hover{background:var(--ink);color:var(--on-dark,#fff)}.iglink{display:inline-flex;align-items:center;gap:8px}.iglink .ig{width:auto;height:auto;border:0}.iglink .igi{width:20px;height:20px}.iglink:hover .ig{background:none;color:var(--ink)}.navacties{display:flex;align-items:center;gap:10px}
+.prompt{background:var(--ink);color:#fff;border-radius:16px;padding:22px 24px 18px;margin-top:20px}
+.prompt::before{content:"";display:block;width:42px;height:6px;margin-bottom:12px;background:radial-gradient(circle,#6B6B75 3px,transparent 3.5px) 0 0/14px 6px repeat-x}
+.prompt p,.prompt ul{margin-top:0}.prompt :focus-visible{outline-color:#fff}
+.pv{display:flex;align-items:center;gap:12px;margin-top:16px}
+.copy{font:inherit;font-size:15px;font-weight:600;color:inherit;background:none;border:1.5px solid currentColor;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
+.copy:hover{background:#fff;color:var(--ink);border-color:#fff}.copied{font-size:15px}
+h3{font-size:16px;font-weight:600;margin-top:24px}h3+p,h3+ul{margin-top:6px}
+.kader .vb{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.kader p+.vb{margin-top:20px}.kader .vb+p{margin-top:4px}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.btn:hover{background:#34343C}.btn.ghost{background:none;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+</style>
+<script type="application/ld+json">{{ld}}</script>
+</head>
+<body data-thema="{{slug}}">
+<div class="wrap">
+<header class="nav">
+<a class="brand" href="../../"><img src="../../logo.png" width="32" height="32" alt="">Werkwijs</a>
+<nav class="lang" aria-label="Hoofdmenu"><a href="../../#prompts">Alle prompts</a><a href="../../#blauwdrukken">Blauwdrukken</a><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram" title="Werkwijs op Instagram"><span class="igi"></span></a></nav>
+</header>
+<main>
+<span class="lbl">Weekthema: {{naam}}</span>
+<h1>{{h1}}</h1>
+<p class="intro">{{intro}}</p>
+{{inhoud}}
+<section><h2>Let op</h2>{{letop}}</section>
+<section><h2>Vaker nodig?</h2>{{slot}}
+<div class="knoppen"><a class="btn" href="../../#blauwdrukken">Bekijk de blauwdrukken</a><a class="btn ghost" href="../../#prompts">Andere thema's</a></div></section>
+</main>
+<footer class="foot"><span>Werkwijs · AI-blauwdrukken voor je dagelijks werk</span><nav aria-label="Voet"><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="ig" aria-hidden="true"><span class="igi"></span></span>Instagram: @werkwijs</a></nav></footer>
+</div>
+<script src="../kopieer.js?v=1" defer></script>
+<script src="../../meten.js?v=5" data-wortel="../../" defer></script>
+</body>
+</html>
