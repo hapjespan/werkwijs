@@ -1,6 +1,6 @@
 FROM python:3-alpine AS bouw
 COPY . /site/
-RUN python3 /site/bouw/headers.py /site /config/headerConfig.json && rm -rf /site/bouw /site/Dockerfile /site/.dockerignore
+RUN python3 /site/bouw/headers.py /site /config/headerConfig.json && python3 /site/bouw/sitemap.py /site && rm -rf /site/bouw /site/Dockerfile /site/.dockerignore
 
 FROM pierrezemb/gostatic
 COPY --from=bouw /config/headerConfig.json /config/headerConfig.json
