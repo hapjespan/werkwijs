@@ -148,6 +148,16 @@ export function maakPagina(sjabloon, slug, d) {
   const vul = { slug, url, title: esc(d.title), h1: esc(d.h1), omschrijving: esc(d.omschrijving), naam: esc(d.naam), intro: esc(d.intro), inhoud, letop: punten(d.letop), slot: alineas(d.slot), ld };
   return sjabloon.replace('<meta name="robots" content="noindex">\n', '').replace(/\{\{(\w+)\}\}/g, (heel, k) => (k in vul ? vul[k] : heel));
 }
+// Vult de sitemap van de site aan met de verschenen thema's. De homepage krijgt de datum van het nieuwste thema,
+// want daar verandert dan ook iets. Een datum ligt nooit voor de verschijndatum.
+const laatste = (...datums) => datums.filter(Boolean).sort().pop();
+export function maakSitemap(xml, open) {
+  const nieuwste = laatste(...Object.values(open).map((d) => d.start));
+  const regels = Object.entries(open).filter(([s]) => !xml.includes(`<loc>${SITE}/prompts/${s}/</loc>`))
+    .map(([s, d]) => `  <url><loc>${SITE}/prompts/${s}/</loc><lastmod>${laatste(d.start, d.gewijzigd)}</lastmod></url>\n`).join('');
+  return xml.replace(/(<loc>https:\/\/werkwijs\.app\/<\/loc><lastmod>)([\d-]+)/, (heel, voor, datum) => voor + laatste(datum, nieuwste))
+    .replace('</urlset>', () => regels + '</urlset>');
+}
 const nietGevonden = () => new Response('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Niet gevonden · Werkwijs</title><h1>Deze pagina is er niet, of nog niet</h1><p>Elke maandag verschijnt er een thema.</p><p><a href="/#prompts">Bekijk de prompts die er al staan</a></p></html>', {
   status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", 'x-content-type-options': 'nosniff' } });
 
@@ -157,8 +167,7 @@ async function pagina(request, env, pad) {
   const open = await verschenen(env, nlTijd().datum);
   if (pad === '/sitemap.xml') {
     const r = await fetch(SITE + pad); if (!r.ok) return r;
-    const regels = Object.entries(open).map(([s, d]) => `  <url><loc>${SITE}/prompts/${s}/</loc><lastmod>${d.gewijzigd || d.start}</lastmod></url>\n`).join('');
-    return new Response((await r.text()).replace('</urlset>', regels + '</urlset>'), { headers: { 'content-type': 'text/xml; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' } });
+    return new Response(maakSitemap(await r.text(), open), { headers: { 'content-type': 'text/xml; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff' } });
   }
   if (pad === '/llms.txt') {
     const r = await fetch(SITE + pad); if (!r.ok) return r;
