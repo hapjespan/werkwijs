@@ -1,0 +1,12 @@
+# Werkwijs meldingen
+
+Cloudflare Worker op `werkwijs.app/push/*`. Bewaart aanmeldingen voor meldingen en stuurt op werkdagen om 7:30 (Nederlandse tijd) een seintje dat de nieuwe post van @werkwijs online staat.
+
+- `GET /push/sleutel`: publieke sleutel voor het aanmelden in de browser.
+- `POST /push/aan`: aanmelding opslaan (stuurt een welkomstmelding).
+- `POST /push/uit`: aanmelding verwijderen.
+- `GET /push/stand`: aantal aanmeldingen.
+
+Opslag: KV-namespace `werkwijs-meldingen` (binding `PUSH`). De VAPID-sleutels maakt de Worker zelf aan bij het eerste gebruik en bewaart ze in KV; er staan geen geheimen in deze code.
+
+De teksten en het weekritme staan in `src/index.js` (`THEMAS` en `meldingVan`). Uitrollen: Cloudflare bouwt deze tak (`push-worker`) bij elke push.

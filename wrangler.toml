@@ -1,0 +1,16 @@
+name = "werkwijs-meldingen"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Alleen de paden onder /push/ gaan naar deze Worker; de rest van de site blijft bij Fly.
+routes = [{ pattern = "werkwijs.app/push/*", zone_name = "werkwijs.app" }]
+
+# Werkdagen, elke minuut van :30 tot en met :49, in de UTC-uren 5 en 6.
+# De Worker verstuurt alleen in het uur dat in Nederland 7 uur is (zomer- en wintertijd).
+[triggers]
+crons = ["30-49 5,6 * * MON-FRI"]
+
+[[kv_namespaces]]
+binding = "PUSH"
+id = "f84350e4d2b743c882b661e5f3eae9d8"
