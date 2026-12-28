@@ -108,20 +108,8 @@
     // Was Tag Manager al geladen, dan de pagina opnieuw laden zodat er niets meer naar Google gaat.
     if (window.wwGTMGeladen && window.wwGTMGeladen()) location.reload();
   }
-  function stijl() {
-    if (document.getElementById('ww-meten-stijl')) return;
-    var st = document.createElement('style'); st.id = 'ww-meten-stijl';
-    st.textContent = '.ww-meten{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:0 auto;background:#17171C;color:#fff;border-radius:16px;padding:18px 20px;font:400 15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 12px 32px rgba(23,23,28,.28)}' +
-      '.ww-meten p{margin:0}.ww-meten strong{font-weight:600}.ww-meten a{color:#fff;text-underline-offset:3px}' +
-      '.ww-meten .ww-rij{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:14px}' +
-      '.ww-meten button{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;min-width:96px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:#fff;color:#17171C;cursor:pointer}' +
-      '.ww-meten button:focus-visible,.ww-meten a:focus-visible{outline:3px solid #FE551C;outline-offset:3px}' +
-      '.ww-voorkeur{background:none;border:0;padding:8px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}';
-    document.head.appendChild(st);
-  }
   function toon(focus) {
     if (balk) { if (focus) balk.querySelector('button').focus(); return; }
-    stijl();
     balk = document.createElement('div');
     balk.className = 'ww-meten'; balk.setAttribute('role', 'region'); balk.setAttribute('aria-label', TEKST.lbl);
     var p = document.createElement('p'), k = document.createElement('strong'); k.textContent = TEKST.kop; p.appendChild(k); p.appendChild(document.createTextNode(' ' + TEKST.t)); balk.appendChild(p);
@@ -140,7 +128,6 @@
     if (voet && !voet.querySelector('[data-ww-voorkeur]')) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'ww-voorkeur'; b.setAttribute('data-ww-voorkeur', ''); b.textContent = TEKST.link;
       voet.appendChild(b);
-      stijl();
     }
     // Geeft de browser al een bezwaar door (Global Privacy Control), dan geldt dat als nee en blijft de melding weg.
     if (!keuze() && !navigator.globalPrivacyControl) toon(false);

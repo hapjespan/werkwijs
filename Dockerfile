@@ -1,3 +1,8 @@
+FROM python:3-alpine AS bouw
+COPY . /site/
+RUN python3 /site/bouw/headers.py /site /config/headerConfig.json && rm -rf /site/bouw /site/Dockerfile /site/.dockerignore
+
 FROM pierrezemb/gostatic
-COPY . /srv/http/
+COPY --from=bouw /config/headerConfig.json /config/headerConfig.json
+COPY --from=bouw /site/ /srv/http/
 CMD ["-port","8080","-https-promote", "-enable-logging"]

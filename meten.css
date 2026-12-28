@@ -1,0 +1,9 @@
+/* Cookiemelding van Werkwijs, hoort bij meten.js */
+.ww-meten{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:0 auto;background:#17171C;color:#fff;border-radius:16px;padding:18px 20px;font:400 15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 12px 32px rgba(23,23,28,.28)}
+.ww-meten p{margin:0}
+.ww-meten strong{font-weight:600}
+.ww-meten a{color:#fff;text-underline-offset:3px}
+.ww-meten .ww-rij{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:14px}
+.ww-meten button{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;min-width:96px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:#fff;color:#17171C;cursor:pointer}
+.ww-meten button:focus-visible,.ww-meten a:focus-visible{outline:3px solid #FE551C;outline-offset:3px}
+.ww-voorkeur{background:none;border:0;padding:8px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
