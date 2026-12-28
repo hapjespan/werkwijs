@@ -1,20 +1,25 @@
 """Maakt bij elke build de pagina's sneller. De bronbestanden blijven gewoon leesbaar, alleen de gebouwde versie verandert.
 - fonts.css en meten.css gaan in de pagina zelf, zodat geen stijlbestand het tekenen ophoudt
-- de lettertypes boven de vouw worden vooraf geladen, met een reserveletter op dezelfde maat (geen verspringing)
+- de lettertypes boven de vouw worden vooraf geladen; tot die tijd staat er een reserveletter op dezelfde maat, zodat er niets
+  verspringt (font-display:optional en lettertypes in de pagina zelf zijn getest en geven in Chrome juist wel verspringing)
 - scripts en lettertypes krijgen een versie op basis van hun inhoud, zodat ze een jaar in de cache mogen
 - Cloudflare zet geen extra script meer in de pagina om mailadressen te verbergen
 Draait voor headers.py, want die berekent de codes van de stijlen en scripts."""
 import base64, hashlib, pathlib, re, sys
 site = pathlib.Path(sys.argv[1])
 
-# Reserveletters met de maten van Inter en Poppins: (gewicht, Arial-variant, Roboto-variant, maat Arial, maat Roboto).
+# Reserveletters met de maten van Inter en Poppins: (gewicht, 0 = normaal of 1 = vet, daarna de maat per letter uit BRON).
 # Maat = breedte van de teksten die dit gewicht op de homepage gebruiken, in het echte lettertype gedeeld door die in de reserveletter.
 RESERVE = {
-    'Inter': ((.96875, .2412, 0), [('400', 0, 106.68, 107.62), ('500', 0, 107.98, 107.91), ('600', 1, 101.52, 107.24)]),
-    'Poppins': ((1.05, .35, .1), [('700', 1, 106.40, 112.98), ('800', 1, 108.78, 115.20)]),
+    'Inter': ((.96875, .2412, 0), [('400', 0, 106.68, 107.62, 93.57, 99.99, 101.97), ('500', 0, 107.98, 107.91, 95.56, 101.37, 101.66),
+                                    ('600', 1, 101.52, 107.24, 84.54, 99.03, 96.52)]),
+    'Poppins': ((1.05, .35, .1), [('700', 1, 106.40, 112.98, 89.89, 103.92, 102.37), ('800', 1, 108.78, 115.20, 90.64, 105.75, 103.19)]),
 }
 BRON = {'Arial': (("Arial", "ArialMT", "Liberation Sans"), ("Arial Bold", "Arial-BoldMT", "Liberation Sans Bold")),
-        'Roboto': (("Roboto", "Roboto-Regular"), ("Roboto Bold", "Roboto-Bold", "Roboto"))}
+        'Roboto': (("Roboto", "Roboto-Regular"), ("Roboto Bold", "Roboto-Bold", "Roboto")),
+        'DejaVu Sans': (("DejaVu Sans", "DejaVuSans"), ("DejaVu Sans Bold", "DejaVuSans-Bold")),
+        'Noto Sans': (("Noto Sans", "NotoSans-Regular"), ("Noto Sans Bold", "NotoSans-Bold", "Noto Sans")),
+        'Open Sans': (("Open Sans", "OpenSans-Regular"), ("Open Sans Bold", "OpenSans-Bold", "Open Sans"))}
 
 def reserveletters():
     uit = []
@@ -28,10 +33,13 @@ def reserveletters():
 
 def lees(naam): return (site / naam).read_text(encoding='utf-8')
 def compact(css): return re.sub(r'\s*\n\s*', '', re.sub(r'/\*.*?\*/', '', css, flags=re.S))
-def reeks(css): return re.sub(r'"?\b(Inter|Poppins)"?,system-ui', r'"\1","\1 Arial","\1 Roboto",system-ui', css)
+def reeks(css):
+    def stapel(m): return ','.join([f'"{m[1]}"'] + [f'"{m[1]} {bron}"' for bron in BRON]) + ',system-ui'
+    return re.sub(r'"?\b(Inter|Poppins)"?,system-ui', stapel, css)
 
 def letterlink(naam): return f"/fonts/{naam}?v={hashlib.sha256((site / 'fonts' / naam).read_bytes()).hexdigest()[:10]}"
-letters = re.sub(r'url\(([^)]+)\)', lambda m: f'url({letterlink(m[1])})', compact(lees('fonts/fonts.css')))
+kaal = compact(lees('fonts/fonts.css'))
+letters = re.sub(r'url\(([^)]+)\)', lambda m: f'url({letterlink(m[1])})', kaal)
 stijl = '<style>' + letters + reserveletters() + reeks(compact(lees('meten.css'))) + '</style>'
 icoon = 'url(data:image/svg+xml;base64,' + base64.b64encode((site / 'instagram.svg').read_bytes()).decode() + ')'
 def vooraf(*namen): return ''.join(f'<link rel="preload" href="{letterlink(n + "-normal.woff2")}" as="font" type="font/woff2" crossorigin>\n' for n in namen)
