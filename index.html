@@ -29,7 +29,7 @@ gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_pe
   window.wwGTMGeladen = function () { return geladen; };
   if (keuze === 'ja') { gtag('consent', 'update', { analytics_storage: 'granted' }); window.wwGTM(); }
   // Korte ref-links (?ref=ig-bio, ?ref=ig-story-mail) worden utm-parameters, zodat Analytics de bron herkent.
-  var BRON = { ig: ['instagram', 'social'], fb: ['facebook', 'social'], li: ['linkedin', 'social'], mail: ['mail', 'email'], qr: ['qr', 'offline'] };
+  var BRON = { ig: ['instagram', 'social'], threads: ['threads', 'social'], fb: ['facebook', 'social'], li: ['linkedin', 'social'], mail: ['mail', 'email'], qr: ['qr', 'offline'] };
   var ref = '', q;
   try {
     q = new URLSearchParams(location.search);
