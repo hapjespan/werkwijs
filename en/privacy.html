@@ -71,7 +71,7 @@ a{color:inherit;text-underline-offset:3px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-0.03em;text-decoration:none}
 .brand img{border-radius:6px}
-.lang{font-size:15px;font-weight:500;display:flex;gap:18px;flex-wrap:wrap}
+.lang{font-size:15px;font-weight:500;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .lang a{padding:8px 0}
 .lang [aria-current]{text-decoration:none;color:var(--muted)}
 main{padding:56px 0 24px}
@@ -90,13 +90,14 @@ li{margin-top:6px}
 .foot nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 .foot a{padding:8px 0}
 @media (max-width:600px){:root{--pad:20px}body{font-size:17px}main{padding-top:40px}}
+.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);font-family:var(--display);font-weight:800;font-size:19px;line-height:1;text-decoration:none;padding:0 0 2px}.ig:hover{background:var(--ink);color:var(--on-dark,#fff)}.iglink{display:inline-flex;align-items:center;gap:8px}.iglink .ig{width:28px;height:28px;font-size:13px;border-width:1.5px;padding:0 0 1px}.iglink:hover .ig{background:var(--ink);color:var(--on-dark,#fff)}.navacties{display:flex;align-items:center;gap:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="../index.html"><img src="../logo.png" width="32" height="32" alt="">Werkwijs</a>
-<nav class="lang" aria-label="Language and page"><a href="../en/privacy.html" aria-current="page">Privacy</a><a href="../en/terms.html">Terms</a><a href="../privacy.html" lang="nl" hreflang="nl">Nederlands</a></nav>
+<nav class="lang" aria-label="Language and page"><a href="../en/privacy.html" aria-current="page">Privacy</a><a href="../en/terms.html">Terms</a><a href="../privacy.html" lang="nl" hreflang="nl">Nederlands</a><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs on Instagram" title="Werkwijs on Instagram">@</a></nav>
 </header>
 <main>
 <span class="lbl">Privacy</span>
@@ -169,7 +170,7 @@ li{margin-top:6px}
 <p>This policy may be updated, for example when the site or the app changes. The date at the top shows when that last happened.</p>
 
 </main>
-<footer class="foot"><span>Werkwijs · AI blueprints for your daily work</span><nav aria-label="Footer"><a href="../index.html">To the website</a><a href="../en/privacy.html">Privacy</a><a href="../en/terms.html">Terms</a><a href="https://www.instagram.com/werkwijs" rel="noopener">Instagram: @werkwijs</a></nav></footer>
+<footer class="foot"><span>Werkwijs · AI blueprints for your daily work</span><nav aria-label="Footer"><a href="../index.html">To the website</a><a href="../en/privacy.html">Privacy</a><a href="../en/terms.html">Terms</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="ig" aria-hidden="true">@</span>Instagram: @werkwijs</a></nav></footer>
 </div>
 <script src="../meten.js?v=3" data-wortel="../" defer></script>
 </body>
