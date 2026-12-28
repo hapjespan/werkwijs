@@ -9,4 +9,4 @@ Cloudflare Worker op `werkwijs.app/push/*`. Bewaart aanmeldingen voor meldingen 
 
 Opslag: KV-namespace `werkwijs-meldingen` (binding `PUSH`). De VAPID-sleutels maakt de Worker zelf aan bij het eerste gebruik en bewaart ze in KV; er staan geen geheimen in deze code.
 
-De teksten en het weekritme staan in `src/index.js` (`THEMAS` en `meldingVan`). Uitrollen: Cloudflare bouwt deze tak (`push-worker`) bij elke push.
+De teksten en het weekritme staan in `src/index.js` (`THEMAS` en `meldingVan`). Uitrollen: de code van `src/index.js` in Cloudflare plakken (Workers, werkwijs-meldingen, Edit code) en op Deploy klikken. Er is bewust geen koppeling tussen Cloudflare en GitHub.

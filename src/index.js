@@ -1,5 +1,6 @@
 // Werkwijs meldingen: bewaart aanmeldingen en stuurt elke werkdag om 7:30 (Nederlandse tijd)
 // een melding dat de nieuwe post online staat. Draait als Cloudflare Worker op werkwijs.app/push/*.
+// Laat daarnaast de themapagina's (/prompts/<thema>/) pas door vanaf de maandag van het thema, en houdt ze tot dan uit de sitemap.
 // Opslag: KV-namespace met binding PUSH. De VAPID-sleutels maakt de Worker zelf aan en bewaart ze in KV.
 
 const SITE = 'https://werkwijs.app';
@@ -117,9 +118,29 @@ async function alleAanmeldingen(env) {
   return uit;
 }
 
+// Thema's die op deze datum nog niet zijn verschenen.
+export const komend = (datum) => THEMAS.filter((t) => t[3] > datum).map((t) => t[0]);
+
+async function pagina(request, pad) {
+  const straks = komend(nlTijd().datum);
+  if (pad === '/sitemap.xml') {
+    const r = await fetch(request);
+    if (!r.ok || request.method !== 'GET') return r;
+    const xml = (await r.text()).split('\n').filter((regel) => !straks.some((s) => regel.includes(`/prompts/${s}/`))).join('\n');
+    return new Response(xml, { status: 200, headers: { 'content-type': 'text/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+  }
+  let deel = ''; try { deel = decodeURIComponent(pad).toLowerCase(); } catch (e) { return new Response('Niet gevonden', { status: 404 }); }
+  if (straks.some((s) => deel.split('/').includes(s))) {
+    return new Response('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Nog niet verschenen · Werkwijs</title><h1>Dit thema is nog niet verschenen</h1><p><a href="/#prompts">Bekijk de prompts die er al staan</a></p></html>', {
+      status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", 'x-content-type-options': 'nosniff' } });
+  }
+  return fetch(request);
+}
+
 export default {
   async fetch(request, env) {
     const pad = new URL(request.url).pathname;
+    if (pad === '/sitemap.xml' || pad.startsWith('/prompts/')) return pagina(request, pad);
     if (request.method === 'GET' && pad === '/push/sleutel') return json({ sleutel: (await vapid(env)).publiek });
     if (request.method === 'GET' && pad === '/push/stand') return json({ aanmeldingen: (await alleAanmeldingen(env)).length });
     if (request.method === 'POST' && (pad === '/push/aan' || pad === '/push/uit')) {

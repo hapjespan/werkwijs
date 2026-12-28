@@ -3,8 +3,12 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
 
-# Alleen de paden onder /push/ gaan naar deze Worker; de rest van de site blijft bij Fly.
-routes = [{ pattern = "werkwijs.app/push/*", zone_name = "werkwijs.app" }]
+# Alleen deze paden gaan naar deze Worker; de rest van de site blijft bij Fly.
+routes = [
+  { pattern = "werkwijs.app/push/*", zone_name = "werkwijs.app" },
+  { pattern = "werkwijs.app/prompts/*", zone_name = "werkwijs.app" },
+  { pattern = "werkwijs.app/sitemap.xml", zone_name = "werkwijs.app" },
+]
 
 # Werkdagen, elke minuut van :30 tot en met :49, in de UTC-uren 5 en 6.
 # De Worker verstuurt alleen in het uur dat in Nederland 7 uur is (zomer- en wintertijd).
