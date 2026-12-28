@@ -1,7 +1,7 @@
 """Maakt bij elke build de pagina's sneller. De bronbestanden blijven gewoon leesbaar, alleen de gebouwde versie verandert.
 - fonts.css en meten.css gaan in de pagina zelf, zodat geen stijlbestand het tekenen ophoudt
 - de lettertypes boven de vouw worden vooraf geladen, met een reserveletter op dezelfde maat (geen verspringing)
-- scripts krijgen een versie op basis van hun inhoud, zodat ze een jaar in de cache mogen
+- scripts en lettertypes krijgen een versie op basis van hun inhoud, zodat ze een jaar in de cache mogen
 - Cloudflare zet geen extra script meer in de pagina om mailadressen te verbergen
 Draait voor headers.py, want die berekent de codes van de stijlen en scripts."""
 import base64, hashlib, pathlib, re, sys
@@ -30,11 +30,12 @@ def lees(naam): return (site / naam).read_text(encoding='utf-8')
 def compact(css): return re.sub(r'\s*\n\s*', '', re.sub(r'/\*.*?\*/', '', css, flags=re.S))
 def reeks(css): return re.sub(r'"?\b(Inter|Poppins)"?,system-ui', r'"\1","\1 Arial","\1 Roboto",system-ui', css)
 
-letters = compact(lees('fonts/fonts.css')).replace('url(', 'url(/fonts/')
+def letterlink(naam): return f"/fonts/{naam}?v={hashlib.sha256((site / 'fonts' / naam).read_bytes()).hexdigest()[:10]}"
+letters = re.sub(r'url\(([^)]+)\)', lambda m: f'url({letterlink(m[1])})', compact(lees('fonts/fonts.css')))
 stijl = '<style>' + letters + reserveletters() + reeks(compact(lees('meten.css'))) + '</style>'
 icoon = 'url(data:image/svg+xml;base64,' + base64.b64encode((site / 'instagram.svg').read_bytes()).decode() + ')'
-VOORAF = ''.join(f'<link rel="preload" href="/fonts/{n}-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-                 for n in ('poppins-latin-800', 'inter-latin-400', 'inter-latin-500', 'inter-latin-600'))
+def vooraf(*namen): return ''.join(f'<link rel="preload" href="{letterlink(n + "-normal.woff2")}" as="font" type="font/woff2" crossorigin>\n' for n in namen)
+VOORAF = vooraf('poppins-latin-800', 'inter-latin-400', 'inter-latin-500', 'inter-latin-600')
 
 def versie(m):
     pad = m[2].split('/')[-1]
@@ -46,7 +47,7 @@ for f in paginas:
     t = f.read_bytes().decode()
     t = re.sub(r'<style>(.*?)</style>', lambda m: '<style>' + reeks(re.sub(r'url\([./]*instagram\.svg\)', lambda _: icoon, m[1])) + '</style>', t, flags=re.S)
     t = re.sub(r'<link rel="preload"[^>]*as="font"[^>]*>\n?', '', t)
-    extra = '<link rel="preload" href="/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n' if f == site / 'index.html' else ''
+    extra = vooraf('poppins-latin-700') if f == site / 'index.html' else ''
     t = re.sub(r'<link rel="stylesheet" href="[./]*fonts/fonts\.css[^>]*>', lambda _: VOORAF + extra + stijl, t)
     t = re.sub(r'\n?<link rel="stylesheet" href="[./]*meten\.css[^>]*>', '', t)
     t = re.sub(r'(<script src=")([^"?]+\.js)(?:\?v=[^"]*)?"', versie, t)

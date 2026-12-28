@@ -19,8 +19,7 @@ csp = '; '.join([
     "img-src 'self' data: " + ga, "font-src 'self'", "connect-src 'self' " + ga,
     "manifest-src 'self'", "worker-src 'self'", "media-src 'self'",
     "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'"])
-koppen = {'Content-Security-Policy': csp, 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin',
-          'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'}
+koppen = {'Content-Security-Policy': csp, 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin'}
 doel.parent.mkdir(parents=True, exist_ok=True)
 regel = lambda pad, soort, koppen: {'path': pad, 'fileExtension': soort, 'headers': [{'key': k, 'value': v} for k, v in koppen.items()]}
 # Cache: lettertypes en scripts met een versie in de link een jaar, beelden een maand. Pagina's en sw.js staan hier bewust niet bij, die blijven vers.
