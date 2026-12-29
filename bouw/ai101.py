@@ -7,9 +7,11 @@ W = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://werkwijs.app/'
 N = len(P)
 MAAND = 'januari februari maart april mei juni juli augustus september oktober november december'.split()
-j, m, d = DATUM.split('-')
-DATUM_NL = f'{int(d)} {MAAND[int(m) - 1]} {j}'
+def datum_nl(x): j, m, d = x.split('-'); return f'{int(d)} {MAAND[int(m) - 1]} {j}'
 esc = lambda t: html.escape(t, quote=True)
+wanneer = lambda p: p.get('datum', DATUM)
+NIEUW = {'ai-modellen-effort-tokens', 'artefacten', 'claude-widgets', 'claude-cowork', 'md-bestanden', 'eerste-skill-maken', 'orchestrator-agents-sessies', 'parallel-werken', 'loops-human-in-the-loop', 'controles-inbouwen', 'online-documentatie'}
+sinds = lambda p: '2026-12-29' if p['slug'] in NIEUW else '2026-12-28'
 def quotes(t): return re.sub(r'"([^"]*)"', '“\\1”', t).replace("'", '’')
 def inl(t):
     t = html.escape(quotes(t), quote=False)
@@ -166,7 +168,7 @@ tbody tr+tr>*{border-top:0}
 th,td{padding:0}
 tbody th{font-size:17px}
 td{margin-top:6px}
-td::before{content:attr(data-kop);display:block;font-size:14px;color:var(--muted)}
+td::before,th[data-kop]::before{content:attr(data-kop);display:block;font-size:14px;font-weight:400;color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """.strip()
@@ -179,9 +181,10 @@ def blok(b):
     if s == 'vb': return '<dl class="vb">' + ''.join(f'<dt>{inl(a)}</dt><dd>{inl(t)}</dd>' for a, t in b[1]) + '</dl>'
     if s == 'tabel':
         k = b[1]
+        eerste = f' data-kop="{esc(k[0])}"' if k[0] in ('Je typt', 'Vage controle', 'Kan tegelijk') else ''   # op mobiel ook boven de eerste kolom een kopje
         rollen = lambda r: f' role="{r}"'   # rollen blijven zo ook op mobiel staan, waar de tabel als blokken wordt getoond
         return f'<table{rollen("table")}><thead{rollen("rowgroup")}><tr{rollen("row")}>' + ''.join(f'<th scope="col"{rollen("columnheader")}>{inl(x) or "Onderdeel"}</th>' for x in k) + f'</tr></thead><tbody{rollen("rowgroup")}>' + ''.join(
-            f'<tr{rollen("row")}><th scope="row"{rollen("rowheader")}>{inl(r[0])}</th>' + ''.join(f'<td{rollen("cell")} data-kop="{esc(quotes(h))}">{inl(c)}</td>' for h, c in zip(k[1:], r[1:])) + '</tr>' for r in b[2]) + '</tbody></table>'
+            f'<tr{rollen("row")}><th scope="row"{rollen("rowheader")}{eerste}>{inl(r[0])}</th>' + ''.join(f'<td{rollen("cell")} data-kop="{esc(quotes(h))}">{inl(c)}</td>' for h, c in zip(k[1:], r[1:])) + '</tr>' for r in b[2]) + '</tbody></table>'
     raise ValueError(s)
 def kaart(p, nr):
     l, k, rijen = p['kaart']
@@ -195,17 +198,26 @@ def ld(p, nr):
     u, beeld = url(p), {'@type': 'ImageObject', 'url': SITE + f'ai-101/beeld/{p["slug"] or "ai-101"}.png', 'width': 1200, 'height': 630}
     kruim = [('Werkwijs', SITE), ('AI 101', url(HUB))] + ([(p['kort'], u)] if nr else [])
     reeks = {'@type': 'DefinedTermSet', '@id': url(HUB) + '#begrippen', 'name': 'AI-begrippen in gewone taal', 'url': url(HUB) + '#begrippen'}
-    pagina = {'@type': 'WebPage' if nr else 'CollectionPage', '@id': u + '#pagina', 'url': u, 'name': p['title'], 'description': p['oms'], 'inLanguage': 'nl', 'isPartOf': {'@id': WEB['@id']}, 'breadcrumb': {'@id': u + '#kruimel'}, 'primaryImageOfPage': beeld, 'datePublished': '2026-12-28', 'dateModified': DATUM, 'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', '.antwoord']}}
+    pagina = {'@type': 'WebPage' if nr else 'CollectionPage', '@id': u + '#pagina', 'url': u, 'name': p['title'], 'description': p['oms'], 'inLanguage': 'nl', 'isPartOf': {'@id': WEB['@id']}, 'breadcrumb': {'@id': u + '#kruimel'}, 'primaryImageOfPage': beeld, 'datePublished': sinds(p), 'dateModified': wanneer(p), 'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', '.antwoord']}}
     g = [ORG, WEB, pagina, {'@type': 'BreadcrumbList', '@id': u + '#kruimel', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': a} for i, (n, a) in enumerate(kruim, 1)]}]
     if nr:
         pagina['mainEntity'] = {'@id': u + '#artikel'}
-        art = {'@type': ['Article', 'LearningResource'], '@id': u + '#artikel', 'headline': quotes(kaal(p['h1'])), 'description': p['oms'], 'abstract': quotes(p['antwoord']), 'image': beeld, 'inLanguage': 'nl', 'datePublished': '2026-12-28', 'dateModified': DATUM, 'author': {'@id': ORG['@id']}, 'publisher': {'@id': ORG['@id']}, 'mainEntityOfPage': {'@id': pagina['@id']}, 'isPartOf': {'@id': url(HUB) + '#lessen'}, 'position': nr, 'learningResourceType': 'Uitleg', 'educationalLevel': 'Beginner', 'isAccessibleForFree': True, 'articleSection': p['groep'], 'about': p['kort']}
+        art = {'@type': ['Article', 'LearningResource'], '@id': u + '#artikel', 'headline': quotes(kaal(p['h1'])), 'description': p['oms'], 'abstract': quotes(p['antwoord']), 'image': beeld, 'inLanguage': 'nl', 'datePublished': sinds(p), 'dateModified': wanneer(p), 'author': {'@id': ORG['@id']}, 'publisher': {'@id': ORG['@id']}, 'mainEntityOfPage': {'@id': pagina['@id']}, 'isPartOf': {'@id': url(HUB) + '#lessen'}, 'position': nr, 'learningResourceType': 'Uitleg', 'educationalLevel': 'Beginner', 'isAccessibleForFree': True, 'articleSection': p['groep'], 'about': p['kort']}
         if p.get('bronnen'): art['citation'] = [{'@type': 'WebPage', 'name': n, 'url': a} for n, a in p['bronnen']]
         g.append(art)
-        t = {'wat-is-ai': 'AI (kunstmatige intelligentie)', 'wat-is-een-ai-agent': 'AI-agent', 'wat-is-een-skill': 'AI-skill', 'wat-is-mcp': 'MCP (Model Context Protocol)', 'ai-wet': 'AI-wet (AI Act)'}.get(p['slug'])
+        t = {'wat-is-ai': 'AI (kunstmatige intelligentie)', 'wat-is-een-ai-agent': 'AI-agent', 'wat-is-een-skill': 'AI-skill', 'wat-is-mcp': 'MCP (Model Context Protocol)', 'ai-wet': 'AI-wet (AI Act)', 'artefacten': 'Artefact', 'md-bestanden': 'MD-bestand (Markdown)', 'claude-cowork': 'Claude Cowork'}.get(p['slug'])
         if t:
             g.append({'@type': 'DefinedTerm', '@id': u + '#begrip', 'name': t, 'description': quotes(p['antwoord']), 'url': u, 'inDefinedTermSet': {'@id': reeks['@id']}})
             art['about'] = {'@id': u + '#begrip'}
+        stap = [b[1] for b in p['blokken'] if b[0] == 'h2' and re.match(r'Stap \d+: ', b[1])]
+        if stap:
+            tekst = {}
+            for b in p['blokken']:
+                if b[0] == 'h2': nu = b[1]; tekst[nu] = []
+                elif b[0] in ('p', 'prompt'): tekst[nu].append(quotes(kaal(b[1])))
+                elif b[0] in ('ol', 'ul'): tekst[nu] += [quotes(kaal(x)) for x in b[1]]
+                elif b[0] == 'vb': tekst[nu] += [f'{a}: {quotes(kaal(x))}' for a, x in b[1]]
+            g.append({'@type': 'HowTo', '@id': u + '#stappen', 'name': quotes(kaal(p['h1'])), 'description': p['oms'], 'inLanguage': 'nl', 'isPartOf': {'@id': pagina['@id']}, 'step': [{'@type': 'HowToStep', 'position': i, 'name': s.split(': ', 1)[1].capitalize(), 'text': ' '.join(tekst[s]), 'url': u + '#' + anker(s)} for i, s in enumerate(stap, 1)]})
     else:
         pagina['mainEntity'] = {'@id': u + '#lessen'}
         g += [{'@type': ['ItemList', 'CreativeWorkSeries'], '@id': u + '#lessen', 'name': 'AI 101', 'description': p['oms'], 'numberOfItems': N, 'itemListOrder': 'https://schema.org/ItemListOrderAscending', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': x['kort'], 'url': url(x)} for i, x in enumerate(P, 1)]},
@@ -279,13 +291,13 @@ def les(p, nr):
     lijf += f'\n<section id="vragen"><h2>Veelgestelde vragen</h2>{faq(p)}</section>'
     slot = ''
     if p.get('bronnen'): slot += '<h2>Bronnen</h2><ul class="bron">' + ''.join(f'<li><a href="{esc(a)}" rel="noopener">{inl(n)}</a></li>' for n, a in p['bronnen']) + '</ul>'
-    slot += f'<p class="klein">Bijgewerkt op <time datetime="{DATUM}">{DATUM_NL}</time>. Deze uitleg is gemaakt met hulp van AI, en de feiten zijn vergeleken met openbare bronnen.' + (' Dit is algemene uitleg en geen juridisch advies.' if p.get('juridisch') else '') + ' Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=AI%20101">info@boxme.nl</a>.</p>'
+    slot += f'<p class="klein">Bijgewerkt op <time datetime="{wanneer(p)}">{datum_nl(wanneer(p))}</time>. Deze uitleg is gemaakt met hulp van AI, en de feiten zijn vergeleken met openbare bronnen.' + (' Dit is algemene uitleg en geen juridisch advies.' if p.get('juridisch') else '') + ' Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=AI%20101">info@boxme.nl</a>.</p>'
     lijf += f'\n<section id="bronnen">{slot}</section>'
     toc += [('vragen', 'Veelgestelde vragen')]
     t = '<nav class="toc" aria-label="In deze les"><span class="lbl">In deze les</span><ul>' + ''.join(f'<li><a href="#{a}">{inl(x)}</a></li>' for a, x in toc) + '</ul></nav>'
     v = P[nr] if nr < N else None
     band = (f'<section class="band" id="volgende" data-ww-einde><span class="lbl">Les {nr + 1} van {N}</span><h2>{inl(v["kort"])}</h2><p>{inl(v["oms"])}</p><div class="knoppen"><a class="btn" href="../{v["slug"]}/">Volgende les</a><a class="btn ghost" href="../">Alle lessen</a></div></section>' if v else
-            f'<section class="band" id="volgende" data-ww-einde><span class="lbl">Klaar</span><h2>Je snapt het nu.</h2><p>Dertien lessen verder. Tijd om het te gebruiken: elke week staan er 3 nieuwe prompts op @werkwijs.</p><div class="knoppen"><a class="btn" href="../../#prompts">Naar de prompts</a><a class="btn ghost" href="https://www.instagram.com/werkwijs" rel="noopener">Volg @werkwijs</a></div></section>')
+            f'<section class="band" id="volgende" data-ww-einde><span class="lbl">Klaar</span><h2>Je snapt het nu.</h2><p>{N} lessen verder. Tijd om het te gebruiken: elke week staan er 3 nieuwe prompts op @werkwijs.</p><div class="knoppen"><a class="btn" href="../../#prompts">Naar de prompts</a><a class="btn ghost" href="https://www.instagram.com/werkwijs" rel="noopener">Volg @werkwijs</a></div></section>')
     return schil(p, nr, f'<div class="hero"><div><span class="lbl">AI 101 · Les {nr} van {N}</span><h1>{kop(p["h1"])}</h1><p class="antwoord">{inl(p["antwoord"])}</p></div>{kaart(p, nr)}</div>\n<div class="les">{t}\n<article class="tekst">\n{lijf}\n</article></div>\n{band}')
 
 def hub():
@@ -309,9 +321,9 @@ def main():
         (doel / p['slug'] / 'index.html').write_text(les(p, nr))
     (doel / 'index.html').write_text(hub())
     s = W / 'sitemap.xml'; t = re.sub(r'  <url><loc>[^<]*/ai-101/.*\n', '', s.read_text())
-    s.write_text(t.replace('</urlset>', ''.join(f'  <url><loc>{url(x)}</loc><lastmod>{DATUM}</lastmod></url>\n' for x in [HUB] + P) + '</urlset>'))
+    s.write_text(t.replace('</urlset>', ''.join(f'  <url><loc>{url(x)}</loc><lastmod>{wanneer(x)}</lastmod></url>\n' for x in [HUB] + P) + '</urlset>'))
     l = W / 'llms.txt'; t = re.sub(r'## AI 101\n.*?(?=## Weekthema)', '', l.read_text(), flags=re.S)
-    deel = '## AI 101\n\nGratis uitleg over AI in gewone taal, dertien lessen. Elke pagina begint met een kort antwoord.\n\n' + f'- [AI 101, overzicht]({url(HUB)}): alle lessen en een begrippenlijst\n' + ''.join(f'- [{quotes(x["kort"])}]({url(x)}): {quotes(x["antwoord"])}\n' for x in P) + '\n'
+    deel = '## AI 101\n\nGratis uitleg over AI in gewone taal, ' + str(N) + ' lessen. Elke pagina begint met een kort antwoord.\n\n' + f'- [AI 101, overzicht]({url(HUB)}): alle lessen en een begrippenlijst\n' + ''.join(f'- [{quotes(x["kort"])}]({url(x)}): {quotes(x["antwoord"])}\n' for x in P) + '\n'
     l.write_text(t.replace('## Weekthema', deel + '## Weekthema', 1))
     # controles
     fout = []
