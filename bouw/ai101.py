@@ -312,10 +312,36 @@ def hub():
     term = '<section class="breed" id="begrippen"><h2>De begrippen in één zin</h2><dl class="termen">' + ''.join(f'<div><dt>{inl(a)}</dt><dd>{inl(t)}</dd></div>' for a, t in p['begrippen']) + '</dl></section>'
     v = f'<section class="breed" id="vragen"><h2>Veelgestelde vragen</h2>{faq(p)}</section>'
     band = '<section class="band" id="volgende" data-ww-einde><span class="lbl">Elke week</span><h2>Liever meteen doen?</h2><p>Op @werkwijs staan elke week 3 prompts voor je werk. Kopiëren doe je hier.</p><div class="knoppen"><a class="btn" href="../#prompts">Naar de prompts</a><a class="btn ghost" href="https://www.instagram.com/werkwijs" rel="noopener">Volg @werkwijs</a></div></section>'
-    return schil(p, 0, f'<div class="hero"><div><span class="lbl">Gratis · {N} lessen</span><h1>{kop(p["h1"])}</h1><p class="antwoord">{inl(p["antwoord"])}</p><div class="knoppen"><a class="btn" href="{P[0]["slug"]}/">Begin bij les 1</a></div></div>{kaart(p, 0)}</div>\n{g}{term}\n{v}\n{band}')
+    return schil(p, 0, f'<div class="hero"><div><span class="lbl">AI 101 · Gratis · {N} lessen</span><h1>{kop(p["h1"])}</h1><p class="antwoord">{inl(p["antwoord"])}</p><div class="knoppen"><a class="btn" href="{P[0]["slug"]}/">Begin bij les 1</a></div></div>{kaart(p, 0)}</div>\n{g}{term}\n{v}\n{band}')
+
+# Een les die een nieuw adres kreeg: op het oude adres blijft een pagina staan die doorstuurt, met alles achter het vraagteken erbij.
+# De server kan zelf niet doorverwijzen. Deze pagina heeft noindex en komt dus niet in de sitemap.
+OUD = {'ai-en-privacy': 'klantgegevens-in-ai-chats'}
+def door(nieuw):
+    p = next(x for x in P if x['slug'] == nieuw)
+    return f'''<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verhuisd: {esc(p["kort"])} | Werkwijs</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{url(p)}">
+<script>location.replace('../{nieuw}/' + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=../{nieuw}/">
+</head>
+<body>
+<p>Deze les is verhuisd: <a href="../{nieuw}/">{inl(p["kort"])}</a>.</p>
+</body>
+</html>
+'''
 
 def main():
     doel = W / 'ai-101'
+    for oud, nieuw in OUD.items():
+        assert all(x['slug'] != oud for x in P), oud
+        (doel / oud).mkdir(parents=True, exist_ok=True)
+        (doel / oud / 'index.html').write_text(door(nieuw))
     for nr, p in enumerate(P, 1):
         (doel / p['slug']).mkdir(parents=True, exist_ok=True)
         (doel / p['slug'] / 'index.html').write_text(les(p, nr))
