@@ -14,3 +14,14 @@ De teksten en het weekritme staan in `src/index.js` (`THEMAS` en `meldingVan`). 
 ## Themapagina's
 
 De inhoud staat niet in deze openbare repo maar in KV, onder de sleutel `themas` (JSON). Elk thema heeft een `start`; tot die datum geeft de Worker een 404 en ontbreekt het in de sitemap en `llms.txt`. De vorm staat in `prompts/sjabloon/index.html` op de tak `gh-pages`.
+
+De Worker vult in het sjabloon ook in:
+
+- `{{sprong}}`: sprongetjes naar de prompts, met per prompt het veld `kort` uit KV (zonder `kort` de titel).
+- `{{volgende}}`: kop en zin over het eerstvolgende thema uit `THEMAS`, gerekend vanaf vandaag. Na het laatste thema staat er een vaste zin.
+- `{{blauwdruk}}`: de tekst van `slot` als een regel, voor de link naar de blauwdrukken.
+- `{{letop}}`: achter de eerste zin met "persoonsgegevens" komt een link naar `/ai-101/klantgegevens-in-ai-chats/`.
+
+Volgorde bij uitrollen: eerst deze Worker, dan de site. De Worker werkt ook met het oude sjabloon; het nieuwe sjabloon werkt niet met de oude Worker.
+
+Testen: `node test/sitemap.mjs` en `node test/pagina.mjs`.

@@ -120,11 +120,30 @@ async function alleAanmeldingen(env) {
 
 // ---------- themapagina's uit de database ----------
 // KV-sleutel "themas": { slug: { naam, start, title, h1, omschrijving, intro, prompts, letop, slot } }.
+// Per prompt: titel, kort (het woord voor het sprongetje bovenaan; zonder kort staat daar de titel), wanneer, prompt, waarom, voorbeeld, aanpassen.
 // Alles gaat pas naar buiten vanaf de datum in "start"; de vorm komt uit /prompts/sjabloon/ op de site.
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const alineas = (t) => String(t).split('\n').map((x) => `<p>${esc(x)}</p>`).join('');
 const punten = (l) => '<ul>' + l.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
 const kopieer = (t) => `<button class="copy" type="button" data-copy="${esc(t)}" hidden>Kopieer</button><span class="copied" role="status"></span>`;
+
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const LES_GEGEVENS = '<a href="../../ai-101/klantgegevens-in-ai-chats/">Klantgegevens in AI-chats</a>';
+// "Let op": achter de eerste zin over persoonsgegevens komt een link naar de les daarover.
+export function maakLetop(lijst) {
+  let gelinkt = false;
+  return '<ul>' + lijst.map((x) => {
+    const link = !gelinkt && /persoonsgegevens/i.test(x); if (link) gelinkt = true;
+    return `<li>${esc(x)}${link ? ` Lees ook ${LES_GEGEVENS}.` : ''}</li>`;
+  }).join('') + '</ul>';
+}
+// Het slotblok noemt het eerstvolgende thema uit THEMAS, gerekend vanaf vandaag. Zo klopt het ook op een pagina van een eerdere week.
+export function maakVolgende(datum) {
+  const v = THEMAS.find((t) => t[3] > datum);
+  if (!v) return `<h2>Alle ${THEMAS.length} thema's staan online</h2><p>${THEMAS.length * 3} prompts, gratis te kopiëren. Volg @werkwijs voor wat er nog komt.</p>`;
+  const [, naam, , start] = v, [, maand, dag] = start.split('-');
+  return `<h2>Volgende week: ${esc(naam)}</h2><p>Maandag ${+dag} ${MAANDEN[+maand - 1]}: 3 prompts voor ${esc(naam.charAt(0).toLowerCase() + naam.slice(1))}. Volg @werkwijs, dan mis je ze niet.</p>`;
+}
 
 export async function verschenen(env, datum) {
   const alles = (await env.PUSH.get('themas', { type: 'json', cacheTtl: 300 })) || {};
@@ -136,16 +155,19 @@ export function maakBlok(slug, d) {
     : `<div class="prompt lijst"><span class="pl">${esc(p.label)}</span>${punten(p.lijst)}</div>`).join('');
   return `<div class="rij">${kaarten}</div><p class="uitleg"><a href="prompts/${slug}/">Uitleg en voorbeelden bij dit thema</a></p>\n`;
 }
-export function maakPagina(sjabloon, slug, d) {
+export function maakPagina(sjabloon, slug, d, datum = nlTijd().datum) {
   const url = `${SITE}/prompts/${slug}/`;
-  const inhoud = d.prompts.map((p, i) => `<section><h2>${i + 1}. ${esc(p.titel)}</h2>\n${alineas(p.wanneer)}\n<div class="prompt">${p.prompt ? `<p>${esc(p.prompt)}</p><div class="pv">${kopieer(p.prompt)}</div>` : punten(p.lijst)}</div>\n` +
+  // Sprongetjes naar de prompts, direct onder de intro. Het anker staat op de kop, zodat de meting van de kopieerknoppen gelijk blijft.
+  const sprong = d.prompts.length > 1 ? '<nav class="sprong" aria-label="Naar een prompt">' + d.prompts.map((p, i) => `<a href="#prompt-${i + 1}">${esc(p.kort || p.titel)}</a>`).join('') + '</nav>' : '';
+  const inhoud = d.prompts.map((p, i) => `<section><h2 id="prompt-${i + 1}">${i + 1}. ${esc(p.titel)}</h2>\n${alineas(p.wanneer)}\n<div class="prompt">${p.prompt ? `<p>${esc(p.prompt)}</p><div class="pv">${kopieer(p.prompt)}</div>` : punten(p.lijst)}</div>\n` +
     `<h3>Waarom dit werkt</h3>${alineas(p.waarom)}\n<h3>Voorbeeld</h3><div class="kader"><p class="vb">${esc(p.voor_label)}</p>${alineas(p.voor)}<p class="vb">${esc(p.na_label)}</p>${alineas(p.na)}</div>\n` +
     `<h3>${p.prompt ? 'Pas hem aan' : 'Zo pak je het aan'}</h3>${punten(p.aanpassen)}</section>`).join('\n');
   const org = { '@type': 'Organization', '@id': SITE + '/#organisatie', name: 'Werkwijs', url: SITE + '/', logo: SITE + '/logo-512.png' };
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: d.h1, description: d.omschrijving, inLanguage: 'nl', url, mainEntityOfPage: url, image: SITE + '/deelbeeld.png', datePublished: d.start, dateModified: d.gewijzigd || d.start, author: org, publisher: org },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Werkwijs', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Prompts: ' + d.naam, item: url }] }] }).replace(/</g, '\\u003c');
-  const vul = { slug, url, title: esc(d.title), h1: esc(d.h1), omschrijving: esc(d.omschrijving), naam: esc(d.naam), intro: esc(d.intro), inhoud, letop: punten(d.letop), slot: alineas(d.slot), ld };
+  const vul = { slug, url, title: esc(d.title), h1: esc(d.h1), omschrijving: esc(d.omschrijving), naam: esc(d.naam), intro: esc(d.intro), sprong, inhoud, letop: maakLetop(d.letop), slot: alineas(d.slot),
+    volgende: maakVolgende(datum), blauwdruk: esc(String(d.slot).replace(/\s*\n\s*/g, ' ')), ld };
   return sjabloon.replace('<meta name="robots" content="noindex">\n', '').replace(/\{\{(\w+)\}\}/g, (heel, k) => (k in vul ? vul[k] : heel));
 }
 // Vult de sitemap van de site aan met de verschenen thema's. De homepage krijgt de datum van het nieuwste thema,
@@ -158,7 +180,7 @@ export function maakSitemap(xml, open) {
   return xml.replace(/(<loc>https:\/\/werkwijs\.app\/<\/loc><lastmod>)([\d-]+)/, (heel, voor, datum) => voor + laatste(datum, nieuwste))
     .replace('</urlset>', () => regels + '</urlset>');
 }
-const nietGevonden = () => new Response('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Niet gevonden · Werkwijs</title><h1>Deze pagina is er niet, of nog niet</h1><p>Elke maandag verschijnt er een thema.</p><p><a href="/#prompts">Bekijk de prompts die er al staan</a></p></html>', {
+const nietGevonden = () => new Response('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Niet gevonden | Werkwijs</title><h1>Deze pagina is er niet, of nog niet</h1><p>Elke maandag verschijnt er een thema.</p><p><a href="/#prompts">Bekijk de prompts die er al staan</a></p></html>', {
   status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", 'x-content-type-options': 'nosniff' } });
 
 async function pagina(request, env, pad) {
@@ -181,7 +203,7 @@ async function pagina(request, env, pad) {
   const r = await fetch(SITE + '/prompts/sjabloon/'); if (!r.ok) return r;
   const koppen = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' });
   for (const k of ['content-security-policy', 'x-content-type-options', 'x-frame-options', 'referrer-policy']) if (r.headers.get(k)) koppen.set(k, r.headers.get(k));
-  return new Response(maakPagina(await r.text(), slug, open[slug]), { headers: koppen });
+  return new Response(maakPagina(await r.text(), slug, open[slug], nlTijd().datum), { headers: koppen });
 }
 
 export default {
