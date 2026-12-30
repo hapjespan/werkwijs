@@ -400,7 +400,7 @@ dict(slug='chat-of-cli', kort='Chat of CLI?', groep='De begrippen',
  title='Chat of CLI? Claude Code en OpenCode uitgelegd | Werkwijs',
  oms='Wat is het verschil tussen een chat zoals ChatGPT en een CLI zoals Claude Code, Codex of OpenCode? En welke heb jij nodig? Uitleg zonder vaktaal.',
  h1='Chat of CLI: *wat is het verschil?*',
- antwoord='Een chat is een gesprek in je browser of app: jij vraagt, AI antwoordt. Een CLI, zoals Claude Code, Codex of OpenCode, start je in de terminal van je computer. Daar werkt de AI in je eigen bestanden: hij leest ze, past ze aan en voert opdrachten uit. Bij een chat kopieer je het antwoord zelf, een CLI past het bestand meteen aan.',
+ antwoord='Een chat is een gesprek in je browser of app: jij vraagt, AI antwoordt. Een CLI, zoals Claude Code, Codex of OpenCode, start je in de terminal van je computer. Daar werkt de AI in je eigen bestanden: hij leest ze, past ze aan en voert opdrachten uit. Bij een chat kopieer je het antwoord, een CLI past het bestand zelf aan.',
  kaart=('Waar werkt AI?', 'Meedenken of *meewerken?*', [('Chat', 'In je browser of app'), ('Chat', 'Jij kopieert het antwoord'), ('CLI', 'In een map op je computer'), ('CLI', 'AI past het bestand aan')]),
  blokken=[
   ('h2', 'Wat is een CLI?'),
