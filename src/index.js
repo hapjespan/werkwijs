@@ -129,11 +129,11 @@ const kopieer = (t) => `<button class="copy" type="button" data-copy="${esc(t)}"
 
 const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const LES_GEGEVENS = '<a href="../../ai-101/klantgegevens-in-ai-chats/">Klantgegevens in AI-chats</a>';
-// "Let op": achter de eerste zin over persoonsgegevens komt een link naar de les daarover.
+// "Let op": achter de eerste zin over persoonsgegevens, namen of vertrouwelijke stukken komt een link naar de les daarover.
 export function maakLetop(lijst) {
   let gelinkt = false;
   return '<ul>' + lijst.map((x) => {
-    const link = !gelinkt && /persoonsgegevens/i.test(x); if (link) gelinkt = true;
+    const link = !gelinkt && /persoonsgegevens|namen|zonder naam|naam, adres|privé|vertrouwelijk/i.test(x); if (link) gelinkt = true;
     return `<li>${esc(x)}${link ? ` Lees ook ${LES_GEGEVENS}.` : ''}</li>`;
   }).join('') + '</ul>';
 }
