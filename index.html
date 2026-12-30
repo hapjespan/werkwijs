@@ -259,12 +259,21 @@ html:not(.js) .tabs{display:none}
 @media (max-width:380px){
   .hero h1 mark,.band h2 mark{white-space:normal}
 }
+/* Telefoon: de zes blauwdrukken staan naast elkaar en schuiven opzij, zodat de pagina korter blijft. De volgende kaart steekt een stukje uit. */
+@media (max-width:640px){
+  .grid3{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);margin:28px calc(-1*var(--pad)) 0;padding:4px var(--pad) 12px}
+  .grid3 .bp{flex:0 0 82%;scroll-snap-align:start}
+  .sec{padding-top:56px}
+  .band{margin-top:56px;padding:56px 0}
+  .cmp{margin-top:32px}
+}
 /* Smalle telefoons: merk en mailknop passen ruim op een regel, ook met de reserveletter */
 @media (max-width:429px){
   .nav{gap:4px 8px}
   .navacties{gap:6px}
   .brand{font-size:19px;gap:8px}
   .btn.klein{padding:0 12px;font-size:15px}
+  .hero .actions .btn{padding:0 14px;font-size:16px}
 }
 
 .ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);text-decoration:none;padding:0}.igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(instagram.svg) center/contain no-repeat;mask:url(instagram.svg) center/contain no-repeat}.ig:hover{background:var(--ink);color:var(--on-dark,#fff)}.iglink{display:inline-flex;align-items:center;gap:8px}.iglink .ig{width:auto;height:auto;border:0}.iglink .igi{width:20px;height:20px}.iglink:hover .ig{background:none;color:var(--ink)}.navacties{display:flex;align-items:center;gap:10px}
