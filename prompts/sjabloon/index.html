@@ -115,6 +115,7 @@ h3{font-size:16px;font-weight:600;margin-top:24px}h3+p,h3+ul{margin-top:6px}
 .knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
 .btn:hover{background:#34343C}.btn.ghost{background:none;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.bij-planning{display:none}body[data-thema="planning"] .btn.bij-planning{display:inline-flex}body[data-thema="planning"] .btn.algemeen{display:none}
 </style>
 <script type="application/ld+json">{{ld}}</script>
 </head>
@@ -131,7 +132,7 @@ h3{font-size:16px;font-weight:600;margin-top:24px}h3+p,h3+ul{margin-top:6px}
 {{inhoud}}
 <section><h2>Let op</h2>{{letop}}</section>
 <section><h2>Vaker nodig?</h2>{{slot}}
-<div class="knoppen"><a class="btn" href="../../#blauwdrukken">Bekijk de blauwdrukken</a><a class="btn ghost" href="../../#prompts">Andere thema's</a></div></section>
+<div class="knoppen"><a class="btn bij-planning" href="../../blauwdrukken/planning/">Open de blauwdruk Planning</a><a class="btn algemeen" href="../../#blauwdrukken">Bekijk de blauwdrukken</a><a class="btn ghost" href="../../#prompts">Andere thema's</a></div></section>
 </main>
 <footer class="foot"><span>Werkwijs · AI-blauwdrukken voor je dagelijks werk</span><nav aria-label="Voet"><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="ig" aria-hidden="true"><span class="igi"></span></span>Instagram: @werkwijs</a></nav></footer>
 </div>

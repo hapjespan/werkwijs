@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<!-- Werkwijs meten: toestemming eerst. Zonder "ja" wordt Google Tag Manager niet geladen en gaat er niets naar Google. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+(function () {
+  var GTM = 'GTM-KPH8VPZ9', GELDIG = 183 * 864e5, keuze = null, geladen = false;
+  try {
+    keuze = localStorage.getItem('ww_meten');
+    if (keuze !== 'ja' && keuze !== 'nee') keuze = null;
+    var op = +localStorage.getItem('ww_meten_op') || 0;
+    if (keuze && !op) localStorage.setItem('ww_meten_op', Date.now());
+    // De keuze geldt een half jaar, daarna wordt ze opnieuw gevraagd.
+    if (keuze && op && Date.now() - op > GELDIG) { localStorage.removeItem('ww_meten'); localStorage.removeItem('ww_meten_op'); keuze = null; }
+  } catch (e) {}
+  // Google Tag Manager wordt alleen geladen na "ja": bij het laden van de pagina of direct na de keuze (meten.js).
+  window.wwGTM = function () {
+    if (geladen) return; geladen = true;
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+    document.head.appendChild(s);
+  };
+  window.wwGTMGeladen = function () { return geladen; };
+  if (keuze === 'ja') { gtag('consent', 'update', { analytics_storage: 'granted' }); window.wwGTM(); }
+  // Korte ref-links (?ref=ig-bio, ?ref=ig-story-mail) worden utm-parameters, zodat Analytics de bron herkent.
+  var BRON = { ig: ['instagram', 'social'], threads: ['threads', 'social'], fb: ['facebook', 'social'], li: ['linkedin', 'social'], mail: ['mail', 'email'], qr: ['qr', 'offline'] };
+  var ref = '', q;
+  try {
+    q = new URLSearchParams(location.search);
+    ref = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+    if (ref && !q.get('utm_source')) {
+      var d = ref.split('-'), b = BRON[d[0]];
+      q.set('utm_source', b ? b[0] : d[0]);
+      q.set('utm_medium', b ? b[1] : 'referral');
+      q.set('utm_campaign', d[1] || 'ref');
+      if (d.length > 2) q.set('utm_content', d.slice(2).join('-'));
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    }
+    if (!ref && q.get('utm_source')) ref = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  } catch (e) {}
+  try {
+    if (ref && keuze === 'ja') sessionStorage.setItem('ww_ref', ref);
+    if (!ref) ref = sessionStorage.getItem('ww_ref') || '';
+  } catch (e) {}
+  window.wwRef = ref || '';
+  dataLayer.push({ event: 'ww_start', ref: window.wwRef || undefined, toestemming: keuze || 'niet gekozen' });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagplanning maken met AI: prompt en map | Werkwijs</title>
+<meta name="description" content="Zet je agenda en taken om in een dagplanning die past. Met een prompt om te kopiëren, een map om te downloaden en een uitgewerkt voorbeeld.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://werkwijs.app/blauwdrukken/planning/">
+<meta property="og:title" content="Dagplanning maken met AI: je ochtendoverzicht">
+<meta property="og:description" content="Zet je agenda en taken om in een dagplanning die past. Met een prompt om te kopiëren, een map om te downloaden en een uitgewerkt voorbeeld.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://werkwijs.app/blauwdrukken/planning/">
+<meta property="og:site_name" content="Werkwijs">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="https://werkwijs.app/blauwdrukken/beeld/planning.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eerst zien wat er past. Blauwdruk Planning van Werkwijs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6EDE4">
+<link rel="icon" type="image/png" sizes="192x192" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../../meten.css?v=1">
+<style>
+:root{--ground:#F6EDE4;--surface:#FFFBF6;--ink:#17171C;--muted:#55555C;--line:#D9CEC2;--accent:#FE551C;--accent-text:#B53A0B;--on-dark:#fff;--display:"Poppins",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--pad:40px}
+*{margin:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;scroll-behavior:smooth}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:var(--ground)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 16px;z-index:20}
+.skip:focus{left:8px;top:8px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;min-height:44px}
+.brand img{border-radius:6px}
+.navlinks{display:flex;align-items:center;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
+.navlinks a{text-decoration:none;padding:10px 0}
+.navlinks a:hover,.navlinks [aria-current]{text-decoration:underline;text-underline-offset:4px}
+.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink)}
+.igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(../../instagram.svg) center/contain no-repeat;mask:url(../../instagram.svg) center/contain no-repeat}
+.ig:hover{background:var(--ink);color:#fff}
+.iglink{display:inline-flex;align-items:center;gap:8px}.iglink .igi{width:20px;height:20px}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-wrap:balance}
+h1{letter-spacing:-.035em;line-height:1.2;font-size:clamp(34px,4.6vw,56px)}
+h2{letter-spacing:-.025em;line-height:1.15;font-size:clamp(25px,2.8vw,32px)}
+h3{letter-spacing:-.02em;line-height:1.25;font-size:20px}
+mark{background:var(--accent);color:#fff;border-radius:6px;padding:0 .14em;line-height:1;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h1 mark,.rk mark{white-space:nowrap}
+@media (max-width:380px){h1 mark,.rk mark{white-space:normal}}
+p,li,dd{text-wrap:pretty}
+.kruim{font-size:15px;color:var(--muted);padding-top:20px}
+.kruim ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.kruim li+li::before{content:"/";margin-right:8px}
+.kruim a{display:inline-block;padding:6px 0}
+.lbl{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:center;padding:32px 0 56px}
+.hero .lbl{margin-bottom:14px}
+.antwoord{margin-top:24px;font-size:19px;line-height:1.55}
+.bij{margin-top:16px;font-size:15px;color:var(--muted)}
+.reel{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;padding-bottom:26px}
+.reel progress{display:block;width:100%;height:8px;border:0;background:var(--line);-webkit-appearance:none;appearance:none}
+.reel progress::-webkit-progress-bar{background:var(--line)}
+.reel progress::-webkit-progress-value{background:var(--accent)}
+.reel progress::-moz-progress-bar{background:var(--accent)}
+.reel>.lbl,.reel>.rk{margin-left:26px;margin-right:26px}
+.reel>.lbl{margin-top:24px}
+.rk{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:30px;line-height:1.25;margin-top:8px}
+.reel dl{background:#fff;border:1px solid var(--line);border-radius:14px;margin:20px 26px 0;padding:4px 20px}
+.reel dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;align-items:baseline}
+.reel dl div+div{border-top:1px solid var(--line)}
+.reel dt{font-size:14px;font-weight:600;color:var(--accent-text)}
+.reel dd{font-size:17px;font-weight:500;line-height:1.35}
+.les{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0 72px;border-top:1px solid var(--line);padding-top:48px}
+.tekst{max-width:760px;grid-column:1;grid-row:1}
+.toc{grid-column:2;grid-row:1;align-self:start;position:sticky;top:24px;font-size:15px}
+.toc ul{list-style:none;padding:0;margin-top:8px}
+.toc a{display:block;padding:7px 0;line-height:1.35;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.tekst section+section{margin-top:56px}
+.tekst p,.tekst ul,.tekst ol{margin-top:16px}
+.tekst ul,.tekst ol{padding-left:24px}
+.tekst li{margin-top:10px;padding-left:4px}
+.tekst li::marker{color:var(--accent-text);font-weight:600}
+strong{font-weight:600}
+table{width:100%;border-collapse:separate;margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;border-spacing:0;overflow:hidden;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:14px 18px}
+thead th{background:var(--ink);color:#fff;font-weight:600;font-size:15px}
+tbody th{font-weight:600}
+tbody tr+tr>*{border-top:1px solid var(--line)}
+.vb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-top:20px}
+.vb dt{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.vb dd{margin:4px 0 0}.vb dd+dt{margin-top:18px}
+.prompt{background:var(--ink);color:#fff;border-radius:16px;padding:22px 24px 18px;margin-top:20px}
+.prompt::before{content:"";display:block;width:42px;height:6px;margin-bottom:14px;background:radial-gradient(circle,#6B6B75 3px,transparent 3.5px) 0 0/14px 6px repeat-x}
+.tekst .prompt p{margin-top:0}
+.prompt :focus-visible{outline-color:#fff}
+.pv{display:flex;align-items:center;gap:12px;margin-top:16px;min-height:44px}
+.copy{font:inherit;font-size:15px;font-weight:600;color:inherit;background:none;border:1.5px solid currentColor;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
+.copy:hover{background:#fff;color:var(--ink);border-color:#fff}.copied{font-size:15px}
+.faq{margin-top:12px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;padding:18px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:500;font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding-bottom:20px;color:var(--muted)}
+.bron{font-size:16px}
+.tekst .klein{font-size:15px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:17px;line-height:1.3;text-decoration:none}
+.btn:hover{background:#34343C}.btn.ghost{background:none;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.band{background:var(--ink);color:#fff;border-radius:20px;padding:44px 48px;margin-top:80px;display:grid;gap:8px}
+.band .lbl{color:#FF8A5E}
+.band p{color:#C9C9D1;max-width:620px}
+.band .btn{background:#fff;border-color:#fff;color:var(--ink)}.band .btn:hover{background:var(--ground)}
+.band .btn.ghost{background:none;color:#fff}.band .btn.ghost:hover{background:#fff;color:var(--ink)}
+.band :focus-visible{outline-color:#fff}
+.groep{border-top:1px solid var(--line);padding:48px 0 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px}
+.groep+.groep{margin-top:56px}
+.groep>div>p{color:var(--muted);margin-top:10px}
+.lessen{list-style:none;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.lessen li+li{border-top:1px solid var(--line)}
+.lessen a{display:grid;grid-template-columns:44px 1fr;gap:2px 12px;padding:20px 24px;text-decoration:none}
+.lessen a:hover{background:#fff}
+.lessen .nr{font-weight:600;color:var(--accent-text);line-height:1.6;font-size:16px}
+.lessen a p{grid-column:2;color:var(--muted);font-size:16px;line-height:1.5}
+.termen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.termen div{border-top:1px solid var(--line);padding:16px 0}
+.termen dt{font-weight:600}.termen dd{color:var(--muted);font-size:16px}
+.breed{border-top:1px solid var(--line);margin-top:56px;padding-top:48px}
+.breed h2+*{margin-top:20px}
+.breed .faq{max-width:820px}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:32px 0 56px;margin-top:64px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.foot nav{display:flex;gap:4px 20px;flex-wrap:wrap;align-items:center}
+.foot a{padding:10px 0}
+@media (max-width:960px){
+.hero{grid-template-columns:minmax(0,1fr);padding:24px 0 40px}
+.les{grid-template-columns:minmax(0,1fr);padding-top:32px}
+.tekst{grid-row:2}
+.toc{grid-column:1;position:static;margin-bottom:40px}
+.groep{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+:root{--pad:20px}
+body{font-size:17px}
+.nav{gap:0 12px}
+.navlinks{width:100%;gap:22px}
+.navlinks{order:3}
+.antwoord{font-size:18px}
+.tekst section+section{margin-top:44px}
+.termen{grid-template-columns:minmax(0,1fr)}
+.band{padding:32px 24px;margin-top:56px}
+.btn{width:100%}
+.lessen a{padding:18px;grid-template-columns:32px 1fr}
+.reel>.lbl,.reel>.rk{margin-left:20px;margin-right:20px}
+.reel dl{margin:18px 20px 0;padding:4px 16px}
+.reel dl div{grid-template-columns:82px 1fr}
+table,tbody,tr,th,td{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody tr{padding:16px 18px}
+tbody tr+tr{border-top:1px solid var(--line)}
+tbody tr+tr>*{border-top:0}
+th,td{padding:0}
+tbody th{font-size:17px}
+td{margin-top:6px}
+td::before,th[data-kop]::before{content:attr(data-kop);display:block;font-size:14px;font-weight:400;color:var(--muted)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1 mark{white-space:normal}
+.pt,.vast{white-space:pre-wrap;overflow-wrap:anywhere}
+.pt{font-size:17px;line-height:1.5}
+.tekst .vast,.vast{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-top:20px;font-size:16px;line-height:1.5}
+.start{border-top:1px solid var(--line);padding:48px 0 56px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:start}
+.start p,.start ul{margin-top:16px}
+.start .prompt p{margin-top:0}
+.start ul{padding-left:22px}
+.start li{margin-top:10px}
+.meer{margin-top:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.meer summary{cursor:pointer;font-weight:600;padding:10px 0}
+th,td{overflow-wrap:break-word}
+.foot,h1{overflow-wrap:anywhere}
+@media (max-width:359px){h1{font-size:30px}}
+/* Op een telefoon staat de prompt zo snel mogelijk in beeld; het hele voorbeeld volgt verderop */
+@media (max-width:960px){.hero .reel{display:none}.start{grid-template-columns:minmax(0,1fr);padding:32px 0 40px}}
+@media (max-width:640px){.pt{font-size:16px}.tekst .vast,.vast{padding:18px}.prompt{padding:20px 18px 16px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://werkwijs.app/#organisatie","name":"Werkwijs","url":"https://werkwijs.app/","logo":{"@type":"ImageObject","url":"https://werkwijs.app/logo-512.png","width":512,"height":512},"sameAs":["https://www.instagram.com/werkwijs/"]},{"@type":"WebSite","@id":"https://werkwijs.app/#website","name":"Werkwijs","url":"https://werkwijs.app/","inLanguage":"nl","publisher":{"@id":"https://werkwijs.app/#organisatie"}},{"@type":"WebPage","@id":"https://werkwijs.app/blauwdrukken/planning/#pagina","url":"https://werkwijs.app/blauwdrukken/planning/","name":"Dagplanning maken met AI: prompt en map | Werkwijs","description":"Zet je agenda en taken om in een dagplanning die past. Met een prompt om te kopiëren, een map om te downloaden en een uitgewerkt voorbeeld.","inLanguage":"nl","isPartOf":{"@id":"https://werkwijs.app/#website"},"breadcrumb":{"@id":"https://werkwijs.app/blauwdrukken/planning/#kruimel"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://werkwijs.app/blauwdrukken/beeld/planning.png","width":1200,"height":630},"datePublished":"2027-01-14","dateModified":"2027-01-14","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".antwoord"]},"mainEntity":{"@id":"https://werkwijs.app/blauwdrukken/planning/#artikel"}},{"@type":"BreadcrumbList","@id":"https://werkwijs.app/blauwdrukken/planning/#kruimel","itemListElement":[{"@type":"ListItem","position":1,"name":"Werkwijs","item":"https://werkwijs.app/"},{"@type":"ListItem","position":2,"name":"Blauwdrukken","item":"https://werkwijs.app/#blauwdrukken"},{"@type":"ListItem","position":3,"name":"Planning","item":"https://werkwijs.app/blauwdrukken/planning/"}]},{"@type":"Article","@id":"https://werkwijs.app/blauwdrukken/planning/#artikel","headline":"Dagplanning maken met AI: je ochtendoverzicht","description":"Zet je agenda en taken om in een dagplanning die past. Met een prompt om te kopiëren, een map om te downloaden en een uitgewerkt voorbeeld.","abstract":"Zet je agenda, je taken en je wachtende mails in een AI-assistent, met minuten en deadlines erbij. De prompt hieronder rekent uit hoeveel tijd er tussen je afspraken zit. Je krijgt een korte lijst van wat vandaag af moet, een volgorde die daarin past en eerlijk erbij wat niet meer lukt.","image":{"@type":"ImageObject","url":"https://werkwijs.app/blauwdrukken/beeld/planning.png","width":1200,"height":630},"inLanguage":"nl","datePublished":"2027-01-14","dateModified":"2027-01-14","author":{"@id":"https://werkwijs.app/#organisatie"},"publisher":{"@id":"https://werkwijs.app/#organisatie"},"mainEntityOfPage":{"@id":"https://werkwijs.app/blauwdrukken/planning/#pagina"},"articleSection":"Blauwdrukken","associatedMedia":{"@type":"MediaObject","name":"Blauwdruk Planning","contentUrl":"https://werkwijs.app/blauwdrukken/planning/blauwdruk-planning.zip","encodingFormat":"application/zip"},"citation":[{"@type":"WebPage","name":"Autoriteit Persoonsgegevens: chatbots en datalekken (Engels)","url":"https://www.autoriteitpersoonsgegevens.nl/en/current/caution-use-of-ai-chatbot-may-lead-to-data-breaches"},{"@type":"WebPage","name":"De tekst van de AVG op EUR-Lex","url":"https://eur-lex.europa.eu/eli/reg/2016/679/oj"},{"@type":"WebPage","name":"Google Agenda Help: je agenda afdrukken","url":"https://support.google.com/calendar/answer/41067?hl=nl-NL"},{"@type":"WebPage","name":"Microsoft Support: een agenda afdrukken in Outlook","url":"https://support.microsoft.com/topic/ad03c408-1607-4a24-8b35-2c9f46930760"},{"@type":"WebPage","name":"Claude Help: wat zijn projecten? (Engels)","url":"https://support.claude.com/en/articles/9517075-what-are-projects.md"}]},{"@type":"FAQPage","@id":"https://werkwijs.app/blauwdrukken/planning/#vragen","isPartOf":{"@id":"https://werkwijs.app/blauwdrukken/planning/#pagina"},"inLanguage":"nl","mainEntity":[{"@type":"Question","name":"Hoe krijg ik mijn agenda in een AI-assistent?","acceptedAnswer":{"@type":"Answer","text":"Typ je afspraken over: begintijd, eindtijd en één woord. Dat kan op elk apparaat. In Google Agenda kun je op de computer ook een dag afdrukken en als pdf opslaan. Klassieke Outlook kan je agenda ook afdrukken, maar in de stijl met details komt de tekst van uitnodigingen mee. Daar staan vaak namen in."}},{"@type":"Question","name":"Moet ik elke ochtend alles opnieuw plakken?","acceptedAnswer":{"@type":"Answer","text":"Je dag wel, want die is elke ochtend anders. Bewaar je context en de hoofdprompt samen in één notitie, dan vul je alleen de laatste vier regels in. Gebruik je Claude, dan kun je de context in de instructies van een project zetten. Dat kan ook met een gratis account."}},{"@type":"Question","name":"Wat doe ik eerst als alles vandaag af moet?","acceptedAnswer":{"@type":"Answer","text":"De prompt noemt hooguit drie dingen en zegt erbij dat het er meer zijn. Welke drie dat worden, stuur je met de regel “Gaat voor” in je context. Bijvoorbeeld: eerst klanten, dan collega’s, dan eigen werk."}},{"@type":"Question","name":"Hoeveel tijd kost de eerste keer?","acceptedAnswer":{"@type":"Answer","text":"Reken op ongeveer 10 minuten, waarvan 5 voor je context. Dat is een schatting, geen gemeten tijd."}}]}]}</script>
+</head>
+<body data-thema="blauwdruk-planning">
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="wrap">
+<header class="nav">
+<a class="brand" href="../../"><img src="../../logo.png" width="32" height="32" alt="">Werkwijs</a>
+<nav class="navlinks" aria-label="Hoofdmenu"><a href="../../ai-101/">AI 101</a><a href="../../#prompts">Prompts</a><a href="../../#blauwdrukken">Blauwdrukken</a></nav><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram"><span class="igi"></span></a>
+</header>
+<nav class="kruim" aria-label="Kruimelpad"><ol><li><a href="../../">Werkwijs</a></li><li><a href="../../#blauwdrukken">Blauwdrukken</a></li><li aria-current="page">Planning</li></ol></nav>
+<main id="inhoud">
+<div class="hero"><div><span class="lbl">Blauwdruk Planning</span><h1>Dagplanning maken met AI: je <mark>ochtendoverzicht</mark></h1><p class="antwoord">Zet je agenda, je taken en je wachtende mails in een AI-assistent, met minuten en deadlines erbij. De prompt hieronder rekent uit hoeveel tijd er tussen je afspraken zit. Je krijgt een korte lijst van wat vandaag af moet, een volgorde die daarin past en eerlijk erbij wat niet meer lukt.</p></div><aside class="reel" aria-label="Voorbeeld"><span class="lbl">Voorbeeld van een woensdag</span><p class="rk">Eerst zien wat er <mark>past.</mark></p><dl><div><dt>Vandaag af</dt><dd>Mail, offerte, notulen</dd></div><div><dt>Vrije tijd</dt><dd>270 minuten</dd></div><div><dt>Speling</dt><dd>30 minuten</dd></div><div><dt>Past niet</dt><dd>75 minuten</dd></div></dl></aside></div>
+<section class="start" id="start"><div><h2>Welke prompt maakt je dagplanning?</h2>
+<p><strong>Laat namen, klantgegevens en alles over gezondheid weg.</strong> “Bezet” is genoeg. <a href="#privacy">Mag het van je werk?</a></p>
+<p>Kopieer deze prompt en plak je agenda van vandaag eronder.</p>
+<div class="prompt"><p class="pt">Maak mijn ochtendoverzicht.
+
+Ontbreekt een dag, duur, deadline of eindtijd, of overlapt er iets? Stel dan eerst al je vragen in één bericht en wacht op mijn antwoord. Ontbreekt er niets, vraag dan niets en begin meteen. Vul niets zelf in.
+
+Geef kort, passend op één telefoonscherm:
+1. Vandaag af: hooguit 3 dingen, met reden. Zijn het er meer, zeg dat.
+2. Vrije tijd: minuten per gat tussen mijn afspraken, plus totaal.
+3. Volgorde: wat ik in welk gat doe, met begin- en eindtijd. Eerst wat vandaag af moet, daarna de rest, tot de tijd op is. Knip lange taken op. Werk dat bij een afspraak hoort, zoals notulen, komt erna.
+4. Past niet: alleen wat er echt niet meer in past, in minuten.
+
+VANDAAG: [dag], 9.00-17.00, pauze 12.30-13.00
+AGENDA:
+ACTIES:
+MAILS:</p><div class="pv"><button class="copy" type="button" aria-label="Kopieer de hoofdprompt" data-copy="Maak mijn ochtendoverzicht.
+
+Ontbreekt een dag, duur, deadline of eindtijd, of overlapt er iets? Stel dan eerst al je vragen in één bericht en wacht op mijn antwoord. Ontbreekt er niets, vraag dan niets en begin meteen. Vul niets zelf in.
+
+Geef kort, passend op één telefoonscherm:
+1. Vandaag af: hooguit 3 dingen, met reden. Zijn het er meer, zeg dat.
+2. Vrije tijd: minuten per gat tussen mijn afspraken, plus totaal.
+3. Volgorde: wat ik in welk gat doe, met begin- en eindtijd. Eerst wat vandaag af moet, daarna de rest, tot de tijd op is. Knip lange taken op. Werk dat bij een afspraak hoort, zoals notulen, komt erna.
+4. Past niet: alleen wat er echt niet meer in past, in minuten.
+
+VANDAAG: [dag], 9.00-17.00, pauze 12.30-13.00
+AGENDA:
+ACTIES:
+MAILS:" hidden>Kopieer</button><span class="copied" role="status"></span></div></div></div>
+<div><h2>Wat vul je in?</h2>
+<ul><li><strong>VANDAAG:</strong> de dag. Pas je werktijden en je pauze één keer aan.</li><li><strong>AGENDA:</strong> begintijd, eindtijd en één woord. Bijvoorbeeld: 9.30-10.00 teamoverleg.</li><li><strong>ACTIES:</strong> taak, minuten, deadline. Bijvoorbeeld: offerte afmaken, 90 min, vandaag.</li><li><strong>MAILS:</strong> per mail één eigen regel. Plak nooit de mail zelf. Bijvoorbeeld: klant wacht op antwoord, 10 min, vandaag.</li></ul>
+<p>Is er niets, schrijf dan “geen”. Gebruik hem aan het begin van je werkdag, voordat je mail gaat beantwoorden. Krijg je vragen terug, beantwoord ze dan in één keer.</p></div></section>
+<div class="les"><nav class="toc" aria-label="Op deze pagina"><span class="lbl">Op deze pagina</span><ul><li><a href="#voorbeeld">Hoe ziet zo’n overzicht eruit?</a></li><li><a href="#waarom">Waarom werkt deze prompt?</a></li><li><a href="#map">Wat zit er in de map?</a></li><li><a href="#context">Hoe pas je hem aan op jouw werk?</a></li><li><a href="#past-dit-erbij">Wat als er overdag iets bij komt?</a></li><li><a href="#dag-afsluiten">Hoe neem je mee wat bleef liggen?</a></li><li><a href="#privacy">Mag je werkagenda in een AI-chatbot?</a></li><li><a href="#werkt-niet">Waar werkt het niet voor?</a></li><li><a href="#getest">Hoe is deze blauwdruk getest?</a></li><li><a href="#vragen">Veelgestelde vragen</a></li></ul></nav>
+<article class="tekst">
+<section id="voorbeeld"><h2>Hoe ziet zo’n overzicht eruit?</h2>
+<p>Dit is een bedachte woensdag. Het overzicht is gemaakt door Claude, met de prompts van deze pagina. Jouw assistent kan het anders opschrijven.</p>
+<details class="meer"><summary>Bekijk wat er geplakt is</summary><p class="vast">MIJN CONTEXT, bijgewerkt op 13 januari 2027
+Houd hier rekening mee. Stop ik volgens deze context eerder dan bij VANDAAG staat, dan geldt de vroegste tijd. Is een veld leeg, sla het dan over.
+Werkdagen: maandag tot en met donderdag
+Vaste blokken: woensdag stop ik om 15.30
+Beste uren: tot 11.00 schrijven en rekenen
+Gaat voor: eerst klanten, dan collega&#x27;s, dan eigen werk
+Grenzen: aan een grote taak begin ik niet in minder dan 30 minuten
+Speling: 30 minuten per dag</p><p>Daaronder de hoofdprompt, met deze dag:</p><p class="vast">VANDAAG: woensdag, 8.30-17.00, pauze 12.30-13.00
+AGENDA: 9.30-10.00 teamoverleg / 11.00-12.00 overleg verhuizing / 14.00-14.30 gesprek leverancier
+ACTIES: offerte afmaken, 90 min, vandaag / notulen verhuizing rondsturen, 20 min, vandaag / presentatie, 120 min, maandag / declaraties, 30 min, 29 januari
+MAILS: klant wacht op antwoord over levering, 10 min, vandaag / feedback op stuk van collega, 45 min, donderdag</p></details>
+<p class="vast">Ochtendoverzicht woensdag (je stopt om 15.30, niet 17.00)
+
+1. Vandaag af
+- Mail levering, 10 min: klant wacht
+- Offerte, 90 min: deadline vandaag
+- Notulen verhuizing, 20 min: deadline vandaag
+
+2. Vrije tijd
+- 8.30-9.30: 60
+- 10.00-11.00: 60
+- 12.00-12.30: 30
+- 13.00-14.00: 60
+- 14.30-15.30: 60
+- Totaal 270, na 30 speling: 240
+
+3. Volgorde
+- 8.30-8.40 mail levering
+- 8.40-9.30 offerte (deel 1)
+- 10.00-10.40 offerte (af)
+- 10.40-11.00 speling
+- 12.00-12.20 notulen
+- 12.20-12.30 speling
+- 13.00-13.45 feedback collega
+- 13.45-14.00 declaraties (deel 1)
+- 14.30-15.30 presentatie (deel 1)
+
+4. Past niet
+- Presentatie: 60 min (moet donderdag, vrijdag werk je niet)
+- Declaraties: 15 min (kan tot 29 januari)</p>
+<p>Er is 270 minuten vrij. Daarvan is 240 gepland en 30 leeg, als speling. Er blijft 75 minuten liggen. Bij VANDAAG stond dat de dag om 17.00 uur stopt, maar volgens de context is dat op woensdag 15.30 uur. Dat zag de assistent zelf.</p></section>
+<section id="waarom"><h2>Waarom werkt deze prompt?</h2>
+<ul><li><strong>Hij kijkt naar je agenda.</strong> Een takenlijst weet niet dat er drie overleggen in je dag zitten. Deze prompt vult alleen de gaten ertussen.</li><li><strong>Hij vraagt voordat hij plant.</strong> Mist er een duur of een deadline, dan krijg je eerst vragen. Zo staat er geen verzonnen tijd in je planning.</li><li><strong>Hij gaat door tot je tijd op is.</strong> Een eerdere versie liet in een test 120 minuten leeg, terwijl er nog werk lag. Daarom staat dat er nu letterlijk in.</li><li><strong>Hij zegt wat niet past.</strong> Dan kun je dat om negen uur al melden, en niet pas om vijf uur.</li></ul></section>
+<section id="map"><h2>Wat zit er in de map?</h2>
+<p>De hoofdprompt werkt ook los. Met de map maak je er een vaste gewoonte van: je legt je werkdagen en je grenzen vast, en je hebt ook iets voor halverwege en voor het einde van de dag.</p>
+<table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Bestand</th><th scope="col" role="columnheader">Waarvoor</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">LEESWIJZER.md</th><td role="cell" data-kop="Waarvoor">Hoe je begint, en wat je doet als het misgaat</td></tr><tr role="row"><th scope="row" role="rowheader">mijn-context.md</th><td role="cell" data-kop="Waarvoor">Je werkdagen, vaste blokken en grenzen. Eén keer invullen</td></tr><tr role="row"><th scope="row" role="rowheader">prompts/ochtendoverzicht.md</th><td role="cell" data-kop="Waarvoor">De hoofdprompt, voor het begin van je dag</td></tr><tr role="row"><th scope="row" role="rowheader">prompts/past-dit-erbij.md</th><td role="cell" data-kop="Waarvoor">Voor een verzoek dat er overdag bij komt</td></tr><tr role="row"><th scope="row" role="rowheader">prompts/dag-afsluiten.md</th><td role="cell" data-kop="Waarvoor">Maakt de lijst die je morgenochtend plakt</td></tr><tr role="row"><th scope="row" role="rowheader">voorbeeld/voor-en-na.md</th><td role="cell" data-kop="Waarvoor">De dag van hierboven, van briefje tot overzicht</td></tr></tbody></table>
+<div class="knoppen"><a class="btn" href="blauwdruk-planning.zip">Download de map</a></div>
+<p class="klein">Een zip met tekstbestanden. Je hoeft je niet aan te melden. Op je telefoon kopieer je de teksten hieronder.</p>
+<p class="klein"><a href="mailto:?subject=Blauwdruk%20Planning%20van%20Werkwijs&amp;body=https%3A%2F%2Fwerkwijs.app%2Fblauwdrukken%2Fplanning%2F%3Fref%3Dmail-zelf-blauwdruk-planning">Liever op je computer? Mail de link naar jezelf.</a></p>
+<p>De bestanden eindigen op .md. Dat is gewone tekst. Je opent ze met Kladblok of Teksteditor. Meer daarover lees je in <a href="../../ai-101/md-bestanden/">Wat is een MD-bestand?</a></p></section>
+<section id="context"><h2>Hoe pas je hem aan op jouw werk?</h2>
+<p>Vul dit blok één keer in en bewaar het in een notitie. Zet het elke ochtend boven de hoofdprompt. Weet je iets niet, laat het dan leeg.</p>
+<div class="prompt"><p class="pt">MIJN CONTEXT, bijgewerkt op [datum]
+Houd hier rekening mee. Stop ik volgens deze context eerder dan bij VANDAAG staat, dan geldt de vroegste tijd. Is een veld leeg, sla het dan over.
+Werkdagen:
+Vaste blokken:
+Beste uren:
+Gaat voor:
+Grenzen:
+Speling:</p><div class="pv"><button class="copy" type="button" aria-label="Kopieer je context" data-copy="MIJN CONTEXT, bijgewerkt op [datum]
+Houd hier rekening mee. Stop ik volgens deze context eerder dan bij VANDAAG staat, dan geldt de vroegste tijd. Is een veld leeg, sla het dan over.
+Werkdagen:
+Vaste blokken:
+Beste uren:
+Gaat voor:
+Grenzen:
+Speling:" hidden>Kopieer</button><span class="copied" role="status"></span></div></div>
+<table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Veld</th><th scope="col" role="columnheader">Wat zet je erin</th><th scope="col" role="columnheader">Voorbeeld</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Datum</th><td role="cell" data-kop="Wat zet je erin">Wanneer je dit voor het laatst nakeek</td><td role="cell" data-kop="Voorbeeld">13 januari 2027</td></tr><tr role="row"><th scope="row" role="rowheader">Werkdagen</th><td role="cell" data-kop="Wat zet je erin">De dagen waarop je werkt</td><td role="cell" data-kop="Voorbeeld">maandag tot en met donderdag</td></tr><tr role="row"><th scope="row" role="rowheader">Vaste blokken</th><td role="cell" data-kop="Wat zet je erin">Tijden die elke week bezet zijn en niet in je agenda staan</td><td role="cell" data-kop="Voorbeeld">woensdag stop ik om 15.30</td></tr><tr role="row"><th scope="row" role="rowheader">Beste uren</th><td role="cell" data-kop="Wat zet je erin">Wanneer moeilijk werk je goed afgaat</td><td role="cell" data-kop="Voorbeeld">tot 11.00 schrijven en rekenen</td></tr><tr role="row"><th scope="row" role="rowheader">Gaat voor</th><td role="cell" data-kop="Wat zet je erin">Wat wint als twee dingen dezelfde deadline hebben</td><td role="cell" data-kop="Voorbeeld">eerst klanten, dan collega’s, dan eigen werk</td></tr><tr role="row"><th scope="row" role="rowheader">Grenzen</th><td role="cell" data-kop="Wat zet je erin">Wat je niet wilt in je planning</td><td role="cell" data-kop="Voorbeeld">aan een grote taak begin ik niet in minder dan 30 minuten</td></tr><tr role="row"><th scope="row" role="rowheader">Speling</th><td role="cell" data-kop="Wat zet je erin">Minuten die leeg blijven voor wat tussendoor komt</td><td role="cell" data-kop="Voorbeeld">30 minuten per dag</td></tr></tbody></table>
+<p>Je begintijd, eindtijd en pauze staan in de hoofdprompt zelf, achter VANDAAG. Pas die ook één keer aan.</p></section>
+<section id="past-dit-erbij"><h2>Wat als er overdag iets bij komt?</h2>
+<p>Zeg nog geen ja. Plak eerst deze prompt in hetzelfde gesprek. Je ziet of het past, wat er anders moet wijken en je krijgt een voorzet voor je antwoord.</p>
+<div class="prompt"><p class="pt">Er komt net een verzoek bij. Past dat vandaag nog?
+
+Mis je de tijd van nu, de duur, de deadline of wat al af is? Stel eerst al je vragen in één bericht en wacht op mijn antwoord. Vul niets zelf in.
+
+Geef dan kort:
+1. Past het: ja of nee. Reken alleen met tijd na NU die nog leeg is.
+2. Wat wijkt: past het niet, noem dan hooguit 2 dingen die kunnen wijken en wat dat betekent. Ik kies.
+3. Antwoord: 2 zinnen aan de vrager. Beloof geen dag of tijd die ik niet heb genoemd.
+
+NU: [tijd]
+VERZOEK:
+AL AF:
+MIJN DAG: [plak je overzicht en acties, of schrijf &quot;zie hierboven&quot;]</p><div class="pv"><button class="copy" type="button" aria-label="Kopieer de prompt Past dit erbij" data-copy="Er komt net een verzoek bij. Past dat vandaag nog?
+
+Mis je de tijd van nu, de duur, de deadline of wat al af is? Stel eerst al je vragen in één bericht en wacht op mijn antwoord. Vul niets zelf in.
+
+Geef dan kort:
+1. Past het: ja of nee. Reken alleen met tijd na NU die nog leeg is.
+2. Wat wijkt: past het niet, noem dan hooguit 2 dingen die kunnen wijken en wat dat betekent. Ik kies.
+3. Antwoord: 2 zinnen aan de vrager. Beloof geen dag of tijd die ik niet heb genoemd.
+
+NU: [tijd]
+VERZOEK:
+AL AF:
+MIJN DAG: [plak je overzicht en acties, of schrijf &quot;zie hierboven&quot;]" hidden>Kopieer</button><span class="copied" role="status"></span></div></div>
+<p>Kies eerst zelf en verstuur daarna pas je antwoord. De prompt “Weer ja gezegd?” uit het <a href="../../#thema-planning">thema Planning</a> lijkt hierop, maar kijkt naar je hele week. Deze gaat alleen over vandaag.</p></section>
+<section id="dag-afsluiten"><h2>Hoe neem je mee wat bleef liggen?</h2>
+<p>Sluit je dag af met deze prompt. Je krijgt een lijst die je morgenochtend achter ACTIES plakt.</p>
+<div class="prompt"><p class="pt">Maak de actielijst die ik morgenochtend plak.
+
+Weet je van een taak niet of hij af is, hoeveel minuten er nog nodig zijn of wat de deadline is? Stel eerst al je vragen in één bericht en wacht op mijn antwoord. Vul niets zelf in.
+
+Geef dan alleen de lijst, per regel: taak, minuten die nog nodig zijn, deadline. Laat weg wat af is. Schrijf de deadline als dag of datum, niet als &quot;vandaag&quot; of &quot;morgen&quot;. Moest iets vandaag af en is het niet af, zet het dan bovenaan met &quot;te laat&quot; erbij.
+
+VANDAAG: [dag]
+AF OF DEELS AF:
+ERBIJ GEKOMEN:
+LIJST VAN VANOCHTEND: [plak je acties en mails, of schrijf &quot;zie hierboven&quot;]</p><div class="pv"><button class="copy" type="button" aria-label="Kopieer de prompt Dag afsluiten" data-copy="Maak de actielijst die ik morgenochtend plak.
+
+Weet je van een taak niet of hij af is, hoeveel minuten er nog nodig zijn of wat de deadline is? Stel eerst al je vragen in één bericht en wacht op mijn antwoord. Vul niets zelf in.
+
+Geef dan alleen de lijst, per regel: taak, minuten die nog nodig zijn, deadline. Laat weg wat af is. Schrijf de deadline als dag of datum, niet als &quot;vandaag&quot; of &quot;morgen&quot;. Moest iets vandaag af en is het niet af, zet het dan bovenaan met &quot;te laat&quot; erbij.
+
+VANDAAG: [dag]
+AF OF DEELS AF:
+ERBIJ GEKOMEN:
+LIJST VAN VANOCHTEND: [plak je acties en mails, of schrijf &quot;zie hierboven&quot;]" hidden>Kopieer</button><span class="copied" role="status"></span></div></div>
+<p>Na de voorbeelddag van hierboven kwam er dit uit. Er was één taak bij gekomen: cijfers controleren.</p>
+<p class="vast">cijfers controleren, 40 min, donderdag
+presentatie, 60 min, maandag
+declaraties, 15 min, 29 januari</p></section>
+<section id="privacy"><h2>Mag je werkagenda in een AI-chatbot?</h2>
+<p>Alleen als je werk dat goedvindt, en dan nog zonder gegevens van anderen. De Autoriteit Persoonsgegevens rekent het als datalek wanneer je persoonsgegevens invoert terwijl dat tegen de afspraken op je werk is. Typ je afspraken daarom zelf over, in een paar woorden.</p>
+<table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Zo staat het in je agenda</th><th scope="col" role="columnheader">Zo plak je het</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">1-op-1 met een collega over verzuim</th><td role="cell" data-kop="Zo plak je het">13.00-14.00 gesprek</td></tr><tr role="row"><th scope="row" role="rowheader">Tandarts</th><td role="cell" data-kop="Zo plak je het">15.30-16.30 bezet</td></tr><tr role="row"><th scope="row" role="rowheader">Overname, vertrouwelijk</th><td role="cell" data-kop="Zo plak je het">11.00-12.00 overleg</td></tr><tr role="row"><th scope="row" role="rowheader">Hele mail van een klant</th><td role="cell" data-kop="Zo plak je het">klant wacht op offerte, 15 min, vandaag</td></tr></tbody></table>
+<p>Een naam weglaten is niet altijd genoeg. Aan een functie kun je soms ook zien om wie het gaat. Meer voorbeelden staan in <a href="../../ai-101/ai-en-privacy/">AI en privacy: wat mag erin?</a></p></section>
+<section id="werkt-niet"><h2>Waar werkt het niet voor?</h2>
+<ul><li><strong>Het gaat niet vanzelf.</strong> Je vult elke ochtend zelf je dag in.</li><li><strong>Je schatting blijft een schatting.</strong> Zeg je 30 minuten en duurt het een uur, dan klopt de rest van je dag niet meer.</li><li><strong>Een assistent kan zich verrekenen.</strong> Loop de vrije minuten even na. Klopt het niet, stuur dan: “Reken elk gat opnieuw uit, met begintijd en eindtijd.”</li><li><strong>Hij kiest niet voor je.</strong> Moeten er twee dingen vandaag af en past er één, dan beslis jij welke, of je laat nu al weten dat het later wordt.</li></ul></section>
+<section id="getest"><h2>Hoe is deze blauwdruk getest?</h2>
+<p>Deze blauwdruk is gemaakt met hulp van AI en getest met Claude. Alle dagen waren bedacht. De hoofdprompt kreeg in losse gesprekken een gewone dag en een overvolle dag, en daar klopten de sommen. De andere twee prompts zijn alleen getest in de sessie waarin ze zijn gemaakt.</p>
+<p>Hij is nog niet getest met andere assistenten, zoals ChatGPT, Gemini en Copilot. Ook niet op een echte werkdag. Je kunt de tekst er wel gewoon in plakken. Sla dan het narekenen niet over.</p></section>
+<section id="vragen"><h2>Veelgestelde vragen</h2><div class="faq"><details><summary><h3>Hoe krijg ik mijn agenda in een AI-assistent?</h3></summary><p>Typ je afspraken over: begintijd, eindtijd en één woord. Dat kan op elk apparaat. In Google Agenda kun je op de computer ook een dag afdrukken en als pdf opslaan. Klassieke Outlook kan je agenda ook afdrukken, maar in de stijl met details komt de tekst van uitnodigingen mee. Daar staan vaak namen in.</p></details><details><summary><h3>Moet ik elke ochtend alles opnieuw plakken?</h3></summary><p>Je dag wel, want die is elke ochtend anders. Bewaar je context en de hoofdprompt samen in één notitie, dan vul je alleen de laatste vier regels in. Gebruik je Claude, dan kun je de context in de instructies van een project zetten. Dat kan ook met een gratis account.</p></details><details><summary><h3>Wat doe ik eerst als alles vandaag af moet?</h3></summary><p>De prompt noemt hooguit drie dingen en zegt erbij dat het er meer zijn. Welke drie dat worden, stuur je met de regel “Gaat voor” in je context. Bijvoorbeeld: eerst klanten, dan collega’s, dan eigen werk.</p></details><details><summary><h3>Hoeveel tijd kost de eerste keer?</h3></summary><p>Reken op ongeveer 10 minuten, waarvan 5 voor je context. Dat is een schatting, geen gemeten tijd.</p></details></div></section>
+<section id="bronnen"><h2>Bronnen</h2><ul class="bron"><li><a href="https://www.autoriteitpersoonsgegevens.nl/en/current/caution-use-of-ai-chatbot-may-lead-to-data-breaches" rel="noopener">Autoriteit Persoonsgegevens: chatbots en datalekken (Engels)</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">De tekst van de AVG op EUR-Lex</a></li><li><a href="https://support.google.com/calendar/answer/41067?hl=nl-NL" rel="noopener">Google Agenda Help: je agenda afdrukken</a></li><li><a href="https://support.microsoft.com/topic/ad03c408-1607-4a24-8b35-2c9f46930760" rel="noopener">Microsoft Support: een agenda afdrukken in Outlook</a></li><li><a href="https://support.claude.com/en/articles/9517075-what-are-projects.md" rel="noopener">Claude Help: wat zijn projecten? (Engels)</a></li></ul><p class="klein">Dit is algemene uitleg en geen juridisch advies. Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=Blauwdruk%20Planning">info@boxme.nl</a>.</p></section>
+</article></div>
+<section class="band" id="volg"><span class="lbl">Hierna</span><h2>De andere vijf blauwdrukken zijn in de maak.</h2><p>Op Instagram hoor je als eerste wanneer er een klaar is.</p><div class="knoppen"><a class="btn" href="https://www.instagram.com/werkwijs" rel="noopener" data-ww-cta="blauwdruk">Volg @werkwijs</a></div></section>
+</main>
+<footer class="foot"><span>Werkwijs · AI-blauwdrukken voor je dagelijks werk</span><nav aria-label="Voet"><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="igi" aria-hidden="true"></span>Instagram: @werkwijs</a></nav></footer>
+</div>
+<script src="../../prompts/kopieer.js?v=1" defer></script>
+<script src="../../meten.js?v=7" data-wortel="../../" defer></script>
+</body>
+</html>

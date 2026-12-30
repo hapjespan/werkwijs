@@ -50,7 +50,7 @@ def versie(m):
     bestand = site / ('prompts/' + pad if pad == 'kopieer.js' else pad)
     return f'{m[1]}{m[2]}?v={hashlib.sha256(bestand.read_bytes()).hexdigest()[:10]}"'
 
-paginas = list(site.glob('*.html')) + list(site.glob('en/*.html')) + list(site.glob('prompts/*/index.html')) + list(site.glob('ai-101/*.html')) + list(site.glob('ai-101/*/index.html'))
+paginas = list(site.glob('*.html')) + list(site.glob('en/*.html')) + list(site.glob('prompts/*/index.html')) + list(site.glob('ai-101/*.html')) + list(site.glob('ai-101/*/index.html')) + list(site.glob('blauwdrukken/*/index.html'))
 for f in paginas:
     t = f.read_bytes().decode()
     t = re.sub(r'<style>(.*?)</style>', lambda m: '<style>' + reeks(re.sub(r'url\([./]*instagram\.svg\)', lambda _: icoon, m[1])) + '</style>', t, flags=re.S)
