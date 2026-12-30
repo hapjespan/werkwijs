@@ -120,7 +120,7 @@ tbody tr+tr>*{border-top:1px solid var(--line)}
 .band .btn{background:#fff;border-color:#fff;color:var(--ink)}.band .btn:hover{background:var(--ground)}
 .band .btn.ghost{background:none;color:#fff}.band .btn.ghost:hover{background:#fff;color:var(--ink)}
 .band :focus-visible{outline-color:#fff}
-.band .ook{margin-top:16px;font-size:16px}.ook a{display:inline-block;padding:4px 0;color:#fff}
+.band .ook{margin-top:16px;font-size:16px}.ook a{display:inline-block;color:#fff}
 .groep{border-top:1px solid var(--line);padding:48px 0 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px}
 .groep+.groep{margin-top:56px}
 .groep>div>p{color:var(--muted);margin-top:10px}
