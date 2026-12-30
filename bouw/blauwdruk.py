@@ -89,7 +89,7 @@ SECTIES = [
           '**Een assistent kan zich verrekenen.** Loop de vrije minuten even na. Klopt het niet, stuur dan: “Reken elk gat opnieuw uit, met begintijd en eindtijd.”',
           '**Hij kiest niet voor je.** Moeten er twee dingen vandaag af en past er één, dan beslis jij welke, of je laat nu al weten dat het later wordt.'])]),
  ('getest', 'Hoe is deze blauwdruk getest?', [
-  p('Deze blauwdruk is gemaakt met hulp van AI en getest met Claude. Alle dagen waren bedacht. Elke test was een los gesprek. De hoofdprompt kreeg een gewone dag, een overvolle dag en slordige invoer. Bij de eerste twee klopten de sommen, bij de derde kwamen er eerst vragen. De prompts voor een nieuw verzoek en voor het einde van de dag kregen allebei de voorbeelddag, en ook dat ging goed. Elke test is één keer gedaan, dus een volgende keer kan het anders uitpakken.'),
+  p('Deze blauwdruk is gemaakt met hulp van AI en getest met Claude. Alle dagen waren bedacht. Deze tests waren losse gesprekken. De hoofdprompt kreeg een gewone dag, een overvolle dag en slordige invoer. Bij de eerste twee klopten de sommen, bij de derde kwamen er eerst vragen. De prompts voor een nieuw verzoek en voor het einde van de dag kregen allebei de voorbeelddag, en ook dat ging goed. Elke test is één keer gedaan, dus een volgende keer kan het anders uitpakken.'),
   p('Hij is nog niet getest met andere assistenten, zoals ChatGPT, Gemini en Copilot. Ook niet op een echte werkdag. Je kunt de tekst er wel gewoon in plakken. Sla dan het narekenen niet over.')]),
 ]
 FAQ = [
