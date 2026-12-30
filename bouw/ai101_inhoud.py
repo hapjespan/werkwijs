@@ -305,7 +305,7 @@ dict(slug='wat-is-een-ai-agent', kort='Wat is een agent?', groep='De begrippen',
   ('Kan een agent fouten maken?', 'Ja. Hij kan een opdracht verkeerd begrijpen of te snel denken dat hij klaar is. Laat hem daarom tussendoor melden wat hij doet en controleer het resultaat voordat je het gebruikt.'),
   ('Wat is een subagent?', 'Een agent die een deel van de klus krijgt van een andere agent. De een zoekt uit, de ander schrijft, een derde kijkt het na. Handig bij groot werk, onnodig bij een mail.')]),
 
-dict(slug='wat-is-een-skill', kort='Wat is een skill?', groep='De begrippen', datum='2026-12-29',
+dict(slug='wat-is-een-skill', kort='Wat is een skill?', groep='De begrippen', datum='2027-01-14',
  title='Wat is een AI-skill? Uitleg en voorbeeld | Werkwijs',
  oms='Een skill is een map met instructies waarmee AI een taak steeds op jouw manier doet. Zie een voorbeeld en het verschil met een prompt en een agent.',
  h1='Wat is een *skill?*',
@@ -334,7 +334,7 @@ dict(slug='wat-is-een-skill', kort='Wat is een skill?', groep='De begrippen', da
  ],
  bronnen=[('Agent Skills: de open standaard', 'https://agentskills.io/home')],
  faq=[('Moet ik kunnen programmeren om een skill te maken?', 'Nee. Een skill is een tekstbestand met instructies in gewone taal. Kun je een taak uitleggen aan een collega, dan kun je een skill schrijven.'),
-  ('Wat is het verschil tussen een skill en een blauwdruk?', 'Een skill is één taak. Een blauwdruk van Werkwijs is de hele werkwijze eromheen: jouw context, vaste prompts, sjablonen en een uitgewerkt voorbeeld.'),
+  ('Wat is het verschil tussen een skill en een blauwdruk?', 'Een skill is één taak. Een blauwdruk van Werkwijs is de hele werkwijze eromheen: jouw context, vaste prompts en een uitgewerkt voorbeeld.'),
   ('Hoe lang mag een skill zijn?', 'Zo kort als het kan. Begin met een halve pagina en voeg pas iets toe als het misgaat. Een lange skill met tegenstrijdige regels werkt slechter dan een korte.')]),
 
 dict(slug='eerste-skill-maken', kort='Je eerste skill, stap voor stap', groep='De begrippen', datum='2026-12-29',

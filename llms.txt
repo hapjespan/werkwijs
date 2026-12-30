@@ -2,13 +2,13 @@
 
 > Werkwijs helpt je AI vast te gebruiken in je dagelijks werk. Elke week staan er drie gratis AI-prompts rond een werkthema op de site en op Instagram (@werkwijs). Blauwdrukken maken van zo'n prompt een vaste werkwijze.
 
-Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. De prompts werken in elke AI-assistent; de blauwdrukken worden gemaakt voor Claude. De blauwdruk Planning is er, de andere vijf zijn in de maak.
+Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. De prompts zijn gewone tekst en in elke AI-assistent te plakken; de blauwdrukken worden gemaakt voor Claude. De blauwdruk Planning is er, de andere vijf zijn in de maak.
 
 ## Pagina's
 
 - [Prompts per thema](https://werkwijs.app/#prompts): gratis prompts om te kopiëren, per weekthema
 - [Blauwdrukken](https://werkwijs.app/#blauwdrukken): wat er in een blauwdruk zit en voor welke thema's. Planning is er, Mail, Overleg, Schrijven, Lange documenten en Gesprekken zijn in de maak
-- [Blauwdruk Planning: dagplanning maken met AI](https://werkwijs.app/blauwdrukken/planning/): Zet je agenda, je taken en je wachtende mails in een AI-assistent, met minuten en deadlines erbij. De prompt hieronder rekent uit hoeveel tijd er tussen je afspraken zit. Je krijgt een korte lijst van wat vandaag af moet, een volgorde die daarin past en eerlijk erbij wat niet meer lukt.
+- [Blauwdruk Planning: dagplanning maken met AI](https://werkwijs.app/blauwdrukken/planning/): Zet je agenda, je taken en je wachtende mails in een AI-assistent, met minuten en deadlines erbij. De prompt op deze pagina rekent uit hoeveel tijd er tussen je afspraken zit. Je krijgt een korte lijst van wat vandaag af moet, een volgorde die daarin past en eerlijk erbij wat niet meer lukt.
 - [Over Werkwijs](https://werkwijs.app/#over): achtergrond
 - [Instagram @werkwijs](https://www.instagram.com/werkwijs/): reels en carrousels bij elk thema
 
@@ -65,10 +65,10 @@ Gratis uitleg over AI in gewone taal, 24 lessen. Elke pagina begint met een kort
 ## Veelgestelde vragen
 
 ### Wat is het verschil tussen een prompt en een blauwdruk?
-Een prompt is een vraag die je elke keer opnieuw typt. Een blauwdruk is een map met jouw context, vaste prompts, sjablonen en een voorbeeld. Je richt hem een keer in en gebruikt hem daarna elke dag.
+Een prompt is een vraag die je elke keer opnieuw typt. Een blauwdruk is een map met jouw context, vaste prompts en een voorbeeld. Je richt hem een keer in en gebruikt hem daarna elke dag.
 
 ### Voor welke AI-assistent is dit gemaakt?
-De prompts werken in elke AI-assistent. De blauwdrukken worden gemaakt voor Claude, en de blauwdruk Planning is nog niet in andere assistenten getest. De bestanden zijn gewone tekst, dus de opzet is over te nemen in een andere assistent die met bestanden kan werken.
+De prompts zijn gewone tekst. Je kunt ze in elke AI-assistent plakken. De blauwdrukken worden gemaakt voor Claude. De blauwdruk Planning is nog niet in andere assistenten getest. Je hoeft geen bestanden te uploaden, de tekst plakken is genoeg.
 
 ### Heb ik technische kennis nodig?
 Nee. Je moet mappen en tekstbestanden kunnen aanmaken. Meer niet.

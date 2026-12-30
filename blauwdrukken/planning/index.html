@@ -219,6 +219,8 @@ td{margin-top:6px}
 td::before,th[data-kop]::before{content:attr(data-kop);display:block;font-size:14px;font-weight:400;color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Ruimere regels: anders dekt het oranje vlak de staart van de j op de regel erboven af */
+h1{line-height:1.38}
 h1 mark{white-space:normal}
 .pt,.vast{white-space:pre-wrap;overflow-wrap:anywhere}
 .pt{font-size:17px;line-height:1.5}
@@ -328,7 +330,7 @@ MAILS: klant wacht op antwoord over levering, 10 min, vandaag / feedback op stuk
 - Declaraties: 15 min (kan tot 29 januari)</p>
 <p>Er is 270 minuten vrij. Daarvan is 240 gepland en 30 leeg, als speling. Er blijft 75 minuten liggen. Bij VANDAAG stond dat de dag om 17.00 uur stopt, maar volgens de context is dat op woensdag 15.30 uur. Dat zag de assistent zelf.</p></section>
 <section id="waarom"><h2>Waarom werkt deze prompt?</h2>
-<ul><li><strong>Hij kijkt naar je agenda.</strong> Een takenlijst weet niet dat er drie overleggen in je dag zitten. Deze prompt vult alleen de gaten ertussen.</li><li><strong>Hij vraagt voordat hij plant.</strong> Mist er een duur of een deadline, dan krijg je eerst vragen. Zo staat er geen verzonnen tijd in je planning.</li><li><strong>Hij gaat door tot je tijd op is.</strong> Een eerdere versie liet in een test 120 minuten leeg, terwijl er nog werk lag. Daarom staat dat er nu letterlijk in.</li><li><strong>Hij zegt wat niet past.</strong> Dan kun je dat om negen uur al melden, en niet pas om vijf uur.</li></ul></section>
+<ul><li><strong>Hij kijkt naar je agenda.</strong> Een takenlijst weet niet dat er drie overleggen in je dag zitten. Deze prompt vult alleen de gaten ertussen.</li><li><strong>Hij vraagt voordat hij plant.</strong> Mist er een duur of een deadline, dan vraagt de prompt om eerst vragen te stellen. In een test met slordige invoer kwamen er acht vragen in één bericht, en nog geen planning.</li><li><strong>Hij gaat door tot je tijd op is.</strong> Een eerdere versie liet in een test 120 minuten leeg, terwijl er nog werk lag. Daarom staat dat er nu letterlijk in.</li><li><strong>Hij zegt wat niet past.</strong> Dan kun je dat om negen uur al melden, en niet pas om vijf uur.</li></ul></section>
 <section id="map"><h2>Wat zit er in de map?</h2>
 <p>De hoofdprompt werkt ook los. Met de map maak je er een vaste gewoonte van: je legt je werkdagen en je grenzen vast, en je hebt ook iets voor halverwege en voor het einde van de dag.</p>
 <table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Bestand</th><th scope="col" role="columnheader">Waarvoor</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">LEESWIJZER.md</th><td role="cell" data-kop="Waarvoor">Hoe je begint, en wat je doet als het misgaat</td></tr><tr role="row"><th scope="row" role="rowheader">mijn-context.md</th><td role="cell" data-kop="Waarvoor">Je werkdagen, vaste blokken en grenzen. Eén keer invullen</td></tr><tr role="row"><th scope="row" role="rowheader">prompts/ochtendoverzicht.md</th><td role="cell" data-kop="Waarvoor">De hoofdprompt, voor het begin van je dag</td></tr><tr role="row"><th scope="row" role="rowheader">prompts/past-dit-erbij.md</th><td role="cell" data-kop="Waarvoor">Voor een verzoek dat er overdag bij komt</td></tr><tr role="row"><th scope="row" role="rowheader">prompts/dag-afsluiten.md</th><td role="cell" data-kop="Waarvoor">Maakt de lijst die je morgenochtend plakt</td></tr><tr role="row"><th scope="row" role="rowheader">voorbeeld/voor-en-na.md</th><td role="cell" data-kop="Waarvoor">De dag van hierboven, van briefje tot overzicht</td></tr></tbody></table>
@@ -362,7 +364,7 @@ Speling:" hidden>Kopieer</button><span class="copied" role="status"></span></div
 Mis je de tijd van nu, de duur, de deadline of wat al af is? Stel eerst al je vragen in één bericht en wacht op mijn antwoord. Vul niets zelf in.
 
 Geef dan kort:
-1. Past het: ja of nee. Reken alleen met tijd na NU die nog leeg is.
+1. Past het: ja of nee. Reken alleen met tijd na NU die nog leeg is. Gaat het van mijn speling af, zeg dat erbij.
 2. Wat wijkt: past het niet, noem dan hooguit 2 dingen die kunnen wijken en wat dat betekent. Ik kies.
 3. Antwoord: 2 zinnen aan de vrager. Beloof geen dag of tijd die ik niet heb genoemd.
 
@@ -374,7 +376,7 @@ MIJN DAG: [plak je overzicht en acties, of schrijf &quot;zie hierboven&quot;]</p
 Mis je de tijd van nu, de duur, de deadline of wat al af is? Stel eerst al je vragen in één bericht en wacht op mijn antwoord. Vul niets zelf in.
 
 Geef dan kort:
-1. Past het: ja of nee. Reken alleen met tijd na NU die nog leeg is.
+1. Past het: ja of nee. Reken alleen met tijd na NU die nog leeg is. Gaat het van mijn speling af, zeg dat erbij.
 2. Wat wijkt: past het niet, noem dan hooguit 2 dingen die kunnen wijken en wat dat betekent. Ik kies.
 3. Antwoord: 2 zinnen aan de vrager. Beloof geen dag of tijd die ik niet heb genoemd.
 
@@ -405,9 +407,9 @@ AF OF DEELS AF:
 ERBIJ GEKOMEN:
 LIJST VAN VANOCHTEND: [plak je acties en mails, of schrijf &quot;zie hierboven&quot;]" hidden>Kopieer</button><span class="copied" role="status"></span></div></div>
 <p>Na de voorbeelddag van hierboven kwam er dit uit. Er was één taak bij gekomen: cijfers controleren.</p>
-<p class="vast">cijfers controleren, 40 min, donderdag
-presentatie, 60 min, maandag
-declaraties, 15 min, 29 januari</p></section>
+<p class="vast">Cijfers controleren, 40 min, donderdag
+Presentatie, 60 min, maandag
+Declaraties, 15 min, 29 januari</p></section>
 <section id="privacy"><h2>Mag je werkagenda in een AI-chatbot?</h2>
 <p>Alleen als je werk dat goedvindt, en dan nog zonder gegevens van anderen. De Autoriteit Persoonsgegevens rekent het als datalek wanneer je persoonsgegevens invoert terwijl dat tegen de afspraken op je werk is. Typ je afspraken daarom zelf over, in een paar woorden.</p>
 <table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Zo staat het in je agenda</th><th scope="col" role="columnheader">Zo plak je het</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">1-op-1 met een collega over verzuim</th><td role="cell" data-kop="Zo plak je het">13.00-14.00 gesprek</td></tr><tr role="row"><th scope="row" role="rowheader">Tandarts</th><td role="cell" data-kop="Zo plak je het">15.30-16.30 bezet</td></tr><tr role="row"><th scope="row" role="rowheader">Overname, vertrouwelijk</th><td role="cell" data-kop="Zo plak je het">11.00-12.00 overleg</td></tr><tr role="row"><th scope="row" role="rowheader">Hele mail van een klant</th><td role="cell" data-kop="Zo plak je het">klant wacht op offerte, 15 min, vandaag</td></tr></tbody></table>
@@ -415,7 +417,7 @@ declaraties, 15 min, 29 januari</p></section>
 <section id="werkt-niet"><h2>Waar werkt het niet voor?</h2>
 <ul><li><strong>Het gaat niet vanzelf.</strong> Je vult elke ochtend zelf je dag in.</li><li><strong>Je schatting blijft een schatting.</strong> Zeg je 30 minuten en duurt het een uur, dan klopt de rest van je dag niet meer.</li><li><strong>Een assistent kan zich verrekenen.</strong> Loop de vrije minuten even na. Klopt het niet, stuur dan: “Reken elk gat opnieuw uit, met begintijd en eindtijd.”</li><li><strong>Hij kiest niet voor je.</strong> Moeten er twee dingen vandaag af en past er één, dan beslis jij welke, of je laat nu al weten dat het later wordt.</li></ul></section>
 <section id="getest"><h2>Hoe is deze blauwdruk getest?</h2>
-<p>Deze blauwdruk is gemaakt met hulp van AI en getest met Claude. Alle dagen waren bedacht. De hoofdprompt kreeg in losse gesprekken een gewone dag en een overvolle dag, en daar klopten de sommen. De andere twee prompts zijn alleen getest in de sessie waarin ze zijn gemaakt.</p>
+<p>Deze blauwdruk is gemaakt met hulp van AI en getest met Claude. Alle dagen waren bedacht. Elke test was een los gesprek. De hoofdprompt kreeg een gewone dag, een overvolle dag en slordige invoer. Bij de eerste twee klopten de sommen, bij de derde kwamen er eerst vragen. De prompts voor een nieuw verzoek en voor het einde van de dag kregen allebei de voorbeelddag, en ook dat ging goed. Elke test is één keer gedaan, dus een volgende keer kan het anders uitpakken.</p>
 <p>Hij is nog niet getest met andere assistenten, zoals ChatGPT, Gemini en Copilot. Ook niet op een echte werkdag. Je kunt de tekst er wel gewoon in plakken. Sla dan het narekenen niet over.</p></section>
 <section id="vragen"><h2>Veelgestelde vragen</h2><div class="faq"><details><summary><h3>Hoe krijg ik mijn agenda in een AI-assistent?</h3></summary><p>Typ je afspraken over: begintijd, eindtijd en één woord. Dat kan op elk apparaat. In Google Agenda kun je op de computer ook een dag afdrukken en als pdf opslaan. Klassieke Outlook kan je agenda ook afdrukken, maar in de stijl met details komt de tekst van uitnodigingen mee. Daar staan vaak namen in.</p></details><details><summary><h3>Moet ik elke ochtend alles opnieuw plakken?</h3></summary><p>Je dag wel, want die is elke ochtend anders. Bewaar je context en de hoofdprompt samen in één notitie, dan vul je alleen de laatste vier regels in. Gebruik je Claude, dan kun je de context in de instructies van een project zetten. Dat kan ook met een gratis account.</p></details><details><summary><h3>Wat doe ik eerst als alles vandaag af moet?</h3></summary><p>De prompt noemt hooguit drie dingen en zegt erbij dat het er meer zijn. Welke drie dat worden, stuur je met de regel “Gaat voor” in je context. Bijvoorbeeld: eerst klanten, dan collega’s, dan eigen werk.</p></details><details><summary><h3>Hoeveel tijd kost de eerste keer?</h3></summary><p>Reken op ongeveer 10 minuten, waarvan 5 voor je context. Dat is een schatting, geen gemeten tijd.</p></details></div></section>
 <section id="bronnen"><h2>Bronnen</h2><ul class="bron"><li><a href="https://www.autoriteitpersoonsgegevens.nl/en/current/caution-use-of-ai-chatbot-may-lead-to-data-breaches" rel="noopener">Autoriteit Persoonsgegevens: chatbots en datalekken (Engels)</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">De tekst van de AVG op EUR-Lex</a></li><li><a href="https://support.google.com/calendar/answer/41067?hl=nl-NL" rel="noopener">Google Agenda Help: je agenda afdrukken</a></li><li><a href="https://support.microsoft.com/topic/ad03c408-1607-4a24-8b35-2c9f46930760" rel="noopener">Microsoft Support: een agenda afdrukken in Outlook</a></li><li><a href="https://support.claude.com/en/articles/9517075-what-are-projects.md" rel="noopener">Claude Help: wat zijn projecten? (Engels)</a></li></ul><p class="klein">Dit is algemene uitleg en geen juridisch advies. Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=Blauwdruk%20Planning">info@boxme.nl</a>.</p></section>

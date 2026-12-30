@@ -49,7 +49,7 @@ SECTIES = [
   p('Er is 270 minuten vrij. Daarvan is 240 gepland en 30 leeg, als speling. Er blijft 75 minuten liggen. Bij VANDAAG stond dat de dag om 17.00 uur stopt, maar volgens de context is dat op woensdag 15.30 uur. Dat zag de assistent zelf.')]),
  ('waarom', 'Waarom werkt deze prompt?', [
   ('ul', ['**Hij kijkt naar je agenda.** Een takenlijst weet niet dat er drie overleggen in je dag zitten. Deze prompt vult alleen de gaten ertussen.',
-          '**Hij vraagt voordat hij plant.** Mist er een duur of een deadline, dan krijg je eerst vragen. Zo staat er geen verzonnen tijd in je planning.',
+          '**Hij vraagt voordat hij plant.** Mist er een duur of een deadline, dan vraagt de prompt om eerst vragen te stellen. In een test met slordige invoer kwamen er acht vragen in één bericht, en nog geen planning.',
           '**Hij gaat door tot je tijd op is.** Een eerdere versie liet in een test 120 minuten leeg, terwijl er nog werk lag. Daarom staat dat er nu letterlijk in.',
           '**Hij zegt wat niet past.** Dan kun je dat om negen uur al melden, en niet pas om vijf uur.'])]),
  ('map', 'Wat zit er in de map?', [
@@ -89,7 +89,7 @@ SECTIES = [
           '**Een assistent kan zich verrekenen.** Loop de vrije minuten even na. Klopt het niet, stuur dan: “Reken elk gat opnieuw uit, met begintijd en eindtijd.”',
           '**Hij kiest niet voor je.** Moeten er twee dingen vandaag af en past er één, dan beslis jij welke, of je laat nu al weten dat het later wordt.'])]),
  ('getest', 'Hoe is deze blauwdruk getest?', [
-  p('Deze blauwdruk is gemaakt met hulp van AI en getest met Claude. Alle dagen waren bedacht. De hoofdprompt kreeg in losse gesprekken een gewone dag en een overvolle dag, en daar klopten de sommen. De andere twee prompts zijn alleen getest in de sessie waarin ze zijn gemaakt.'),
+  p('Deze blauwdruk is gemaakt met hulp van AI en getest met Claude. Alle dagen waren bedacht. Elke test was een los gesprek. De hoofdprompt kreeg een gewone dag, een overvolle dag en slordige invoer. Bij de eerste twee klopten de sommen, bij de derde kwamen er eerst vragen. De prompts voor een nieuw verzoek en voor het einde van de dag kregen allebei de voorbeelddag, en ook dat ging goed. Elke test is één keer gedaan, dus een volgende keer kan het anders uitpakken.'),
   p('Hij is nog niet getest met andere assistenten, zoals ChatGPT, Gemini en Copilot. Ook niet op een echte werkdag. Je kunt de tekst er wel gewoon in plakken. Sla dan het narekenen niet over.')]),
 ]
 FAQ = [
@@ -105,6 +105,8 @@ BRON = [('Autoriteit Persoonsgegevens: chatbots en datalekken (Engels)', 'https:
         ('Claude Help: wat zijn projecten? (Engels)', 'https://support.claude.com/en/articles/9517075-what-are-projects.md')]
 
 EXTRA = '''
+/* Ruimere regels: anders dekt het oranje vlak de staart van de j op de regel erboven af */
+h1{line-height:1.38}
 h1 mark{white-space:normal}
 .pt,.vast{white-space:pre-wrap;overflow-wrap:anywhere}
 .pt{font-size:17px;line-height:1.5}
