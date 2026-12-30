@@ -8,7 +8,7 @@ Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. D
 
 - [Prompts per thema](https://werkwijs.app/#prompts): gratis prompts om te kopiëren, per weekthema
 - [Blauwdrukken](https://werkwijs.app/#blauwdrukken): de eerste komt in januari: wat er in een blauwdruk komt en voor welke thema's
-- [Over Werkwijs](https://werkwijs.app/#over): 17 thema's met 51 prompts, 24 lessen, getest in Claude, ChatGPT, Gemini en Copilot
+- [Over Werkwijs](https://werkwijs.app/#over): er komen 17 thema's met 51 prompts, er staan 24 lessen, getest in Claude, ChatGPT, Gemini en Copilot
 - [Instagram @werkwijs](https://www.instagram.com/werkwijs/): reels en carrousels bij elk thema
 
 ## AI 101
