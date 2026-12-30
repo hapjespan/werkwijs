@@ -62,10 +62,10 @@ gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_pe
 <meta property="og:url" content="{{url}}">
 <meta property="og:site_name" content="Werkwijs">
 <meta property="og:locale" content="nl_NL">
-<meta property="og:image" content="https://werkwijs.app/deelbeeld.png">
+<meta property="og:image" content="https://werkwijs.app/deelbeeld.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Werkwijs: van losse prompt naar vaste werkwijze">
+<meta property="og:image:alt" content="AI-prompts voor je werk. Elke week 3, gratis.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="192x192" href="../../favicon.png">
 <link rel="preload" href="../../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -115,7 +115,11 @@ h3{font-size:16px;font-weight:600;margin-top:24px}h3+p,h3+ul{margin-top:6px}
 .knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
 .btn:hover{background:#34343C}.btn.ghost{background:none;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
-.btn.bij-planning{display:none}body[data-thema="planning"] .btn.bij-planning{display:inline-flex}body[data-thema="planning"] .btn.algemeen{display:none}
+.sprong{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sprong a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;font-size:15px;font-weight:600;text-decoration:none}
+.sprong a:hover{background:var(--ink);color:#fff}
+.blauw{font-size:16px;color:var(--muted);margin-top:20px}
+.btn.bij-planning{display:none}body[data-thema="planning"] .btn.bij-planning{display:inline-flex}body[data-thema="planning"] .blauw{display:none}
 </style>
 <script type="application/ld+json">{{ld}}</script>
 </head>
@@ -123,18 +127,20 @@ h3{font-size:16px;font-weight:600;margin-top:24px}h3+p,h3+ul{margin-top:6px}
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="../../"><img src="../../logo.png" width="32" height="32" alt="">Werkwijs</a>
-<nav class="lang" aria-label="Hoofdmenu"><a href="../../ai-101/">AI 101</a><a href="../../#prompts">Alle prompts</a><a href="../../#blauwdrukken">Blauwdrukken</a><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram" title="Werkwijs op Instagram"><span class="igi"></span></a></nav>
+<nav class="lang" aria-label="Hoofdmenu"><a href="../../ai-101/">AI 101</a><a href="../../#prompts">Prompts</a><a href="../../#blauwdrukken">Blauwdrukken</a><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram" title="Werkwijs op Instagram"><span class="igi"></span></a></nav>
 </header>
 <main>
 <span class="lbl">Weekthema: {{naam}}</span>
 <h1>{{h1}}</h1>
 <p class="intro">{{intro}}</p>
+{{sprong}}
 {{inhoud}}
 <section><h2>Let op</h2>{{letop}}</section>
-<section><h2>Vaker nodig?</h2>{{slot}}
-<div class="knoppen"><a class="btn bij-planning" href="../../blauwdrukken/planning/">Open de blauwdruk Planning</a><a class="btn algemeen" href="../../#blauwdrukken">Bekijk de blauwdrukken</a><a class="btn ghost" href="../../#prompts">Andere thema's</a></div></section>
+<section>{{volgende}}
+<div class="knoppen"><a class="btn" href="https://www.instagram.com/werkwijs" rel="noopener" data-ww-cta="blauwdruk">Volg @werkwijs</a><a class="btn ghost bij-planning" href="../../blauwdrukken/planning/">Open de blauwdruk Planning</a><a class="btn ghost" href="../../#prompts">Andere thema's</a></div>
+<p class="blauw"><a href="../../#blauwdrukken">{{blauwdruk}}</a></p></section>
 </main>
-<footer class="foot"><span>Werkwijs · AI-blauwdrukken voor je dagelijks werk</span><nav aria-label="Voet"><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="ig" aria-hidden="true"><span class="igi"></span></span>Instagram: @werkwijs</a></nav></footer>
+<footer class="foot"><span>Werkwijs · AI-prompts voor je werk</span><nav aria-label="Voet"><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="ig" aria-hidden="true"><span class="igi"></span></span>Instagram: @werkwijs</a></nav></footer>
 </div>
 <script src="../kopieer.js?v=1" defer></script>
 <script src="../../meten.js?v=7" data-wortel="../../" defer></script>

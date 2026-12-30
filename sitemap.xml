@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://werkwijs.app/</loc><lastmod>2027-01-14</lastmod></url>
-  <url><loc>https://werkwijs.app/blauwdrukken/planning/</loc><lastmod>2027-01-14</lastmod></url>
   <url><loc>https://werkwijs.app/privacy.html</loc><lastmod>2027-01-14</lastmod></url>
   <url><loc>https://werkwijs.app/voorwaarden.html</loc><lastmod>2027-01-14</lastmod></url>
   <url><loc>https://werkwijs.app/en/privacy.html</loc><lastmod>2027-01-14</lastmod></url>
   <url><loc>https://werkwijs.app/en/terms.html</loc><lastmod>2027-01-14</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/wat-is-ai/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/wat-doet-ai/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/ai-aanbieders/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/andere-ai-tools/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/ai-modellen-effort-tokens/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/artefacten/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/claude-widgets/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/claude-cowork/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/md-bestanden/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/wat-is-een-ai-agent/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://werkwijs.app/blauwdrukken/planning/</loc><lastmod>2027-01-14</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/wat-is-ai/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/wat-doet-ai/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/ai-aanbieders/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/andere-ai-tools/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/ai-modellen-effort-tokens/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/artefacten/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/claude-widgets/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/claude-cowork/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/md-bestanden/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/wat-is-een-ai-agent/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://werkwijs.app/ai-101/wat-is-een-skill/</loc><lastmod>2027-01-14</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/eerste-skill-maken/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/wat-is-mcp/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/chat-of-cli/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/orchestrator-agents-sessies/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/parallel-werken/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/loops-human-in-the-loop/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/controles-inbouwen/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/online-documentatie/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/ai-bouwen-valkuilen/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/ai-en-privacy/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/ai-wet/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/ai-security/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/ai-veilig-live/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/eerste-skill-maken/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/wat-is-mcp/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/chat-of-cli/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/orchestrator-agents-sessies/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/parallel-werken/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/loops-human-in-the-loop/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/controles-inbouwen/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/online-documentatie/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/ai-bouwen-valkuilen/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/klantgegevens-in-ai-chats/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/ai-wet/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/ai-security/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/ai-veilig-live/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

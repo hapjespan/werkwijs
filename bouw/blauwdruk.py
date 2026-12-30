@@ -82,7 +82,7 @@ SECTIES = [
  ('privacy', 'Mag je werkagenda in een AI-chatbot?', [
   p('Alleen als je werk dat goedvindt, en dan nog zonder gegevens van anderen. De Autoriteit Persoonsgegevens rekent het als datalek wanneer je persoonsgegevens invoert terwijl dat tegen de afspraken op je werk is. Typ je afspraken daarom zelf over, in een paar woorden.'),
   tabel(uit_zip('LEESWIJZER.md'), '## Wat zet je er niet in'),
-  p('Een naam weglaten is niet altijd genoeg. Aan een functie kun je soms ook zien om wie het gaat. Meer voorbeelden staan in [AI en privacy: wat mag erin?](../../ai-101/ai-en-privacy/)')]),
+  p('Een naam weglaten is niet altijd genoeg. Aan een functie kun je soms ook zien om wie het gaat. Meer voorbeelden staan in [Klantgegevens in AI-chats](../../ai-101/klantgegevens-in-ai-chats/)')]),
  ('werkt-niet', 'Waar werkt het niet voor?', [
   ('ul', ['**Het gaat niet vanzelf.** Je vult elke ochtend zelf je dag in.',
           '**Je schatting blijft een schatting.** Zeg je 30 minuten en duurt het een uur, dan klopt de rest van je dag niet meer.',
@@ -202,7 +202,7 @@ def pagina():
 </article></div>
 <section class="band" id="volg"><span class="lbl">Hierna</span><h2>De andere vijf blauwdrukken zijn in de maak.</h2><p>Op Instagram hoor je als eerste wanneer er een klaar is.</p><div class="knoppen"><a class="btn" href="https://www.instagram.com/werkwijs" rel="noopener" data-ww-cta="blauwdruk">Volg @werkwijs</a></div></section>
 </main>
-<footer class="foot"><span>Werkwijs · AI-blauwdrukken voor je dagelijks werk</span><nav aria-label="Voet"><a href="{R}privacy.html">Privacy</a><a href="{R}voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="igi" aria-hidden="true"></span>Instagram: @werkwijs</a></nav></footer>
+<footer class="foot"><span>Werkwijs · AI-prompts voor je werk</span><nav aria-label="Voet"><a href="{R}privacy.html">Privacy</a><a href="{R}voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="igi" aria-hidden="true"></span>Instagram: @werkwijs</a></nav></footer>
 </div>
 <script src="{R}prompts/kopieer.js?v=1" defer></script>
 <script src="{R}meten.js?v=7" data-wortel="{R}" defer></script>

@@ -120,6 +120,7 @@ tbody tr+tr>*{border-top:1px solid var(--line)}
 .band .btn{background:#fff;border-color:#fff;color:var(--ink)}.band .btn:hover{background:var(--ground)}
 .band .btn.ghost{background:none;color:#fff}.band .btn.ghost:hover{background:#fff;color:var(--ink)}
 .band :focus-visible{outline-color:#fff}
+.band .ook{margin-top:16px;font-size:16px}.ook a{display:inline-block;color:#fff}
 .groep{border-top:1px solid var(--line);padding:48px 0 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px}
 .groep+.groep{margin-top:56px}
 .groep>div>p{color:var(--muted);margin-top:10px}
@@ -291,12 +292,12 @@ def les(p, nr):
     lijf += f'\n<section id="vragen"><h2>Veelgestelde vragen</h2>{faq(p)}</section>'
     slot = ''
     if p.get('bronnen'): slot += '<h2>Bronnen</h2><ul class="bron">' + ''.join(f'<li><a href="{esc(a)}" rel="noopener">{inl(n)}</a></li>' for n, a in p['bronnen']) + '</ul>'
-    slot += f'<p class="klein">Bijgewerkt op <time datetime="{wanneer(p)}">{datum_nl(wanneer(p))}</time>. Deze uitleg is gemaakt met hulp van AI, en de feiten zijn vergeleken met openbare bronnen.' + (' Dit is algemene uitleg en geen juridisch advies.' if p.get('juridisch') else '') + ' Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=AI%20101">info@boxme.nl</a>.</p>'
+    slot += f'<p class="klein">Bijgewerkt op <time datetime="{wanneer(p)}">{datum_nl(wanneer(p))}</time>. Deze uitleg is gemaakt met hulp van AI' + (', en de feiten zijn vergeleken met openbare bronnen.' if p.get('bronnen') else '.') + (' Dit is algemene uitleg en geen juridisch advies.' if p.get('juridisch') else '') + ' Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=AI%20101">info@boxme.nl</a>.</p>'
     lijf += f'\n<section id="bronnen">{slot}</section>'
     toc += [('vragen', 'Veelgestelde vragen')]
     t = '<nav class="toc" aria-label="In deze les"><span class="lbl">In deze les</span><ul>' + ''.join(f'<li><a href="#{a}">{inl(x)}</a></li>' for a, x in toc) + '</ul></nav>'
     v = P[nr] if nr < N else None
-    band = (f'<section class="band" id="volgende" data-ww-einde><span class="lbl">Les {nr + 1} van {N}</span><h2>{inl(v["kort"])}</h2><p>{inl(v["oms"])}</p><div class="knoppen"><a class="btn" href="../{v["slug"]}/">Volgende les</a><a class="btn ghost" href="../">Alle lessen</a></div></section>' if v else
+    band = (f'<section class="band" id="volgende" data-ww-einde><span class="lbl">Les {nr + 1} van {N}</span><h2>{inl(v["kort"])}</h2><p>{inl(v["oms"])}</p><div class="knoppen"><a class="btn" href="../{v["slug"]}/">Volgende les</a><a class="btn ghost" href="../">Alle lessen</a></div><p class="ook">Elke week staan er 3 prompts voor je werk klaar. <a href="../../#prompts">Kopieer ze gratis</a> of <a href="https://www.instagram.com/werkwijs" rel="noopener">volg @werkwijs</a>.</p></section>' if v else
             f'<section class="band" id="volgende" data-ww-einde><span class="lbl">Klaar</span><h2>Je snapt het nu.</h2><p>{N} lessen verder. Tijd om het te gebruiken: elke week staan er 3 nieuwe prompts op @werkwijs.</p><div class="knoppen"><a class="btn" href="../../#prompts">Naar de prompts</a><a class="btn ghost" href="https://www.instagram.com/werkwijs" rel="noopener">Volg @werkwijs</a></div></section>')
     return schil(p, nr, f'<div class="hero"><div><span class="lbl">AI 101 · Les {nr} van {N}</span><h1>{kop(p["h1"])}</h1><p class="antwoord">{inl(p["antwoord"])}</p></div>{kaart(p, nr)}</div>\n<div class="les">{t}\n<article class="tekst">\n{lijf}\n</article></div>\n{band}')
 
@@ -312,10 +313,36 @@ def hub():
     term = '<section class="breed" id="begrippen"><h2>De begrippen in één zin</h2><dl class="termen">' + ''.join(f'<div><dt>{inl(a)}</dt><dd>{inl(t)}</dd></div>' for a, t in p['begrippen']) + '</dl></section>'
     v = f'<section class="breed" id="vragen"><h2>Veelgestelde vragen</h2>{faq(p)}</section>'
     band = '<section class="band" id="volgende" data-ww-einde><span class="lbl">Elke week</span><h2>Liever meteen doen?</h2><p>Op @werkwijs staan elke week 3 prompts voor je werk. Kopiëren doe je hier.</p><div class="knoppen"><a class="btn" href="../#prompts">Naar de prompts</a><a class="btn ghost" href="https://www.instagram.com/werkwijs" rel="noopener">Volg @werkwijs</a></div></section>'
-    return schil(p, 0, f'<div class="hero"><div><span class="lbl">Gratis · {N} lessen</span><h1>{kop(p["h1"])}</h1><p class="antwoord">{inl(p["antwoord"])}</p><div class="knoppen"><a class="btn" href="{P[0]["slug"]}/">Begin bij les 1</a></div></div>{kaart(p, 0)}</div>\n{g}{term}\n{v}\n{band}')
+    return schil(p, 0, f'<div class="hero"><div><span class="lbl">AI 101 · Gratis · {N} lessen</span><h1>{kop(p["h1"])}</h1><p class="antwoord">{inl(p["antwoord"])}</p><div class="knoppen"><a class="btn" href="{P[0]["slug"]}/">Begin bij les 1</a></div></div>{kaart(p, 0)}</div>\n{g}{term}\n{v}\n{band}')
+
+# Een les die een nieuw adres kreeg: op het oude adres blijft een pagina staan die doorstuurt, met alles achter het vraagteken erbij.
+# De server kan zelf niet doorverwijzen. Deze pagina heeft noindex en komt dus niet in de sitemap.
+OUD = {'ai-en-privacy': 'klantgegevens-in-ai-chats'}
+def door(nieuw):
+    p = next(x for x in P if x['slug'] == nieuw)
+    return f'''<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verhuisd: {esc(p["kort"])} | Werkwijs</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{url(p)}">
+<script>location.replace('../{nieuw}/' + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=../{nieuw}/">
+</head>
+<body>
+<p>Deze les is verhuisd: <a href="../{nieuw}/">{inl(p["kort"])}</a>.</p>
+</body>
+</html>
+'''
 
 def main():
     doel = W / 'ai-101'
+    for oud, nieuw in OUD.items():
+        assert all(x['slug'] != oud for x in P), oud
+        (doel / oud).mkdir(parents=True, exist_ok=True)
+        (doel / oud / 'index.html').write_text(door(nieuw))
     for nr, p in enumerate(P, 1):
         (doel / p['slug']).mkdir(parents=True, exist_ok=True)
         (doel / p['slug'] / 'index.html').write_text(les(p, nr))
