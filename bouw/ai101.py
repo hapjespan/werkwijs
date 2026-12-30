@@ -253,7 +253,7 @@ def schil(p, nr, midden):
 <meta property="og:image:alt" content="{esc(quotes(kaal(p["h1"])))}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6EDE4">
-<link rel="icon" href="{r}logo.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{r}favicon.png">
 <link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="stylesheet" href="{r}fonts/fonts.css?v=2">
 <link rel="stylesheet" href="{r}meten.css?v=1">
