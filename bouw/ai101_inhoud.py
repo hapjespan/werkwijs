@@ -607,7 +607,7 @@ dict(slug='ai-bouwen-valkuilen', kort='Bouwen met AI: de valkuilen', groep='Bouw
   ('Wat is vibe coding?', 'Vibe coding is software maken door AI te vertellen wat je wilt en vooral naar het resultaat te kijken, niet naar de code. Prima voor een proefje. Voor iets dat live gaat, moet je ook onder de motorkap laten kijken.'),
   ('Hoe weet ik of iets echt af is?', 'Schrijf vooraf op wanneer je tevreden bent, bijvoorbeeld in vijf controles. Voer ze zelf uit, ook met rare invoer. Pas als alles klopt, is het af.')]),
 
-dict(slug='klantgegevens-in-ai-chats', kort='Klantgegevens in AI-chats', groep='Bouwen met AI', juridisch=True, datum='2026-12-30',
+dict(slug='klantgegevens-in-ai-chats', kort='Valkuil 1: klantgegevens in AI-chats', groep='Bouwen met AI', juridisch=True, datum='2026-12-30',
  title='Klantgegevens in AI-chats: wat mag wel en niet? (AVG) | Werkwijs',
  oms='Mag je klantgegevens in AI-chats zoals ChatGPT of Copilot zetten? Lees wat de AVG vraagt, wanneer het een datalek is en hoe je namen weghaalt voor je plakt.',
  h1='Klantgegevens in AI-chats: *wat mag erin?*',
