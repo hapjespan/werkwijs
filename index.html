@@ -259,6 +259,17 @@ html:not(.js) .tabs{display:none}
 @media (max-width:380px){
   .hero h1 mark,.band h2 mark{white-space:normal}
 }
+/* Telefoon: de zes blauwdrukken staan naast elkaar. Vegen klikt vast op een kaart en de volgende steekt uit. Vegen werkt zonder script; de stand en de knoppen eronder niet, die staan er dan ook niet. */
+.schuif{display:none}
+@media (max-width:640px){
+  .grid3{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);margin:44px calc(-1*var(--pad)) 0;padding:4px var(--pad) 12px;scrollbar-width:none}
+  .grid3::-webkit-scrollbar{display:none}
+  .grid3 .bp{flex:0 0 82%;scroll-snap-align:start;scroll-snap-stop:always}
+  .js .schuif{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:8px}
+  .schuif span{min-width:64px;text-align:center;font-size:16px;font-weight:600}
+  .schuif button{font:inherit;font-size:20px;line-height:1;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+  .schuif button[aria-disabled="true"]{border-color:var(--line);color:var(--muted);cursor:default}
+}
 /* Smalle telefoons: de bovenste knop past op een regel. */
 @media (max-width:400px){
   #weekknop{padding:0 14px;font-size:16px}
@@ -313,7 +324,7 @@ html:not(.js) .tabs{display:none}
 <section class="sec" id="ai-101">
 <h2>Nieuw met AI? Begin bij de basis.</h2>
 <p class="sub">24 korte lessen in gewone taal: wat AI is, wie het maakt, wat al die woorden betekenen, hoe je agents aan het werk zet en waar je op let als je zelf iets bouwt.</p>
-<ul class="a101"><li><a href="ai-101/wat-is-ai/"><strong>Wat is AI?</strong><span>In gewone taal, zonder vakwoorden.</span></a></li><li><a href="ai-101/ai-aanbieders/"><strong>ChatGPT, Gemini, Claude of Grok?</strong><span>Wie biedt wat, en wat past bij jou.</span></a></li><li><a href="ai-101/wat-is-een-ai-agent/"><strong>Wat is een agent?</strong><span>Chat praat. Een agent doet.</span></a></li><li><a href="ai-101/eerste-skill-maken/"><strong>Je eerste skill maken</strong><span>In 7 stappen, zonder code.</span></a></li><li><a href="ai-101/controles-inbouwen/"><strong>Hoe controleer je AI?</strong><span>Eerst bewijs, dan klaar.</span></a></li><li><a href="ai-101/klantgegevens-in-ai-chats/"><strong>Mag je klantgegevens in AI-chats zetten?</strong><span>Eerst strepen, dan plakken.</span></a></li></ul>
+<ul class="a101"><li><a href="ai-101/wat-is-ai/"><strong>Wat is AI?</strong><span>In gewone taal, zonder vakwoorden.</span></a></li><li><a href="ai-101/ai-aanbieders/"><strong>ChatGPT, Gemini, Claude of Grok?</strong><span>Wie biedt wat, en wat past bij jou.</span></a></li><li><a href="ai-101/wat-is-een-ai-agent/"><strong>Wat is een AI-agent?</strong><span>Chat praat. Een agent doet.</span></a></li><li><a href="ai-101/eerste-skill-maken/"><strong>Je eerste skill maken</strong><span>In 7 stappen, zonder code.</span></a></li><li><a href="ai-101/controles-inbouwen/"><strong>Hoe controleer je AI?</strong><span>Eerst bewijs, dan klaar.</span></a></li><li><a href="ai-101/klantgegevens-in-ai-chats/"><strong>Mag je klantgegevens in AI-chats zetten?</strong><span>Eerst strepen, dan plakken.</span></a></li></ul>
 <div class="actions"><a class="btn" href="ai-101/">Bekijk AI 101</a></div>
 </section>
 
@@ -362,6 +373,7 @@ html:not(.js) .tabs{display:none}
 <li class="bp"><span class="bw">Week 5 op @werkwijs</span><h3>Lange documenten</h3><p>Samenvatten, vergelijken en voorwaarden lezen, altijd met de pagina erbij zodat je het kunt nalopen.</p><a href="#thema-lange-documenten">Bekijk de 3 gratis prompts</a></li>
 <li class="bp"><span class="bw">Week 6 op @werkwijs</span><h3>Gesprekken</h3><p>Voorbereiden, oefenen en bevestigen. Voor het gesprek waar je tegenop ziet.</p><a href="#thema-gesprekken">Bekijk de 3 gratis prompts</a></li>
 </ul>
+<div class="schuif" role="group" aria-label="Blader door de blauwdrukken"><button type="button" aria-label="Vorige blauwdruk" aria-disabled="true">&#8592;</button><span role="status">1 van 6</span><button type="button" aria-label="Volgende blauwdruk">&#8594;</button></div>
 <div class="peek" aria-label="Kijk in de blauwdruk Mail">
 <div class="tree"><span class="lbl">Dit komt in de blauwdruk Mail</span>
 <pre>blauwdruk-mail/
@@ -500,6 +512,38 @@ html:not(.js) .tabs{display:none}
     week.classList.add('tabbed'); kies(0);
   }
   }
+
+  // Blauwdrukken op een telefoon: de stand volgt het vegen, de knoppen schuiven een kaart op. Boven 640 px schuift er niets en staat de balk uit.
+  (function () {
+    var baan = document.querySelector('.grid3'), kaarten = baan.children, balk = document.querySelector('.schuif');
+    var vorige = balk.children[0], stand = balk.children[1], volgende = balk.children[2], doel = -1, klaar;
+    function plek(i) { return Math.min(kaarten[i].offsetLeft - kaarten[0].offsetLeft, baan.scrollWidth - baan.clientWidth); }
+    function nu() {
+      var beste = 0;
+      for (var i = 1; i < kaarten.length; i++) if (Math.abs(plek(i) - baan.scrollLeft) < Math.abs(plek(beste) - baan.scrollLeft)) beste = i;
+      return beste;
+    }
+    function toonStand() {
+      var i = doel < 0 ? nu() : doel, t = (i + 1) + ' van ' + kaarten.length;
+      if (stand.textContent !== t) stand.textContent = t;
+      vorige.setAttribute('aria-disabled', i === 0); volgende.setAttribute('aria-disabled', i === kaarten.length - 1);
+    }
+    function schuif(stap) { naar((doel < 0 ? nu() : doel) + stap); }
+    function naar(i) {
+      doel = Math.max(0, Math.min(kaarten.length - 1, i));
+      baan.scrollTo({ left: plek(doel), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      toonStand(); rust();
+    }
+    // Snel achter elkaar tikken telt door vanaf de kaart waar hij naartoe schuift, tot de baan stilstaat of iemand zelf veegt.
+    function rust() { clearTimeout(klaar); klaar = setTimeout(function () { doel = -1; toonStand(); }, 250); }
+    vorige.addEventListener('click', function () { schuif(-1); });
+    volgende.addEventListener('click', function () { schuif(1); });
+    // Met Tab langs de links op de kaarten: de kaart met de link schuift helemaal in beeld.
+    baan.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) naar([].indexOf.call(kaarten, e.target.closest('.bp'))); });
+    baan.addEventListener('touchstart', function () { doel = -1; }, { passive: true });
+    baan.addEventListener('scroll', function () { toonStand(); rust(); }, { passive: true });
+    window.addEventListener('resize', toonStand);
+  })();
 
   // Kopieerknoppen: alleen zichtbaar als kopieren kan.
   if (navigator.clipboard) document.addEventListener('click', function (e) {
