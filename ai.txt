@@ -1,0 +1,22 @@
+# Wat AI-diensten met werkwijs.app mogen
+site: werkwijs.app
+name: Werkwijs
+
+description:
+Gratis AI-prompts voor kantoorwerk en korte lessen over AI, in het Nederlands.
+
+ai_crawling: allowed
+ai_indexing: allowed
+ai_summarization: allowed
+ai_training: disallowed
+
+allowed_agents:
+openai
+anthropic
+google-gemini
+perplexity
+
+attribution: Werkwijs, https://werkwijs.app/
+terms: https://werkwijs.app/en/terms.html
+contact: mailto:info@boxme.nl
+sitemap: https://werkwijs.app/sitemap.xml

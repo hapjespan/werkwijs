@@ -205,7 +205,7 @@ def pagina():
 </article></div>
 <section class="band" id="volg"><span class="lbl">Hierna</span><h2>De andere vijf blauwdrukken zijn in de maak.</h2><p>Op Instagram hoor je als eerste wanneer er een klaar is.</p><div class="knoppen"><a class="btn" href="https://www.instagram.com/werkwijs" rel="noopener" data-ww-cta="blauwdruk">Volg @werkwijs</a></div></section>
 </main>
-<footer class="foot"><span>Werkwijs · AI-prompts voor je werk</span><nav aria-label="Voet"><a href="{R}privacy.html">Privacy</a><a href="{R}voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="igi" aria-hidden="true"></span>Instagram: @werkwijs</a></nav></footer>
+<footer class="foot"><span>Werkwijs · AI-prompts voor je werk</span><nav aria-label="Voet"><a href="{R}privacy.html">Privacy</a><a href="{R}voorwaarden.html">Voorwaarden</a><a href="{R}privacy.html#cookies">Cookies en AVG</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="igi" aria-hidden="true"></span>Instagram: @werkwijs</a></nav></footer>
 </div>
 <script src="{R}prompts/kopieer.js?v=1" defer></script>
 <script src="{R}meten.js?v=7" data-wortel="{R}" defer></script>
