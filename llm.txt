@@ -1,0 +1,25 @@
+# Korte versie. De uitgebreide staat op https://werkwijs.app/llms.txt
+site: werkwijs.app
+name: Werkwijs
+
+description:
+Elke week 3 gratis AI-prompts voor kantoorwerk, zoals mail, overleg en planning. Daarnaast 24 korte lessen over AI in gewone taal. Nederlands, zonder account.
+
+category: education
+language: nl
+ai_usage: allowed, not for training, see https://werkwijs.app/ai.txt
+
+important_pages:
+https://werkwijs.app/
+https://werkwijs.app/prompts/mail/
+https://werkwijs.app/ai-101/
+https://werkwijs.app/ai-101/wat-is-ai/
+https://werkwijs.app/ai-101/klantgegevens-in-ai-chats/
+
+documentation:
+https://werkwijs.app/llms.txt
+https://werkwijs.app/privacy.html
+https://werkwijs.app/en/terms.html
+
+contact: mailto:info@boxme.nl
+sitemap: https://werkwijs.app/sitemap.xml

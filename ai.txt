@@ -10,6 +10,12 @@ ai_indexing: allowed
 ai_summarization: allowed
 ai_training: disallowed
 
+allowed_agents:
+openai
+anthropic
+google-gemini
+perplexity
+
 attribution: Werkwijs, https://werkwijs.app/
 terms: https://werkwijs.app/en/terms.html
 contact: mailto:info@boxme.nl
