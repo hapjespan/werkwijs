@@ -8,7 +8,7 @@ Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. D
 
 - [Prompts per thema](https://werkwijs.app/#prompts): gratis prompts om te kopiëren, per weekthema
 - [Blauwdrukken](https://werkwijs.app/#blauwdrukken): wat er in een blauwdruk zit en voor welke thema's. Planning is er, Mail, Overleg, Schrijven, Lange documenten en Gesprekken zijn in de maak
-- [Over Werkwijs](https://werkwijs.app/#over): er komen 17 thema's met 51 prompts, er staan 24 lessen, getest in Claude, ChatGPT, Gemini en Copilot
+- [Over Werkwijs](https://werkwijs.app/#over): er komen 17 thema's met 51 prompts, er staan 24 lessen, de prompts zijn getest in Claude, ChatGPT, Gemini en Copilot
 - [Instagram @werkwijs](https://www.instagram.com/werkwijs/): reels en carrousels bij elk thema
 
 ## AI 101
@@ -67,7 +67,7 @@ Gratis uitleg over AI in gewone taal, 24 lessen. Elke pagina begint met een kort
 Een prompt is een vraag die je elke keer opnieuw typt. Een blauwdruk is een map met jouw context, vaste prompts en een voorbeeld. Je richt hem één keer in en gebruikt hem daarna elke dag.
 
 ### Voor welke AI-assistent is dit gemaakt?
-De prompts zijn getest in Claude, ChatGPT, Gemini en Copilot. De blauwdrukken worden gemaakt voor Claude. De blauwdruk Planning is ook één keer getest in ChatGPT en Gemini. In ChatGPT ging dat goed, in Gemini vielen er taken weg. Je hoeft geen bestanden te uploaden, de tekst plakken is genoeg.
+De prompts zijn getest in Claude, ChatGPT, Gemini en Copilot. De blauwdrukken worden gemaakt voor Claude. Van de blauwdruk Planning is de hoofdprompt ook kort getest in ChatGPT en Gemini. ChatGPT maakte een goede planning, in Gemini vielen er taken weg. In Copilot is hij nog niet getest. Je hoeft geen bestanden te uploaden, de tekst plakken is genoeg.
 
 ### Heb ik technische kennis nodig?
 Nee. Je moet mappen en tekstbestanden kunnen aanmaken. Meer niet.
@@ -76,7 +76,7 @@ Nee. Je moet mappen en tekstbestanden kunnen aanmaken. Meer niet.
 Plak nooit wachtwoorden, persoonsgegevens van klanten of vertrouwelijke stukken van anderen. Lees cijfers, namen en bronnen altijd na. En vraag wat bij jouw organisatie is toegestaan. De blauwdrukken zelf staan op je eigen computer. Lees ook [Klantgegevens in AI-chats](https://werkwijs.app/ai-101/klantgegevens-in-ai-chats/).
 
 ### Wanneer komen de blauwdrukken?
-De eerste is er: Planning, op werkwijs.app/blauwdrukken/planning/. De andere vijf zijn in de maak. Volg @werkwijs op Instagram, daar hoor je het als eerste. Tot die tijd kopieer je de prompts gratis op deze site.
+De eerste is er: Planning, op werkwijs.app/blauwdrukken/planning/. De andere vijf zijn in de maak. Volg @werkwijs op Instagram, daar hoor je het als eerste. De losse prompts kopieer je gratis op deze site.
 
 ## Optional
 

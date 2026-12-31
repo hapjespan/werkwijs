@@ -50,7 +50,7 @@ SECTIES = [
  ('waarom', 'Waarom werkt deze prompt?', [
   ('ul', ['**Hij kijkt naar je agenda.** Een takenlijst weet niet dat er drie overleggen in je dag zitten. Deze prompt vult alleen de gaten ertussen.',
           '**Hij vraagt voordat hij plant.** Mist er een duur of een deadline, dan vraagt de prompt om eerst vragen te stellen. In een test met slordige invoer kwamen er acht vragen in één bericht, en nog geen planning.',
-          '**Hij gaat door tot je tijd op is.** Een eerdere versie liet in een test 120 minuten leeg, terwijl er nog werk lag. Daarom staat dat er nu letterlijk in.',
+          '**Hij gaat door tot je tijd op is.** Een eerdere versie liet in een test 120 minuten leeg, terwijl er nog werk lag. Daarom staat dat er nu letterlijk in. In Gemini ging het daarna toch nog mis, zie [Hoe is deze blauwdruk getest?](#getest)',
           '**Hij zegt wat niet past.** Dan kun je dat om negen uur al melden, en niet pas om vijf uur.'])]),
  ('map', 'Wat zit er in de map?', [
   p('De hoofdprompt werkt ook los. Met de map maak je er een vaste gewoonte van: je legt je werkdagen en je grenzen vast, en je hebt ook iets voor halverwege en voor het einde van de dag.'),
@@ -90,8 +90,8 @@ SECTIES = [
           '**Hij kiest niet voor je.** Moeten er twee dingen vandaag af en past er één, dan beslis jij welke, of je laat nu al weten dat het later wordt.'])]),
  ('getest', 'Hoe is deze blauwdruk getest?', [
   p('Deze blauwdruk is gemaakt met hulp van AI en getest met Claude. Alle dagen waren bedacht. Deze tests waren losse gesprekken. De hoofdprompt kreeg een gewone dag, een overvolle dag en slordige invoer. Bij de eerste twee klopten de sommen, bij de derde kwamen er eerst vragen. De prompts voor een nieuw verzoek en voor het einde van de dag kregen allebei de voorbeelddag, en ook dat ging goed. Elke test is één keer gedaan, dus een volgende keer kan het anders uitpakken.'),
-  p('Op 31 december 2026 is de hoofdprompt ook getest in ChatGPT en Gemini, met een bedachte dag. ChatGPT rekende goed en vulde de hele dag. Bij een tweede dag, waar gegevens ontbraken, stelde ChatGPT eerst vragen. Naar twee deadlines vroeg het niet.'),
-  p('**In Gemini ging het mis.** De vrije minuten klopten, maar twee uur bleef leeg en drie taken stonden nergens meer. Kijk dus altijd of al je taken terugkomen. Mist er een, stuur dan: “Niet al mijn taken staan erin. Vul de lege gaten en zet de rest bij punt 4.”'),
+  p('Op 31 december 2026 is de hoofdprompt ook getest in ChatGPT en Gemini, met een bedachte dag. ChatGPT rekende goed en vulde de hele dag. Bij een tweede dag, waar gegevens ontbraken, stelde ChatGPT eerst vragen. Naar twee deadlines vroeg het niet. Gemini kreeg die tweede dag niet.'),
+  p('**In Gemini ging het mis.** De vrije minuten klopten, maar twee uur bleef leeg en drie taken stonden nergens meer. Kijk dus altijd of al je taken terugkomen. Mist er een, stuur dan: “Niet al mijn taken staan erin. Vul de lege gaten, maar laat mijn speling vrij. Zet de rest bij punt 4.” Of dat genoeg helpt, is nog niet getest.'),
   p('In Copilot en op een echte werkdag is hij nog niet getest. De andere twee prompts zijn alleen in Claude getest.')]),
 ]
 FAQ = [
@@ -146,7 +146,8 @@ START = f'''<section class="start" id="start"><div><h2>Welke prompt maakt je dag
 {kaart(0)}</div>
 <div><h2>Wat vul je in?</h2>
 {blok(('ul', ['**VANDAAG:** de dag. Pas je werktijden en je pauze één keer aan.', '**AGENDA:** begintijd, eindtijd en één woord. Bijvoorbeeld: 9.30-10.00 teamoverleg.', '**ACTIES:** taak, minuten, deadline. Bijvoorbeeld: offerte afmaken, 90 min, vandaag.', '**MAILS:** per mail één eigen regel. Plak nooit de mail zelf. Bijvoorbeeld: klant wacht op antwoord, 10 min, vandaag.']))}
-{blok(p('Is er niets, schrijf dan “geen”. Gebruik hem aan het begin van je werkdag, voordat je mail gaat beantwoorden. Krijg je vragen terug, beantwoord ze dan in één keer.'))}</div></section>'''
+{blok(p('Is er niets, schrijf dan “geen”. Gebruik hem aan het begin van je werkdag, voordat je mail gaat beantwoorden. Krijg je vragen terug, beantwoord ze dan in één keer.'))}
+{blok(p('Kijk daarna of al je taken terugkomen. In Gemini ging dat in een test mis.'))}</div></section>'''
 def pagina():
     toc = [(a, k) for a, k, _ in SECTIES] + [('vragen', 'Veelgestelde vragen')]
     lijf = '\n'.join(f'<section id="{a}"><h2>{inl(k)}</h2>\n' + '\n'.join(zet(b) for b in bb) + '</section>' for a, k, bb in SECTIES)
