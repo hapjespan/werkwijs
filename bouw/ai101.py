@@ -2,7 +2,7 @@
 Schrijft ai-101/index.html, ai-101/<les>/index.html, en werkt sitemap.xml en llms.txt bij. De deelbeelden maakt ai101_beeld.py."""
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from ai101_inhoud import P, HUB, DATUM
+from ai101_inhoud import P, HUB, DATUM, VERWANT, CONTROLE
 W = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://werkwijs.app/'
 N = len(P)
@@ -120,7 +120,10 @@ tbody tr+tr>*{border-top:1px solid var(--line)}
 .band .btn{background:#fff;border-color:#fff;color:var(--ink)}.band .btn:hover{background:var(--ground)}
 .band .btn.ghost{background:none;color:#fff}.band .btn.ghost:hover{background:#fff;color:var(--ink)}
 .band :focus-visible{outline-color:#fff}
-.band .ook{margin-top:16px;font-size:16px}.ook a{display:inline-block;color:#fff}
+.band .ook{margin-top:16px;font-size:16px}
+.ver{list-style:none;padding:0;margin-top:20px;border-top:1px solid #44444D;font-size:16px;color:#C9C9D1}
+.ver li{border-bottom:1px solid #44444D;padding:10px 0;line-height:1.5}
+.ver a{color:#fff;font-weight:600}.ook a{display:inline-block;color:#fff}
 .groep{border-top:1px solid var(--line);padding:48px 0 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px}
 .groep+.groep{margin-top:56px}
 .groep>div>p{color:var(--muted);margin-top:10px}
@@ -227,11 +230,12 @@ def ld(p, nr):
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 
 def schil(p, nr, midden):
-    r = '../../' if nr else '../'
-    og = f'{SITE}ai-101/beeld/{p["slug"] or "ai-101"}.png'
+    los = p is CONTROLE   # losse pagina binnen AI 101, geen les
+    r = '../../' if nr or los else '../'
+    og = f'{SITE}ai-101/beeld/{"ai-101" if los else p["slug"] or "ai-101"}.png'
     vv = (f'<link rel="prev" href="{url(P[nr-2]) if nr > 1 else url(HUB)}">\n' + (f'<link rel="next" href="{url(P[nr])}">\n' if nr < N else '')) if nr else ''
-    kr = f'<li><a href="{r}">Werkwijs</a></li>' + (f'<li><a href="../">AI 101</a></li><li aria-current="page">{inl(p["kort"])}</li>' if nr else '<li aria-current="page">AI 101</li>')
-    cur = '' if nr else ' aria-current="page"'
+    kr = f'<li><a href="{r}">Werkwijs</a></li>' + (f'<li><a href="../">AI 101</a></li><li aria-current="page">{inl(p["kort"])}</li>' if nr or los else '<li aria-current="page">AI 101</li>')
+    cur = '' if nr or los else ' aria-current="page"'
     return f'''<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -261,14 +265,14 @@ def schil(p, nr, midden):
 <style>
 {CSS.replace("@@", r)}
 </style>
-<script type="application/ld+json">{ld(p, nr)}</script>
+<script type="application/ld+json">{ld_los(p) if los else ld(p, nr)}</script>
 </head>
 <body data-thema="ai-101{"-" + p["slug"] if nr else ""}">
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="{r}"><img src="{r}logo.png" width="32" height="32" alt="">Werkwijs</a>
-<nav class="navlinks" aria-label="Hoofdmenu"><a href="{"../" if nr else "./"}"{cur}>AI 101</a><a href="{r}#prompts">Prompts</a><a href="{r}#blauwdrukken">Blauwdrukken</a></nav><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram"><span class="igi"></span></a>
+<nav class="navlinks" aria-label="Hoofdmenu"><a href="{"../" if nr or los else "./"}"{cur}>AI 101</a><a href="{r}#prompts">Prompts</a><a href="{r}#blauwdrukken">Blauwdrukken</a></nav><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram"><span class="igi"></span></a>
 </header>
 <nav class="kruim" aria-label="Kruimelpad"><ol>{kr}</ol></nav>
 <main id="inhoud">
@@ -292,14 +296,33 @@ def les(p, nr):
     lijf += f'\n<section id="vragen"><h2>Veelgestelde vragen</h2>{faq(p)}</section>'
     slot = ''
     if p.get('bronnen'): slot += '<h2>Bronnen</h2><ul class="bron">' + ''.join(f'<li><a href="{esc(a)}" rel="noopener">{inl(n)}</a></li>' for n, a in p['bronnen']) + '</ul>'
-    slot += f'<p class="klein">Bijgewerkt op <time datetime="{wanneer(p)}">{datum_nl(wanneer(p))}</time>. Deze uitleg is gemaakt met hulp van AI' + (', en de feiten zijn vergeleken met openbare bronnen.' if p.get('bronnen') else '.') + (' Dit is algemene uitleg en geen juridisch advies.' if p.get('juridisch') else '') + ' Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=AI%20101">info@boxme.nl</a>.</p>'
+    slot += f'<p class="klein">Bijgewerkt op <time datetime="{wanneer(p)}">{datum_nl(wanneer(p))}</time>. Deze uitleg is <a href="../zo-controleren-we/">gemaakt met hulp van AI</a>' + (', en de feiten zijn vergeleken met openbare bronnen.' if p.get('bronnen') else '.') + (' Dit is algemene uitleg en geen juridisch advies.' if p.get('juridisch') else '') + ' Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=AI%20101">info@boxme.nl</a>.</p>'
     lijf += f'\n<section id="bronnen">{slot}</section>'
     toc += [('vragen', 'Veelgestelde vragen')]
     t = '<nav class="toc" aria-label="In deze les"><span class="lbl">In deze les</span><ul>' + ''.join(f'<li><a href="#{a}">{inl(x)}</a></li>' for a, x in toc) + '</ul></nav>'
     v = P[nr] if nr < N else None
-    band = (f'<section class="band" id="volgende" data-ww-einde><span class="lbl">Les {nr + 1} van {N}</span><h2>{inl(v["kort"])}</h2><p>{inl(v["oms"])}</p><div class="knoppen"><a class="btn" href="../{v["slug"]}/">Volgende les</a><a class="btn ghost" href="../">Alle lessen</a></div><p class="ook">Elke week staan er 3 prompts voor je werk klaar. <a href="../../#prompts">Kopieer ze gratis</a> of <a href="https://www.instagram.com/werkwijs" rel="noopener">volg @werkwijs</a>.</p></section>' if v else
-            f'<section class="band" id="volgende" data-ww-einde><span class="lbl">Klaar</span><h2>Je snapt het nu.</h2><p>{N} lessen verder. Tijd om het te gebruiken: elke week staan er 3 nieuwe prompts op @werkwijs.</p><div class="knoppen"><a class="btn" href="../../#prompts">Naar de prompts</a><a class="btn ghost" href="https://www.instagram.com/werkwijs" rel="noopener">Volg @werkwijs</a></div></section>')
+    L = {x['slug']: x for x in P}
+    rij = ([f'<li>Vorige les: <a href="../{P[nr-2]["slug"]}/">{inl(P[nr-2]["kort"])}</a></li>'] if nr > 1 else []) + [f'<li><a href="../{s}/">{inl(L[s]["kort"])}</a>: {inl(w)}</li>' for s, w in VERWANT[p['slug']]]
+    ver = '<ul class="ver" aria-label="Verder lezen">' + ''.join(rij) + '</ul>'
+    band = (f'<section class="band" id="volgende" data-ww-einde><span class="lbl">Les {nr + 1} van {N}</span><h2>{inl(v["kort"])}</h2><p>{inl(v["oms"])}</p><div class="knoppen"><a class="btn" href="../{v["slug"]}/">Volgende les</a><a class="btn ghost" href="../">Alle lessen</a></div>{ver}<p class="ook">Elke week staan er 3 prompts voor je werk klaar. <a href="../../#prompts">Kopieer ze gratis</a> of <a href="https://www.instagram.com/werkwijs" rel="noopener">volg @werkwijs</a>.</p></section>' if v else
+            f'<section class="band" id="volgende" data-ww-einde><span class="lbl">Klaar</span><h2>Je snapt het nu.</h2><p>{N} lessen verder. Tijd om het te gebruiken: elke week staan er 3 nieuwe prompts op @werkwijs.</p><div class="knoppen"><a class="btn" href="../../#prompts">Naar de prompts</a><a class="btn ghost" href="https://www.instagram.com/werkwijs" rel="noopener">Volg @werkwijs</a></div>{ver}</section>')
     return schil(p, nr, f'<div class="hero"><div><span class="lbl">AI 101 · Les {nr} van {N}</span><h1>{kop(p["h1"])}</h1><p class="antwoord">{inl(p["antwoord"])}</p></div>{kaart(p, nr)}</div>\n<div class="les">{t}\n<article class="tekst">\n{lijf}\n</article></div>\n{band}')
+
+def ld_los(p):
+    u = url(p)
+    kruim = [('Werkwijs', SITE), ('AI 101', url(HUB)), (p['kort'], u)]
+    g = [ORG, WEB, {'@type': 'WebPage', '@id': u + '#pagina', 'url': u, 'name': p['title'], 'description': p['oms'], 'inLanguage': 'nl', 'isPartOf': {'@id': WEB['@id']}, 'breadcrumb': {'@id': u + '#kruimel'}, 'datePublished': p['datum'], 'dateModified': p['datum'], 'publisher': {'@id': ORG['@id']}},
+         {'@type': 'BreadcrumbList', '@id': u + '#kruimel', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': a} for i, (n, a) in enumerate(kruim, 1)]}]
+    return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+
+def controle():
+    p, delen = CONTROLE, []
+    for b in p['blokken']:
+        if b[0] == 'h2': delen.append([f'<section id="{anker(b[1])}"><h2>{inl(b[1])}</h2>'])
+        else: delen[-1].append(blok(b).replace('info@boxme.nl', '<a href="mailto:info@boxme.nl?subject=AI%20101">info@boxme.nl</a>'))
+    lijf = '\n'.join('\n'.join(x) + '</section>' for x in delen)
+    band = '<section class="band" id="volgende"><span class="lbl">AI 101</span><h2>Terug naar de lessen</h2><div class="knoppen"><a class="btn" href="../">Alle lessen</a></div></section>'
+    return schil(p, 0, f'<div class="hero"><div><span class="lbl">AI 101</span><h1>{kop(p["h1"])}</h1><p class="antwoord">{inl(p["antwoord"])}</p></div></div>\n<div class="les"><article class="tekst">\n{lijf}\n<p class="klein">Bijgewerkt op <time datetime="{p["datum"]}">{datum_nl(p["datum"])}</time>.</p></article></div>\n{band}')
 
 def hub():
     p, g, nr = HUB, '', 0
@@ -347,14 +370,18 @@ def main():
         (doel / p['slug']).mkdir(parents=True, exist_ok=True)
         (doel / p['slug'] / 'index.html').write_text(les(p, nr))
     (doel / 'index.html').write_text(hub())
+    (doel / CONTROLE['slug']).mkdir(exist_ok=True)
+    (doel / CONTROLE['slug'] / 'index.html').write_text(controle())
+    alle = {x['slug'] for x in P}
+    assert set(VERWANT) == alle and all(len(v) == 2 and s != k and s in alle for k, v in VERWANT.items() for s, _ in v)
     s = W / 'sitemap.xml'; t = re.sub(r'  <url><loc>[^<]*/ai-101/.*\n', '', s.read_text())
-    s.write_text(t.replace('</urlset>', ''.join(f'  <url><loc>{url(x)}</loc><lastmod>{wanneer(x)}</lastmod></url>\n' for x in [HUB] + P) + '</urlset>'))
+    s.write_text(t.replace('</urlset>', ''.join(f'  <url><loc>{url(x)}</loc><lastmod>{wanneer(x)}</lastmod></url>\n' for x in [HUB, CONTROLE] + P) + '</urlset>'))
     l = W / 'llms.txt'; t = re.sub(r'## AI 101\n.*?(?=## Weekthema)', '', l.read_text(), flags=re.S)
     deel = '## AI 101\n\nGratis uitleg over AI in gewone taal, ' + str(N) + ' lessen. Elke pagina begint met een kort antwoord.\n\n' + f'- [AI 101, overzicht]({url(HUB)}): alle lessen en een begrippenlijst\n' + ''.join(f'- [{quotes(x["kort"])}]({url(x)}): {quotes(x["antwoord"])}\n' for x in P) + '\n'
     l.write_text(t.replace('## Weekthema', deel + '## Weekthema', 1))
     # controles
     fout = []
-    for x in [HUB] + P:
+    for x in [HUB, CONTROLE] + P:
         if len(x['title']) > 64: fout.append((x['slug'], 'title', len(x['title'])))
         if not 110 <= len(x['oms']) <= 160: fout.append((x['slug'], 'oms', len(x['oms'])))
         n = len(x['antwoord'].split())
