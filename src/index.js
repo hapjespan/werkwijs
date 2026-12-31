@@ -180,21 +180,9 @@ export function maakSitemap(xml, open) {
   return xml.replace(/(<loc>https:\/\/werkwijs\.app\/<\/loc><lastmod>)([\d-]+)/, (heel, voor, datum) => voor + laatste(datum, nieuwste))
     .replace('</urlset>', () => regels + '</urlset>');
 }
-const kaleNietGevonden = () => new Response('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Niet gevonden | Werkwijs</title><h1>Deze pagina is er niet, of nog niet</h1><p>Elke maandag verschijnt er een thema.</p><p><a href="/#prompts">Bekijk de prompts die er al staan</a></p></html>', {
+const nietGevonden = () => new Response('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Niet gevonden | Werkwijs</title><h1>Deze pagina is er niet, of nog niet</h1><p>Elke maandag verschijnt er een thema.</p><p><a href="/#prompts">Bekijk de prompts die er al staan</a></p></html>', {
   status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", 'x-content-type-options': 'nosniff' } });
-// Een thema dat er niet is, of nog niet: dezelfde 404-pagina als de rest van de site. Lukt het ophalen niet, dan een korte tekst.
-const KOPPEN = ['content-security-policy', 'x-content-type-options', 'x-frame-options', 'referrer-policy'];
-async function nietGevonden() {
-  try {
-    const r = await fetch(SITE + '/404.html');
-    if ((r.headers.get('content-type') || '').startsWith('text/html') && (r.ok || r.status === 404)) {
-      const koppen = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-      for (const k of KOPPEN) if (r.headers.get(k)) koppen.set(k, r.headers.get(k));
-      return new Response(await r.text(), { status: 404, headers: koppen });
-    }
-  } catch (e) {}
-  return kaleNietGevonden();
-}
+async function nette404() { try { const r = await fetch(SITE + '/404.html'); if ((r.headers.get('content-type') || '').startsWith('text/html') && (r.ok || r.status === 404)) { const h = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); for (const k of ['content-security-policy', 'x-content-type-options', 'x-frame-options', 'referrer-policy']) if (r.headers.get(k)) h.set(k, r.headers.get(k)); return new Response(await r.text(), { status: 404, headers: h }); } } catch (e) {} return nietGevonden(); }
 
 async function pagina(request, env, pad) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
@@ -209,13 +197,13 @@ async function pagina(request, env, pad) {
     return new Response((await r.text()).replace(/\/#thema-([a-z-]+)/g, (heel, s) => (open[s] ? `/prompts/${s}/` : heel)), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' } });
   }
   const m = pad.match(/^\/prompts\/([a-z-]+)(\/|\/index\.html|\/blok\.html)?$/);
-  if (!m || !Object.hasOwn(open, m[1])) return nietGevonden();
+  if (!m || !Object.hasOwn(open, m[1])) return nette404();
   const [, slug, rest] = m;
   if (rest === '/blok.html') return new Response(maakBlok(slug, open[slug]), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' } });
   if (rest !== '/') return Response.redirect(`${SITE}/prompts/${slug}/`, 301);
   const r = await fetch(SITE + '/prompts/sjabloon/'); if (!r.ok) return r;
   const koppen = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' });
-  for (const k of KOPPEN) if (r.headers.get(k)) koppen.set(k, r.headers.get(k));
+  for (const k of ['content-security-policy', 'x-content-type-options', 'x-frame-options', 'referrer-policy']) if (r.headers.get(k)) koppen.set(k, r.headers.get(k));
   return new Response(maakPagina(await r.text(), slug, open[slug], nlTijd().datum), { headers: koppen });
 }
 
