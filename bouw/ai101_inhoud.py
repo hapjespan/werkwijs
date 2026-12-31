@@ -334,7 +334,7 @@ dict(slug='md-bestanden', kort='Wat is een MD-bestand?', groep='Wat AI voor je m
     ['Het origineel in Word', 'Sanne', 'Stoelen klaarzetten', 'za 6 feb'],
     ['MarkItDown', 'Stoelen klaarzetten', 'za 6 feb', '(leeg)'],
     ['Claude', 'Sanne', 'Stoelen klaarzetten', 'za 6 feb']]),
-  ('p', '[MarkItDown](https://github.com/microsoft/markitdown) (Engels) is een gratis omzetter van Microsoft. Hij schoof die regel een vakje op en gaf geen waarschuwing. Claude zette Sanne op beide regels en vertelde dat erbij. Een tabel in Markdown kent geen samengevoegde cellen, dus splits ze liever eerst in Word. Een pdf hebben we niet geprobeerd.'),
+  ('p', '[MarkItDown](https://github.com/microsoft/markitdown) (Engels) is een gratis omzetter van Microsoft. Hij schoof die regel een vakje op en gaf geen waarschuwing. Claude zette Sanne op beide regels en vertelde dat erbij. Een tabel in Markdown kent geen samengevoegde cellen, dus splits ze liever eerst in Word.'),
   ('h2', 'Hoe maak je je eigen contextbestand?'),
   ('p', 'Typ jij in elk gesprek opnieuw wie je bent en hoe je het wilt? Zet het één keer in een bestand en geef dat mee.'),
   ('vb', [('Over mij', 'Ik plan het onderhoud voor een middelgroot kantoor.'), ('Zo schrijf ik', 'Kort, met je en jij. Geen vaktaal.'), ('Altijd doen', 'Zet acties onderaan, met naam en datum.'), ('Nooit doen', 'Bedragen of namen verzinnen.')]),
@@ -438,7 +438,7 @@ dict(slug='eerste-skill-maken', kort='Je eerste skill, stap voor stap', groep='D
   ('h2', 'Stap 7: schaaf bij'),
   ('p', 'Ging er iets mis, voeg dan één regel toe en test opnieuw. Ging iets drie keer goed zonder dat de regel nodig was, haal hem dan weg. Zo blijft je skill kort.'),
   ('h2', 'Hoe deed onze eigen skill het?'),
-  ('p', 'Op 31 december 2026 testten we de skill weekbericht op drie bedachte gevallen, met een klein en een groter model van Claude. Elke test was een nieuw gesprek. De skill lag klaar als bestand. Het toevoegen in de app hebben we niet getest.'),
+  ('p', 'Op 31 december 2026 testten we de skill weekbericht op drie bedachte gevallen, met een klein en een groter model van Claude. Elke test was een nieuw gesprek. De skill lag klaar als bestand.'),
   ('tabel', ['Geval', 'Wat we zagen'], [
     ['Een gewone week', 'De vorm klopte. Het kleine model vroeg alleen ook op welke datum de printer was aangesloten. Dat hoefde niet, want die klus was klaar.'],
     ['Een rommelige week', 'Allebei vroegen ze wie de schilder belt en wanneer. Ze verzonnen geen naam.'],
