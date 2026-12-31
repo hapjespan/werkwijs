@@ -267,7 +267,7 @@ def schil(p, nr, midden):
 </style>
 <script type="application/ld+json">{ld_los(p) if los else ld(p, nr)}</script>
 </head>
-<body data-thema="ai-101{"-" + p["slug"] if nr else ""}">
+<body data-thema="ai-101{"-" + p["slug"] if nr or los else ""}">
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <div class="wrap">
 <header class="nav">
@@ -377,7 +377,7 @@ def main():
     s = W / 'sitemap.xml'; t = re.sub(r'  <url><loc>[^<]*/ai-101/.*\n', '', s.read_text())
     s.write_text(t.replace('</urlset>', ''.join(f'  <url><loc>{url(x)}</loc><lastmod>{wanneer(x)}</lastmod></url>\n' for x in [HUB, CONTROLE] + P) + '</urlset>'))
     l = W / 'llms.txt'; t = re.sub(r'## AI 101\n.*?(?=## Weekthema)', '', l.read_text(), flags=re.S)
-    deel = '## AI 101\n\nGratis uitleg over AI in gewone taal, ' + str(N) + ' lessen. Elke pagina begint met een kort antwoord.\n\n' + f'- [AI 101, overzicht]({url(HUB)}): alle lessen en een begrippenlijst\n' + ''.join(f'- [{quotes(x["kort"])}]({url(x)}): {quotes(x["antwoord"])}\n' for x in P) + '\n'
+    deel = '## AI 101\n\nGratis uitleg over AI in gewone taal, ' + str(N) + ' lessen. Elke pagina begint met een kort antwoord.\n\n' + f'- [AI 101, overzicht]({url(HUB)}): alle lessen en een begrippenlijst\n- [{CONTROLE["kort"]}]({url(CONTROLE)}): hoe de feiten worden nagekeken\n' + ''.join(f'- [{quotes(x["kort"])}]({url(x)}): {quotes(x["antwoord"])}\n' for x in P) + '\n'
     l.write_text(t.replace('## Weekthema', deel + '## Weekthema', 1))
     # controles
     fout = []
