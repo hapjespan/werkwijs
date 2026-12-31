@@ -67,7 +67,7 @@ Gratis uitleg over AI in gewone taal, 24 lessen. Elke pagina begint met een kort
 Een prompt is een vraag die je elke keer opnieuw typt. Een blauwdruk is een map met jouw context, vaste prompts en een voorbeeld. Je richt hem één keer in en gebruikt hem daarna elke dag.
 
 ### Voor welke AI-assistent is dit gemaakt?
-De prompts zijn getest in Claude, ChatGPT, Gemini en Copilot. De blauwdrukken worden gemaakt voor Claude. De blauwdruk Planning is nog niet in andere assistenten getest. Je hoeft geen bestanden te uploaden, de tekst plakken is genoeg.
+De prompts zijn getest in Claude, ChatGPT, Gemini en Copilot. De blauwdrukken worden gemaakt voor Claude. De blauwdruk Planning is ook één keer getest in ChatGPT en Gemini. In ChatGPT ging dat goed, in Gemini vielen er taken weg. Je hoeft geen bestanden te uploaden, de tekst plakken is genoeg.
 
 ### Heb ik technische kennis nodig?
 Nee. Je moet mappen en tekstbestanden kunnen aanmaken. Meer niet.

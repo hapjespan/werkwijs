@@ -90,7 +90,9 @@ SECTIES = [
           '**Hij kiest niet voor je.** Moeten er twee dingen vandaag af en past er één, dan beslis jij welke, of je laat nu al weten dat het later wordt.'])]),
  ('getest', 'Hoe is deze blauwdruk getest?', [
   p('Deze blauwdruk is gemaakt met hulp van AI en getest met Claude. Alle dagen waren bedacht. Deze tests waren losse gesprekken. De hoofdprompt kreeg een gewone dag, een overvolle dag en slordige invoer. Bij de eerste twee klopten de sommen, bij de derde kwamen er eerst vragen. De prompts voor een nieuw verzoek en voor het einde van de dag kregen allebei de voorbeelddag, en ook dat ging goed. Elke test is één keer gedaan, dus een volgende keer kan het anders uitpakken.'),
-  p('Hij is nog niet getest met andere assistenten, zoals ChatGPT, Gemini en Copilot. Ook niet op een echte werkdag. Je kunt de tekst er wel gewoon in plakken. Sla dan het narekenen niet over.')]),
+  p('Op 31 december 2026 is de hoofdprompt ook getest in ChatGPT en Gemini, met een bedachte dag. ChatGPT rekende goed en vulde de hele dag. Bij een tweede dag, waar gegevens ontbraken, stelde ChatGPT eerst vragen. Naar twee deadlines vroeg het niet.'),
+  p('**In Gemini ging het mis.** De vrije minuten klopten, maar twee uur bleef leeg en drie taken stonden nergens meer. Kijk dus altijd of al je taken terugkomen. Mist er een, stuur dan: “Niet al mijn taken staan erin. Vul de lege gaten en zet de rest bij punt 4.”'),
+  p('In Copilot en op een echte werkdag is hij nog niet getest. De andere twee prompts zijn alleen in Claude getest.')]),
 ]
 FAQ = [
  ('Hoe krijg ik mijn agenda in een AI-assistent?', 'Typ je afspraken over: begintijd, eindtijd en één woord. Dat kan op elk apparaat. In Google Agenda kun je op de computer ook een dag afdrukken en als pdf opslaan. Klassieke Outlook kan je agenda ook afdrukken, maar in de stijl met details komt de tekst van uitnodigingen mee. Daar staan vaak namen in.'),
