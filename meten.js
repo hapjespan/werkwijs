@@ -146,7 +146,8 @@
       voet.appendChild(b);
     }
     // Geeft de browser al een bezwaar door (Global Privacy Control), dan geldt dat als nee en blijft de melding weg.
-    if (!keuze() && !navigator.globalPrivacyControl) toon(false);
+    // Op de 404-pagina (data-ww-stil) blijft de melding ook weg: ze dekt daar de links af. Zonder keuze gaat er niets naar Google.
+    if (!keuze() && !navigator.globalPrivacyControl && !document.body.hasAttribute('data-ww-stil')) toon(false);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
