@@ -274,7 +274,7 @@ def schil(p, nr, midden):
 <main id="inhoud">
 {midden}
 </main>
-<footer class="foot"><span>Werkwijs · AI in gewone taal</span><nav aria-label="Voet"><a href="{r}privacy.html">Privacy</a><a href="{r}voorwaarden.html">Voorwaarden</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="igi" aria-hidden="true"></span>Instagram: @werkwijs</a></nav></footer>
+<footer class="foot"><span>Werkwijs · AI in gewone taal</span><nav aria-label="Voet"><a href="{r}privacy.html">Privacy</a><a href="{r}voorwaarden.html">Voorwaarden</a><a href="{r}privacy.html#cookies">Cookies en AVG</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="igi" aria-hidden="true"></span>Instagram: @werkwijs</a></nav></footer>
 </div>
 <script src="{r}prompts/kopieer.js?v=1" defer></script>
 <script src="{r}meten.js?v=7" data-wortel="{r}" defer></script>

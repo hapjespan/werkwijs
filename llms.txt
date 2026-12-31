@@ -64,13 +64,13 @@ Gratis uitleg over AI in gewone taal, 24 lessen. Elke pagina begint met een kort
 ## Veelgestelde vragen
 
 ### Wat is het verschil tussen een prompt en een blauwdruk?
-Een prompt is een vraag die je elke keer opnieuw typt. Een blauwdruk is een map met jouw context, vaste prompts, sjablonen en een voorbeeld. Je richt hem één keer in en gebruikt hem daarna elke dag.
+Een prompt is een vraag die je elke keer opnieuw typt. Een blauwdruk is een map met jouw context, vaste prompts, sjablonen en een voorbeeld. Invullen doe je één keer. Daarna stel je alleen nog je vraag.
 
 ### Voor welke AI-assistent is dit gemaakt?
 De prompts werken in elke AI-assistent. De blauwdrukken worden gemaakt voor Claude. De bestanden zijn gewone tekst, dus de opzet is over te nemen in een andere assistent die met bestanden kan werken.
 
 ### Heb ik technische kennis nodig?
-Nee. Je moet mappen en tekstbestanden kunnen aanmaken. Meer niet.
+Nee. Kun je een map maken en een tekstbestand opslaan, dan red je het.
 
 ### Wat mag ik wel en niet in AI zetten?
 Plak nooit wachtwoorden, persoonsgegevens van klanten of vertrouwelijke stukken van anderen. Lees cijfers, namen en bronnen altijd na. En vraag wat bij jouw organisatie is toegestaan. De blauwdrukken zelf staan op je eigen computer. Lees ook [Klantgegevens in AI-chats](https://werkwijs.app/ai-101/klantgegevens-in-ai-chats/).

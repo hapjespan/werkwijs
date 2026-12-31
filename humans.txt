@@ -1,0 +1,11 @@
+/* WIE */
+Werkwijs
+Contact: info@boxme.nl
+Instagram: @werkwijs
+Land: Nederland
+
+/* SITE */
+Taal: Nederlands, juridische pagina's ook in het Engels
+Gemaakt met: HTML, CSS, JavaScript en hulp van AI
+Lettertypes: Poppins en Inter
+Fout gezien? Mail ons, dan passen we het aan.
