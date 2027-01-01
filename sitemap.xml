@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://werkwijs.app/</loc><lastmod>2027-01-14</lastmod></url>
-  <url><loc>https://werkwijs.app/privacy.html</loc><lastmod>2027-01-14</lastmod></url>
-  <url><loc>https://werkwijs.app/voorwaarden.html</loc><lastmod>2027-01-14</lastmod></url>
-  <url><loc>https://werkwijs.app/en/privacy.html</loc><lastmod>2027-01-14</lastmod></url>
-  <url><loc>https://werkwijs.app/en/terms.html</loc><lastmod>2027-01-14</lastmod></url>
-  <url><loc>https://werkwijs.app/blauwdrukken/planning/</loc><lastmod>2027-01-14</lastmod></url>
+  <url><loc>https://werkwijs.app/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://werkwijs.app/privacy.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://werkwijs.app/voorwaarden.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://werkwijs.app/en/privacy.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://werkwijs.app/en/terms.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://werkwijs.app/blauwdrukken/planning/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://werkwijs.app/ai-101/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://werkwijs.app/ai-101/zo-controleren-we/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://werkwijs.app/ai-101/wat-is-ai/</loc><lastmod>2026-12-31</lastmod></url>
@@ -18,7 +18,7 @@
   <url><loc>https://werkwijs.app/ai-101/claude-cowork/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://werkwijs.app/ai-101/md-bestanden/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://werkwijs.app/ai-101/wat-is-een-ai-agent/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://werkwijs.app/ai-101/wat-is-een-skill/</loc><lastmod>2027-01-14</lastmod></url>
+  <url><loc>https://werkwijs.app/ai-101/wat-is-een-skill/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://werkwijs.app/ai-101/eerste-skill-maken/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://werkwijs.app/ai-101/wat-is-mcp/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://werkwijs.app/ai-101/chat-of-cli/</loc><lastmod>2027-01-01</lastmod></url>

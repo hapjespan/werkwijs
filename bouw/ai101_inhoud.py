@@ -376,7 +376,7 @@ dict(slug='wat-is-een-ai-agent', kort='Wat is een AI-agent?', groep='De begrippe
   ('Kan een agent fouten maken?', 'Ja. Hij kan een opdracht verkeerd begrijpen of te snel denken dat hij klaar is. Laat hem daarom tussendoor melden wat hij doet en controleer het resultaat voordat je het gebruikt.'),
   ('Wat is een subagent?', 'Een agent die een deel van de klus krijgt van een andere agent. De een zoekt uit, de ander schrijft, een derde kijkt het na. Handig bij groot werk, onnodig bij een mail.')]),
 
-dict(slug='wat-is-een-skill', kort='Wat is een skill?', groep='De begrippen', datum='2027-01-14',
+dict(slug='wat-is-een-skill', kort='Wat is een skill?', groep='De begrippen', datum='2027-01-01',
  title='Wat is een skill? Claude skills uitgelegd | Werkwijs',
  oms='Wat zijn Claude skills? Een skill is een map met instructies waarmee AI een taak steeds op jouw manier doet. Met voorbeeld en het verschil met een prompt.',
  h1='Wat is een *skill?*',

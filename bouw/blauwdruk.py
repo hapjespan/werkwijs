@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from ai101 import W, SITE, META, CSS, ORG, WEB, esc, inl, blok, quotes, kaal, kop
 
-SLUG, DATUM = 'planning', '2027-01-14'
+SLUG, DATUM = 'planning', '2027-01-01'
 MAP = W / 'blauwdrukken' / SLUG
 URL = f'{SITE}blauwdrukken/{SLUG}/'
 BEELD = f'{SITE}blauwdrukken/beeld/{SLUG}.png'
