@@ -75,6 +75,7 @@ gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_pe
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=2">
 <link rel="stylesheet" href="meten.css?v=1">
+<link rel="stylesheet" href="kop.css?v=1">
 <style>
 :root{
   --ground:#F6EDE4;--surface:#FFFBF6;--ink:#17171C;--muted:#55555C;--line:#D9CEC2;
@@ -83,7 +84,7 @@ gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_pe
   --r-sm:8px;--r-md:16px;--pad:40px;
 }
 *{margin:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-0.035em;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(30px,4.2vw,46px);max-width:800px}
@@ -94,7 +95,7 @@ p,li,dd{text-wrap:pretty}
 ::selection{background:var(--ink);color:var(--ground)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .band :focus-visible,.prompt :focus-visible,.tree :focus-visible{outline-color:var(--on-dark)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--on-dark);padding:12px 16px;z-index:20}
 .skip:focus{left:8px;top:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -108,15 +109,6 @@ p,li,dd{text-wrap:pretty}
 .btn.licht:hover{background:var(--ground);border-color:var(--ground)}
 .btn.klein{min-height:44px;padding:0 20px;font-size:16px;white-space:nowrap}
 .lbl{display:inline-block;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-text)}
-
-/* navigatie */
-.top{position:sticky;top:0;z-index:10;background:var(--ground);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-0.03em;text-decoration:none}
-.brand img{border-radius:6px}
-.navlinks{display:flex;gap:32px;font-size:15px;font-weight:500}
-.navlinks a{text-decoration:none;padding:8px 0}
-.navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:start;padding:72px 0 64px}
@@ -235,12 +227,8 @@ html:not(.js) .tabs{display:none}
 .foot a{padding:8px 0}
 .footlinks{display:flex;flex-wrap:wrap;gap:0 22px}
 
+@media (max-width:640px){:root{--pad:20px}}
 @media (max-width:960px){
-  :root{--pad:20px}
-  .top{position:static}
-  .nav{flex-wrap:wrap;gap:4px 10px}
-  .navlinks{order:3;width:100%;gap:22px;overflow-x:auto;padding-bottom:2px}
-  .navlinks a{padding:10px 0;white-space:nowrap}
   .hero{grid-template-columns:1fr;gap:40px;padding:44px 0 40px}
   .stappen,.grid3,.cmp,.about,.peek,.thema .rij{grid-template-columns:1fr}
   .stappen{gap:28px}
@@ -274,15 +262,11 @@ html:not(.js) .tabs{display:none}
 @media (max-width:400px){
   #weekknop{padding:0 14px;font-size:16px}
 }
-/* Smalle telefoons: merk en mailknop passen ruim op een regel, ook met de reserveletter */
 @media (max-width:429px){
-  .nav{gap:4px 8px}
-  .navacties{gap:6px}
-  .brand{font-size:19px;gap:8px}
   .btn.klein{padding:0 12px;font-size:15px}
 }
 
-.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);text-decoration:none;padding:0}.igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(instagram.svg) center/contain no-repeat;mask:url(instagram.svg) center/contain no-repeat}.ig:hover{background:var(--ink);color:var(--on-dark,#fff)}.iglink{display:inline-flex;align-items:center;gap:8px}.iglink .ig{width:auto;height:auto;border:0}.iglink .igi{width:20px;height:20px}.iglink:hover .ig{background:none;color:var(--ink)}.navacties{display:flex;align-items:center;gap:10px}
+.ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);text-decoration:none;padding:0}.igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(instagram.svg) center/contain no-repeat;mask:url(instagram.svg) center/contain no-repeat}.ig:hover{background:var(--ink);color:var(--on-dark,#fff)}.iglink{display:inline-flex;align-items:center;gap:8px}.iglink .ig{width:auto;height:auto;border:0}.iglink .igi{width:20px;height:20px}.iglink:hover .ig{background:none;color:var(--ink)}
 .a101{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--line);gap:1px}.a101 li:last-child:nth-child(odd){grid-column:1/-1}.a101k{margin-top:40px}.a101k+.a101{margin-top:16px}.a101 a{display:block;height:100%;background:var(--surface);padding:24px 28px;text-decoration:none}.a101 a:hover{background:#fff}.a101 strong{display:block;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-0.02em;line-height:1.25}.a101 span{display:block;color:var(--muted);font-size:16px;margin-top:6px}@media (max-width:640px){.a101{grid-template-columns:1fr}.a101 a{padding:20px}}
 .seintje{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px;padding:20px 24px;border:2px solid var(--ink);border-radius:18px;background:var(--surface)}.seintje[hidden]{display:none}.seintje div{flex:1 1 320px}.seintje h3{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-0.02em;line-height:1.25}.seintje p{color:var(--muted);font-size:16px;margin-top:4px}.seintje .btn[hidden]{display:none}
 </style>
@@ -290,13 +274,11 @@ html:not(.js) .tabs{display:none}
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
-<div class="top"><div class="wrap">
-<header class="nav">
+<header class="kop"><div class="kopbin"><div class="koprij">
 <a class="brand" href="#top" aria-label="Werkwijs, naar boven"><img src="logo.png" width="32" height="32" alt="">Werkwijs</a>
-<nav class="navlinks" aria-label="Hoofdmenu"><a href="ai-101/">AI 101</a><a href="#prompts">Prompts</a><a href="#blauwdrukken">Blauwdrukken</a><a href="#over">Over</a></nav>
-<span class="navacties"><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram" title="Werkwijs op Instagram"><span class="igi"></span></a></span>
-</header>
-</div></div>
+<nav class="navlinks" aria-label="Hoofdmenu"><a href="ai-101/">AI 101</a><a href="#prompts">Prompts</a><a href="#blauwdrukken">Blauwdrukken</a></nav>
+<a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram" title="Werkwijs op Instagram"><span class="igi"></span></a>
+</div></div></header>
 
 <main id="inhoud">
 <div class="wrap">

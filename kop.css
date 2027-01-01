@@ -1,0 +1,20 @@
+/* De kop van alle pagina's. Dit is de enige plek voor de opmaak; de HTML komt uit bouw/kop.py.
+   snelheid.py zet dit bestand bij elke uitrol in de pagina zelf. Hoogte: 69px, op een telefoon 93px. */
+:root{scroll-padding-top:93px}
+.kop{position:sticky;top:0;z-index:10;width:100%;background:#F6EDE4;color:#17171C;font-family:"Inter",system-ui,sans-serif;font-size:15px;font-weight:500;line-height:1.6}
+.kop .kopbin{max-width:1160px;margin:0 auto;padding:0 40px}
+.kop .koprij{display:flex;align-items:center;justify-content:space-between;gap:0 24px;padding:12px 0;border-bottom:1px solid #D9CEC2}
+.kop .brand{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-family:"Poppins",system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none}
+.kop .brand img{border-radius:6px}
+.kop .navlinks{display:flex;align-items:center;gap:28px;margin-left:auto}
+.kop .navlinks a{color:inherit;padding:10px 0;white-space:nowrap;text-decoration:none}
+.kop .navlinks a:hover,.kop .navlinks [aria-current]{text-decoration:underline;text-underline-offset:4px}
+.kop .ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #17171C;color:#17171C}
+.kop .ig:hover{background:#17171C;color:#fff}
+.kop .igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(instagram.svg) center/contain no-repeat;mask:url(instagram.svg) center/contain no-repeat}
+@media (max-width:640px){
+:root{scroll-padding-top:109px}
+.kop .kopbin{padding:0 20px}
+.kop .koprij{flex-wrap:wrap;gap:0 12px;padding:4px 0 0}
+.kop .navlinks{order:3;width:100%;margin-left:0;gap:22px}
+}

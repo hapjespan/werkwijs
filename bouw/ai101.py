@@ -2,6 +2,7 @@
 Schrijft ai-101/index.html, ai-101/<les>/index.html, en werkt sitemap.xml en llms.txt bij. De deelbeelden maakt ai101_beeld.py."""
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import kop as paginakop
 from ai101_inhoud import P, HUB, DATUM, VERWANT, CONTROLE
 W = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://werkwijs.app/'
@@ -27,7 +28,7 @@ META = re.search(r'<!-- Werkwijs meten.*?</script>', sjabloon, re.S)[0]
 CSS = """
 :root{--ground:#F6EDE4;--surface:#FFFBF6;--ink:#17171C;--muted:#55555C;--line:#D9CEC2;--accent:#FE551C;--accent-text:#B53A0B;--on-dark:#fff;--display:"Poppins",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--pad:40px}
 *{margin:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -35,12 +36,6 @@ a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 16px;z-index:20}
 .skip:focus{left:8px;top:8px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;min-height:44px}
-.brand img{border-radius:6px}
-.navlinks{display:flex;align-items:center;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
-.navlinks a{text-decoration:none;padding:10px 0}
-.navlinks a:hover,.navlinks [aria-current]{text-decoration:underline;text-underline-offset:4px}
 .ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink)}
 .igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(@@instagram.svg) center/contain no-repeat;mask:url(@@instagram.svg) center/contain no-repeat}
 .ig:hover{background:var(--ink);color:#fff}
@@ -77,7 +72,7 @@ p,li,dd{text-wrap:pretty}
 .reel dd{font-size:17px;font-weight:500;line-height:1.35}
 .les{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0 72px;border-top:1px solid var(--line);padding-top:48px}
 .tekst{max-width:760px;grid-column:1;grid-row:1}
-.toc{grid-column:2;grid-row:1;align-self:start;position:sticky;top:24px;font-size:15px}
+.toc{grid-column:2;grid-row:1;align-self:start;position:sticky;top:93px;max-height:calc(100vh - 117px);overflow-y:auto;font-size:15px}
 .toc ul{list-style:none;padding:0;margin-top:8px}
 .toc a{display:block;padding:7px 0;line-height:1.35;text-decoration:none}
 .toc a:hover{text-decoration:underline}
@@ -146,15 +141,12 @@ tbody tr+tr>*{border-top:1px solid var(--line)}
 .hero{grid-template-columns:minmax(0,1fr);padding:24px 0 40px}
 .les{grid-template-columns:minmax(0,1fr);padding-top:32px}
 .tekst{grid-row:2}
-.toc{grid-column:1;position:static;margin-bottom:40px}
+.toc{grid-column:1;position:static;max-height:none;margin-bottom:40px}
 .groep{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
 :root{--pad:20px}
 body{font-size:17px}
-.nav{gap:0 12px}
-.navlinks{width:100%;gap:22px}
-.navlinks{order:3}
 .antwoord{font-size:18px}
 .tekst section+section{margin-top:44px}
 .termen{grid-template-columns:minmax(0,1fr)}
@@ -235,7 +227,6 @@ def schil(p, nr, midden):
     og = f'{SITE}ai-101/beeld/{"ai-101" if los else p["slug"] or "ai-101"}.png'
     vv = (f'<link rel="prev" href="{url(P[nr-2]) if nr > 1 else url(HUB)}">\n' + (f'<link rel="next" href="{url(P[nr])}">\n' if nr < N else '')) if nr else ''
     kr = f'<li><a href="{r}">Werkwijs</a></li>' + (f'<li><a href="../">AI 101</a></li><li aria-current="page">{inl(p["kort"])}</li>' if nr or los else '<li aria-current="page">AI 101</li>')
-    cur = '' if nr or los else ' aria-current="page"'
     return f'''<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -270,10 +261,6 @@ def schil(p, nr, midden):
 <body data-thema="ai-101{"-" + p["slug"] if nr or los else ""}">
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <div class="wrap">
-<header class="nav">
-<a class="brand" href="{r}"><img src="{r}logo.png" width="32" height="32" alt="">Werkwijs</a>
-<nav class="navlinks" aria-label="Hoofdmenu"><a href="{"../" if nr or los else "./"}"{cur}>AI 101</a><a href="{r}#prompts">Prompts</a><a href="{r}#blauwdrukken">Blauwdrukken</a></nav><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram"><span class="igi"></span></a>
-</header>
 <nav class="kruim" aria-label="Kruimelpad"><ol>{kr}</ol></nav>
 <main id="inhoud">
 {midden}
@@ -372,6 +359,7 @@ def main():
     (doel / 'index.html').write_text(hub())
     (doel / CONTROLE['slug']).mkdir(exist_ok=True)
     (doel / CONTROLE['slug'] / 'index.html').write_text(controle())
+    paginakop.alles(W)   # de kop staat in kop.py, niet hier
     alle = {x['slug'] for x in P}
     assert set(VERWANT) == alle and all(len(v) == 2 and s != k and s in alle for k, v in VERWANT.items() for s, _ in v)
     s = W / 'sitemap.xml'; t = re.sub(r'  <url><loc>[^<]*/ai-101/.*\n', '', s.read_text())
