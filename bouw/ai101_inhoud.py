@@ -64,9 +64,9 @@ dict(slug='wat-doet-ai', kort='Wat doet AI?', groep='De basis', datum='2026-12-3
   ('Is een gratis versie genoeg?', 'Om te beginnen wel. Betaal pas als je tegen een grens aanloopt, zoals een limiet op het aantal vragen. Voor je werk telt ook wat je werkgever toestaat.')]),
 
 dict(slug='ai-aanbieders', kort='ChatGPT, Gemini, Claude of Grok?', groep='De spelers', datum='2027-01-01',
- title='ChatGPT, Claude, Gemini of Grok: welke is beter? | Werkwijs',
- oms='ChatGPT of Claude, Gemini of Grok: welke is beter voor jouw werk? Wat ze bieden, wat je gratis krijgt en wanneer je welke kiest. Stand van december 2026.',
- h1='ChatGPT, Claude, Gemini of Grok: *welke is beter?*',
+ title='Welke AI is het beste? ChatGPT, Claude, Gemini, Grok | Werkwijs',
+ oms='Welke AI is het beste voor jouw werk: ChatGPT of Claude, Gemini of Grok? Wat ze bieden, wat je gratis krijgt en wanneer je welke kiest. Stand december 2026.',
+ h1='ChatGPT, Claude, Gemini of Grok: welke AI is *het beste?*',
  antwoord='De vier bekendste AI-aanbieders zijn OpenAI (ChatGPT), Google (Gemini), Anthropic (Claude) en xAI (Grok). Alle vier hebben een assistent die schrijft, zoekt en meedenkt, met een gratis versie en betaalde abonnementen. Het grootste verschil zit in de apps eromheen.',
  kaart=('De vier grote', 'Wie zit *waarachter?*', [('OpenAI', 'ChatGPT en Codex'), ('Google', 'Gemini in Gmail en Docs'), ('Anthropic', 'Claude en Claude Code'), ('xAI', 'Grok, ook in X')]),
  blokken=[
@@ -911,10 +911,10 @@ CONTROLE = dict(slug='zo-controleren-we', kort='Zo controleren we onze lessen', 
  ])
 
 HUB = dict(slug='', kort='AI 101', datum='2027-01-01',
- title='AI 101: AI voor beginners, in gewone taal | Werkwijs',
- oms='AI voor beginners: wat is AI, wie zijn de spelers en wat is een agent, een skill of MCP? 24 korte lessen in gewone taal. Gratis, zonder account.',
- h1='AI voor beginners. Van nul naar *ik snap het.*',
- antwoord='AI 101 is een gratis reeks van 24 korte lessen over AI voor beginners, in gewone taal. Je leest wat AI is, wie het maakt, wat een agent, een skill en MCP doen, hoe je AI zijn eigen werk laat controleren en waar je op let als je zelf iets bouwt. Begin bij les 1, of pak wat je nu nodig hebt.',
+ title='AI 101: gratis AI-cursus voor beginners | Werkwijs',
+ oms='Gratis AI-cursus voor beginners: wat is AI, wie zijn de spelers en wat is een agent, een skill of MCP? 24 korte lessen in gewone taal, zonder account.',
+ h1='Gratis AI-cursus voor beginners. Van nul naar *ik snap het.*',
+ antwoord='AI 101 is een gratis AI-cursus voor beginners: 24 korte lessen in gewone taal. Je leest wat AI is, wie het maakt, wat een agent, een skill en MCP doen, hoe je AI zijn eigen werk laat controleren en waar je op let als je zelf iets bouwt. Begin bij les 1, of pak wat je nu nodig hebt.',
  kaart=('Herken je dit?', 'Knikken en *niks snappen.*', [('09:00', '"We doen iets met agents."'), ('09:04', '"Via MCP, toch?"'), ('09:05', 'Jij knikt'), ('09:30', 'Jij leest dit')]),
  groepen={'De basis': 'Wat het is en wat je ermee doet.', 'De spelers': 'Wie het maakt, en welk model je kiest.', 'Wat AI voor je maakt': 'Van een antwoord in de chat naar iets dat je bewaart en deelt.', 'De begrippen': 'De woorden die iedereen gebruikt en niemand uitlegt.', 'Werken met agents': 'Laat agents het werk doen en kijk zelf op vaste momenten mee.', 'Bouwen met AI': 'Waar het misgaat, en hoe je dat voorkomt.'},
  begrippen=[('Prompt', 'De opdracht die je aan AI geeft.'), ('Taalmodel (LLM)', 'De motor onder een AI-assistent, getraind op heel veel tekst.'), ('Hallucineren', 'Als AI iets verzint dat klopt van toon en niet van inhoud.'), ('Agent', 'AI die een doel krijgt en zelf de stappen uitvoert.'), ('Skill', 'Een map met instructies voor één taak.'), ('Token', 'Een stukje tekst waarin AI leest, schrijft en telt.'), ('Effort', 'Hoeveel moeite een model doet voor je antwoord.'), ('Artefact', 'Iets dat AI maakt en dat los van de chat bestaat.'), ('Markdown (MD)', 'Gewone tekst met simpele tekens voor koppen en lijstjes.'), ('Orchestrator', 'De AI die het werk verdeelt over agents en weer samenvoegt.'), ('Sessie', 'Eén gesprek met AI, met een eigen geheugen.'), ('Loop', 'Steeds opnieuw doen, kijken en verbeteren, tot het klopt.'), ('Human in the loop', 'Een mens die op vaste momenten meekijkt en beslist.'), ('MCP', 'De standaard stekker tussen AI en je apps.'), ('CLI', 'Een programma dat je bedient door te typen, in de terminal.'), ('Prompt injection', 'Een verstopte opdracht die jouw AI probeert te sturen.')],
