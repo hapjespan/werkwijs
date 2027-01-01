@@ -61,6 +61,7 @@ gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_pe
 <!-- Alle adressen beginnen met een schuine streep: deze pagina verschijnt op elk adres dat niet bestaat, ook in een map. -->
 <link rel="stylesheet" href="/fonts/fonts.css?v=2">
 <link rel="stylesheet" href="/meten.css?v=1">
+<link rel="stylesheet" href="/kop.css?v=1">
 <style>
 *{margin:0;box-sizing:border-box}
 :root{--ground:#F6EDE4;--surface:#FFFBF6;--ink:#17171C;--muted:#55555C;--line:#D9CEC2;--accent:#FE551C;--accent-text:#B53A0B;--on-dark:#FFFFFF;--display:"Poppins",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--pad:40px}
@@ -68,13 +69,9 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--pad)}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--on-dark);padding:12px 16px;z-index:20}
 .skip:focus{left:8px;top:8px}
-.top{border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:12px;padding-bottom:12px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-0.03em;text-decoration:none;min-height:44px}
-.brand img{border-radius:6px}
 .ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink)}
 .ig:hover{background:var(--ink);color:var(--on-dark)}
 .igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(/instagram.svg) center/contain no-repeat;mask:url(/instagram.svg) center/contain no-repeat}
@@ -105,7 +102,6 @@ mark{background:var(--accent);color:var(--on-dark);border-radius:6px;padding:0 .
 }
 @media (max-width:640px){
 body{font-size:16px}
-.nav{padding-top:6px;padding-bottom:6px}
 main{padding:14px 0;align-items:flex-start}
 .vak{gap:16px}
 .lbl{font-size:14px}
@@ -127,10 +123,11 @@ h1{margin-top:2px}
 </head>
 <body data-ww-stil>
 <a class="skip" href="#niet-gevonden">Naar de inhoud</a>
-<header class="top"><div class="wrap nav">
+<header class="kop"><div class="kopbin"><div class="koprij">
 <a class="brand" href="/" aria-label="Werkwijs, naar de homepage"><img src="/logo.png" width="32" height="32" alt="">Werkwijs</a>
+<nav class="navlinks" aria-label="Hoofdmenu"><a href="/ai-101/">AI 101</a><a href="/#prompts">Prompts</a><a href="/#blauwdrukken">Blauwdrukken</a></nav>
 <a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram" title="Werkwijs op Instagram"><span class="igi"></span></a>
-</div></header>
+</div></div></header>
 <main><section class="wrap vak" id="niet-gevonden">
 <div>
 <p class="lbl">Fout 404</p>

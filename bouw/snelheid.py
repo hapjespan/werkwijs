@@ -1,5 +1,5 @@
 """Maakt bij elke build de pagina's sneller. De bronbestanden blijven gewoon leesbaar, alleen de gebouwde versie verandert.
-- fonts.css en meten.css gaan in de pagina zelf, zodat geen stijlbestand het tekenen ophoudt
+- fonts.css, meten.css en kop.css gaan in de pagina zelf, zodat geen stijlbestand het tekenen ophoudt
 - de lettertypes boven de vouw worden vooraf geladen; tot die tijd staat er een reserveletter op dezelfde maat, zodat er niets
   verspringt (font-display:optional en lettertypes in de pagina zelf zijn getest en geven in Chrome juist wel verspringing)
 - scripts en lettertypes krijgen een versie op basis van hun inhoud, zodat ze een jaar in de cache mogen
@@ -40,8 +40,8 @@ def reeks(css):
 def letterlink(naam): return f"/fonts/{naam}?v={hashlib.sha256((site / 'fonts' / naam).read_bytes()).hexdigest()[:10]}"
 kaal = compact(lees('fonts/fonts.css'))
 letters = re.sub(r'url\(([^)]+)\)', lambda m: f'url({letterlink(m[1])})', kaal)
-stijl = '<style>' + letters + reserveletters() + reeks(compact(lees('meten.css'))) + '</style>'
 icoon = 'url(data:image/svg+xml;base64,' + base64.b64encode((site / 'instagram.svg').read_bytes()).decode() + ')'
+stijl = '<style>' + letters + reserveletters() + reeks(compact(lees('meten.css') + lees('kop.css'))).replace('url(instagram.svg)', icoon) + '</style>'
 def vooraf(*namen): return ''.join(f'<link rel="preload" href="{letterlink(n + "-normal.woff2")}" as="font" type="font/woff2" crossorigin>\n' for n in namen)
 VOORAF = vooraf('poppins-latin-800', 'inter-latin-400', 'inter-latin-500', 'inter-latin-600')
 
@@ -57,7 +57,7 @@ for f in paginas:
     t = re.sub(r'<link rel="preload"[^>]*as="font"[^>]*>\n?', '', t)
     extra = vooraf('poppins-latin-700') if f == site / 'index.html' else ''
     t = re.sub(r'<link rel="stylesheet" href="[./]*fonts/fonts\.css[^>]*>', lambda _: VOORAF + extra + stijl, t)
-    t = re.sub(r'\n?<link rel="stylesheet" href="[./]*meten\.css[^>]*>', '', t)
+    t = re.sub(r'\n?<link rel="stylesheet" href="[./]*(?:meten|kop)\.css[^>]*>', '', t)
     t = re.sub(r'(<script src=")([^"?]+\.js)(?:\?v=[^"]*)?"', versie, t)
     t = re.sub(r'(<img src=")[./]*logo\.png"', r'\1/logo-64.webp"', t)
     t = re.sub(r'(<body[^>]*>)', r'\1<!--email_off-->', t, count=1).replace('</body>', '<!--/email_off--></body>')

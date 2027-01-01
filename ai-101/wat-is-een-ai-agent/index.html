@@ -74,10 +74,11 @@ gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_pe
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../fonts/fonts.css?v=2">
 <link rel="stylesheet" href="../../meten.css?v=1">
+<link rel="stylesheet" href="../../kop.css?v=1">
 <style>
 :root{--ground:#F6EDE4;--surface:#FFFBF6;--ink:#17171C;--muted:#55555C;--line:#D9CEC2;--accent:#FE551C;--accent-text:#B53A0B;--on-dark:#fff;--display:"Poppins",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--pad:40px}
 *{margin:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -85,12 +86,6 @@ a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:12px 16px;z-index:20}
 .skip:focus{left:8px;top:8px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;min-height:44px}
-.brand img{border-radius:6px}
-.navlinks{display:flex;align-items:center;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
-.navlinks a{text-decoration:none;padding:10px 0}
-.navlinks a:hover,.navlinks [aria-current]{text-decoration:underline;text-underline-offset:4px}
 .ig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink)}
 .igi{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url(../../instagram.svg) center/contain no-repeat;mask:url(../../instagram.svg) center/contain no-repeat}
 .ig:hover{background:var(--ink);color:#fff}
@@ -127,7 +122,7 @@ p,li,dd{text-wrap:pretty}
 .reel dd{font-size:17px;font-weight:500;line-height:1.35}
 .les{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0 72px;border-top:1px solid var(--line);padding-top:48px}
 .tekst{max-width:760px;grid-column:1;grid-row:1}
-.toc{grid-column:2;grid-row:1;align-self:start;position:sticky;top:24px;font-size:15px}
+.toc{grid-column:2;grid-row:1;align-self:start;position:sticky;top:93px;max-height:calc(100vh - 117px);overflow-y:auto;font-size:15px}
 .toc ul{list-style:none;padding:0;margin-top:8px}
 .toc a{display:block;padding:7px 0;line-height:1.35;text-decoration:none}
 .toc a:hover{text-decoration:underline}
@@ -196,15 +191,12 @@ tbody tr+tr>*{border-top:1px solid var(--line)}
 .hero{grid-template-columns:minmax(0,1fr);padding:24px 0 40px}
 .les{grid-template-columns:minmax(0,1fr);padding-top:32px}
 .tekst{grid-row:2}
-.toc{grid-column:1;position:static;margin-bottom:40px}
+.toc{grid-column:1;position:static;max-height:none;margin-bottom:40px}
 .groep{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
 :root{--pad:20px}
 body{font-size:17px}
-.nav{gap:0 12px}
-.navlinks{width:100%;gap:22px}
-.navlinks{order:3}
 .antwoord{font-size:18px}
 .tekst section+section{margin-top:44px}
 .termen{grid-template-columns:minmax(0,1fr)}
@@ -230,11 +222,12 @@ td::before,th[data-kop]::before{content:attr(data-kop);display:block;font-size:1
 </head>
 <body data-thema="ai-101-wat-is-een-ai-agent">
 <a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="kop"><div class="kopbin"><div class="koprij">
+<a class="brand" href="../../" aria-label="Werkwijs, naar de homepage"><img src="../../logo.png" width="32" height="32" alt="">Werkwijs</a>
+<nav class="navlinks" aria-label="Hoofdmenu"><a href="../../ai-101/">AI 101</a><a href="../../#prompts">Prompts</a><a href="../../#blauwdrukken">Blauwdrukken</a></nav>
+<a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram" title="Werkwijs op Instagram"><span class="igi"></span></a>
+</div></div></header>
 <div class="wrap">
-<header class="nav">
-<a class="brand" href="../../"><img src="../../logo.png" width="32" height="32" alt="">Werkwijs</a>
-<nav class="navlinks" aria-label="Hoofdmenu"><a href="../">AI 101</a><a href="../../#prompts">Prompts</a><a href="../../#blauwdrukken">Blauwdrukken</a></nav><a class="ig" href="https://www.instagram.com/werkwijs" rel="noopener" aria-label="Werkwijs op Instagram"><span class="igi"></span></a>
-</header>
 <nav class="kruim" aria-label="Kruimelpad"><ol><li><a href="../../">Werkwijs</a></li><li><a href="../">AI 101</a></li><li aria-current="page">Wat is een AI-agent?</li></ol></nav>
 <main id="inhoud">
 <div class="hero"><div><span class="lbl">AI 101 · Les 10 van 24</span><h1>Wat is een <mark>AI-agent?</mark></h1><p class="antwoord">Een AI-agent is AI die een doel krijgt en zelf de stappen uitvoert om daar te komen. Een chatbot geeft antwoord. Een agent zoekt iets op, opent een bestand, past iets aan, kijkt of het gelukt is en gaat dan verder. Jij bepaalt het doel en wat hij mag aanraken.</p></div><aside class="reel" aria-label="In beeld"><progress max="24" value="10" aria-label="Les 10 van 24"></progress><span class="lbl">Zelfde vraag</span><p class="rk">Chat praat. <mark>Agent doet.</mark></p><dl><div><dt>Jij</dt><dd>“Plan een overleg in”</dd></div><div><dt>Chat</dt><dd>“Hier is een uitnodiging”</dd></div><div><dt>Agent</dt><dd>Kijkt in vier agenda’s</dd></div><div><dt>Agent</dt><dd>Zet het klaar, vraagt akkoord</dd></div></dl></aside></div>
@@ -256,7 +249,7 @@ td::before,th[data-kop]::before{content:attr(data-kop);display:block;font-size:1
 <section id="vragen"><h2>Veelgestelde vragen</h2><div class="faq"><details><summary><h3>Is ChatGPT een agent?</h3></summary><p>De gewone chat is een chatbot. ChatGPT, Claude en Gemini hebben inmiddels ook functies die zelf meerdere stappen uitvoeren. Dan werkt dezelfde app als agent.</p></details><details><summary><h3>Kan een agent fouten maken?</h3></summary><p>Ja. Hij kan een opdracht verkeerd begrijpen of te snel denken dat hij klaar is. Laat hem daarom tussendoor melden wat hij doet en controleer het resultaat voordat je het gebruikt.</p></details><details><summary><h3>Wat is een subagent?</h3></summary><p>Een agent die een deel van de klus krijgt van een andere agent. De een zoekt uit, de ander schrijft, een derde kijkt het na. Handig bij groot werk, onnodig bij een mail.</p></details></div></section>
 <section id="bronnen"><h2>Bronnen</h2><ul class="bron"><li><a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Anthropic: hoe je goede agents bouwt</a></li></ul><p class="klein">Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time>. Deze uitleg is <a href="../zo-controleren-we/">gemaakt met hulp van AI</a>, en de feiten zijn vergeleken met openbare bronnen. Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=AI%20101">info@boxme.nl</a>.</p></section>
 </article></div>
-<section class="band" id="volgende" data-ww-einde><span class="lbl">Les 11 van 24</span><h2>Wat is een skill?</h2><p>Een skill is een map met instructies waarmee AI een taak steeds op jouw manier doet. Zie een voorbeeld en het verschil met een prompt en een agent.</p><div class="knoppen"><a class="btn" href="../wat-is-een-skill/">Volgende les</a><a class="btn ghost" href="../">Alle lessen</a></div><ul class="ver" aria-label="Verder lezen"><li>Vorige les: <a href="../md-bestanden/">Wat is een MD-bestand?</a></li><li><a href="../claude-cowork/">Wat is Claude Cowork?</a>: een klus van begin tot eind</li><li><a href="../orchestrator-agents-sessies/">Orchestrator, agents en sessies</a>: meer agents tegelijk</li></ul><p class="ook">Elke week staan er 3 prompts voor je werk klaar. <a href="../../#prompts">Kopieer ze gratis</a> of <a href="https://www.instagram.com/werkwijs" rel="noopener">volg @werkwijs</a>.</p></section>
+<section class="band" id="volgende" data-ww-einde><span class="lbl">Les 11 van 24</span><h2>Wat is een skill?</h2><p>Wat zijn Claude skills? Een skill is een map met instructies waarmee AI een taak steeds op jouw manier doet. Met voorbeeld en het verschil met een prompt.</p><div class="knoppen"><a class="btn" href="../wat-is-een-skill/">Volgende les</a><a class="btn ghost" href="../">Alle lessen</a></div><ul class="ver" aria-label="Verder lezen"><li>Vorige les: <a href="../md-bestanden/">Wat is een MD-bestand?</a></li><li><a href="../claude-cowork/">Wat is Claude Cowork?</a>: een klus van begin tot eind</li><li><a href="../orchestrator-agents-sessies/">Orchestrator, agents en sessies</a>: meer agents tegelijk</li></ul><p class="ook">Elke week staan er 3 prompts voor je werk klaar. <a href="../../#prompts">Kopieer ze gratis</a> of <a href="https://www.instagram.com/werkwijs" rel="noopener">volg @werkwijs</a>.</p></section>
 </main>
 <footer class="foot"><span>Werkwijs · AI in gewone taal</span><nav aria-label="Voet"><a href="../../privacy.html">Privacy</a><a href="../../voorwaarden.html">Voorwaarden</a><a href="../../privacy.html#cookies">Cookies en AVG</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="igi" aria-hidden="true"></span>Instagram: @werkwijs</a></nav></footer>
 </div>
