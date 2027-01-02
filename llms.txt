@@ -2,7 +2,7 @@
 
 > Werkwijs: AI-prompts voor je werk, elke week 3 gratis. Elke maandag staat er een nieuw werkthema met drie prompts op de site en op Instagram (@werkwijs). Kopiëren kan zonder account. Daarnaast staan er 24 korte lessen over AI in gewone taal. Blauwdrukken maken van zo'n prompt een vaste werkwijze.
 
-Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. De prompts zijn getest in Claude, ChatGPT, Gemini en Copilot. De blauwdrukken worden gemaakt voor Claude. De blauwdruk Planning is er, de andere vijf zijn in de maak.
+Taal: Nederlands. Voor iedereen met kantoorwerk, geen technische kennis nodig. De prompts zijn getest in Claude, ChatGPT, Gemini en Copilot. De blauwdrukken worden gemaakt voor Claude. De blauwdruk Planning is er, de volgende zijn in de maak.
 
 ## Pagina's
 
@@ -77,7 +77,7 @@ Nee. Kun je een map maken en een tekstbestand opslaan, dan red je het.
 Plak nooit wachtwoorden, persoonsgegevens van klanten of vertrouwelijke stukken van anderen. Lees cijfers, namen en bronnen altijd na. En vraag wat bij jouw organisatie is toegestaan. De blauwdrukken zelf staan op je eigen computer. Lees ook [Klantgegevens in AI-chats](https://werkwijs.app/ai-101/klantgegevens-in-ai-chats/).
 
 ### Wanneer komen de blauwdrukken?
-De eerste is er: Planning, op werkwijs.app/blauwdrukken/planning/. De andere vijf zijn in de maak. Volg @werkwijs op Instagram, daar hoor je het als eerste. De losse prompts kopieer je gratis op deze site.
+De eerste is er: Planning, op werkwijs.app/blauwdrukken/planning/. De volgende zijn in de maak. Volg @werkwijs op Instagram, daar hoor je het als eerste. De losse prompts kopieer je gratis op deze site.
 
 ## Optional
 

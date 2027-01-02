@@ -203,7 +203,7 @@ def pagina():
 <section id="vragen"><h2>Veelgestelde vragen</h2><div class="faq">{faq}</div></section>
 <section id="bronnen"><h2>Bronnen</h2><ul class="bron">{bron}</ul><p class="klein">Dit is algemene uitleg en geen juridisch advies. Zie je een fout? Mail <a href="mailto:info@boxme.nl?subject=Blauwdruk%20Planning">info@boxme.nl</a>.</p></section>
 </article></div>
-<section class="band" id="volg"><span class="lbl">Hierna</span><h2>De andere vijf blauwdrukken zijn in de maak.</h2><p>Op Instagram hoor je als eerste wanneer er een klaar is.</p><div class="knoppen"><a class="btn" href="https://www.instagram.com/werkwijs" rel="noopener" data-ww-cta="blauwdruk">Volg @werkwijs</a></div></section>
+<section class="band" id="volg"><span class="lbl">Hierna</span><h2>De volgende blauwdrukken zijn in de maak.</h2><p>Op Instagram hoor je als eerste wanneer er een klaar is.</p><div class="knoppen"><a class="btn" href="https://www.instagram.com/werkwijs" rel="noopener" data-ww-cta="blauwdruk">Volg @werkwijs</a></div></section>
 </main>
 <footer class="foot"><span>Werkwijs · AI-prompts voor je werk</span><nav aria-label="Voet"><a href="{R}privacy.html">Privacy</a><a href="{R}voorwaarden.html">Voorwaarden</a><a href="{R}privacy.html#cookies">Cookies en AVG</a><a class="iglink" href="https://www.instagram.com/werkwijs" rel="noopener"><span class="igi" aria-hidden="true"></span>Instagram: @werkwijs</a></nav></footer>
 </div>
